@@ -1,0 +1,709 @@
+/* Full-Screen Immersive Starry Atmosphere + Open 2.5D Double-Spread Papercraft Magic Book
+   Design principle: Color-depth tonal blocks & soft ambient shadows, minimal raw lines. */
+
+.magic-book-viewport {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 2.2rem) clamp(0.85rem, 3vw, 2.4rem);
+  overflow: hidden;
+  /* Layered Google-style premium starry night color-depth backdrop */
+  background:
+    radial-gradient(ellipse 68% 55% at 50% 56%, rgba(246, 206, 134, 0.22) 0%, rgba(246, 206, 134, 0.05) 45%, transparent 72%),
+    radial-gradient(circle at 18% 22%, rgba(92, 118, 212, 0.26) 0%, transparent 48%),
+    radial-gradient(circle at 84% 26%, rgba(154, 112, 206, 0.2) 0%, transparent 46%),
+    radial-gradient(circle at 50% 95%, rgba(44, 62, 128, 0.4) 0%, transparent 55%),
+    linear-gradient(165deg, #0b1024 0%, #121a3a 48%, #18234a 100%);
+  color: #272e50;
+  transition: opacity 440ms ease;
+}
+
+.magic-book-viewport.is-dissolving {
+  opacity: 0;
+}
+
+/* Subtle Ambient Starfield Layer */
+.magic-sky-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.magic-sky-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff4cf;
+  box-shadow: 0 0 10px rgba(255, 224, 138, 0.7);
+  animation: magicStarPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes magicStarPulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 0.92; transform: scale(1.2); }
+}
+
+/* Minimal floating brand whisper at top-left + utility pills at top-right */
+.magic-book-chrome {
+  position: relative;
+  z-index: 5;
+  width: min(1160px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: clamp(0.65rem, 1.8vw, 1.2rem);
+}
+
+.magic-brand-whisper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #f8efdc;
+}
+
+.magic-brand-whisper strong {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+  color: #fff6dc;
+}
+
+.magic-brand-whisper span {
+  font-size: 0.85rem;
+  color: rgba(248, 239, 220, 0.74);
+  letter-spacing: 0.08em;
+}
+
+.magic-chrome-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.magic-glass-pill {
+  min-height: 38px;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  border: 0 !important;
+  background: rgba(255, 248, 230, 0.12) !important;
+  color: #fff6dc !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.magic-glass-pill:hover:enabled {
+  background: rgba(255, 248, 230, 0.22) !important;
+  transform: translateY(-1px);
+}
+
+/* 2.5D Stereoscopic Double-Spread Book Container */
+.magic-book-stage {
+  position: relative;
+  z-index: 3;
+  width: min(1160px, 100%);
+  perspective: 1700px;
+  perspective-origin: 50% 42%;
+}
+
+.magic-book-camera {
+  transform-style: preserve-3d;
+  transition: transform 760ms cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+/* Step 2: Straight linear push-in toward the right-page scene door (ZERO rotation) */
+.magic-book-camera.is-pushing-right {
+  transform: translate3d(-18%, -6%, 460px) scale(1.62);
+}
+
+.magic-book-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  width: 100%;
+  min-height: clamp(470px, 68vh, 640px);
+  border-radius: 26px;
+  transform: rotateX(10deg);
+  transform-origin: 50% 62%;
+  transform-style: preserve-3d;
+  /* Thick cardstock page stack defined purely by tonal color blocks + soft shadows */
+  background: #f6ead2;
+  box-shadow:
+    0 6px 0 #e6d5b3,
+    0 12px 0 #d5c098,
+    0 18px 0 #bfa57b,
+    0 34px 70px rgba(4, 7, 20, 0.58),
+    0 0 90px rgba(243, 182, 47, 0.16);
+}
+
+/* Center spine tonal crease (no hard black line) */
+.magic-book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 45.8%;
+  width: 44px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(138, 104, 58, 0.08) 32%,
+    rgba(104, 74, 38, 0.22) 50%,
+    rgba(138, 104, 58, 0.06) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* === LEFT PAGE: Fixed Companion + Floating Bubble Navigation + Per-Page User Artworks === */
+.magic-left-page {
+  position: relative;
+  padding: clamp(1.2rem, 2.6vw, 2rem);
+  border-radius: 26px 8px 8px 26px;
+  background:
+    radial-gradient(circle at 22% 18%, #fffdf7 0%, #faf1de 58%, #f1e3c6 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transform-style: preserve-3d;
+}
+
+.left-page-intro {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.left-page-kicker {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  background: #e9e2ce;
+  color: #6b4e27;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.left-page-intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  color: #26357d;
+  line-height: 1.2;
+}
+
+.left-page-intro p {
+  font-size: 0.9rem;
+  color: #635d52;
+}
+
+/* Floating Tonal Navigation Bubbles on the Left Page */
+.floating-nav-bubbles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  position: relative;
+  z-index: 3;
+}
+
+.nav-bubble {
+  border: 0 !important;
+  border-radius: 22px !important;
+  padding: 0.9rem 1rem !important;
+  display: grid;
+  gap: 0.25rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.nav-bubble:hover:enabled {
+  transform: translateY(-4px) scale(1.015);
+}
+
+.nav-bubble-sketch {
+  background: linear-gradient(145deg, #ffe7c4 0%, #fbd6a4 100%) !important;
+  color: #5b3112 !important;
+  box-shadow: 0 10px 22px rgba(222, 133, 66, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.nav-bubble-chat {
+  background: linear-gradient(145deg, #dfe7fb 0%, #cdd9f8 100%) !important;
+  color: #213075 !important;
+  box-shadow: 0 10px 22px rgba(45, 63, 152, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.nav-bubble-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.nav-bubble strong {
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.nav-bubble small {
+  font-size: 0.8rem;
+  color: inherit;
+  opacity: 0.82;
+  line-height: 1.35;
+}
+
+/* Per-Page User Artwork Bubbles (2 slots per spread!) */
+.left-art-showcase {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 20px;
+  background: rgba(235, 222, 194, 0.52);
+}
+
+.left-art-showcase-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #6b5a3e;
+  font-weight: 700;
+}
+
+.left-art-bubbles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.art-bubble-slot {
+  border: 0 !important;
+  border-radius: 18px !important;
+  padding: 0.6rem 0.55rem !important;
+  background: rgba(255, 252, 242, 0.88) !important;
+  display: grid;
+  justify-items: center;
+  gap: 0.28rem;
+  min-height: 108px;
+  box-shadow: 0 6px 16px rgba(120, 88, 48, 0.1);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.art-bubble-slot:hover:enabled {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(45, 63, 152, 0.15);
+}
+
+.art-bubble-slot.is-active-buddy {
+  background: #fff9e6 !important;
+  box-shadow: 0 0 0 3px rgba(222, 133, 66, 0.45), 0 10px 22px rgba(222, 133, 66, 0.18);
+}
+
+.art-bubble-slot img {
+  width: 66px;
+  height: 62px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(45, 63, 152, 0.16));
+}
+
+.art-bubble-slot span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #2d3f98;
+}
+
+.art-bubble-slot.is-empty {
+  background: rgba(255, 252, 242, 0.48) !important;
+  color: #7c715c !important;
+  box-shadow: none;
+}
+
+.art-bubble-slot.is-empty b {
+  font-size: 1.25rem;
+  color: #c29c64;
+  line-height: 1;
+}
+
+.art-bubble-slot.is-empty span {
+  color: #7c715c;
+  font-weight: 600;
+}
+
+/* EggHero Protagonist anchored warmly at bottom of Left Page */
+.left-egghero-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.left-egghero-standee {
+  width: 84px;
+  flex: none;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  transform: rotateX(-10deg);
+  transform-origin: bottom center;
+  cursor: pointer;
+}
+
+.left-egghero-standee img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(96, 68, 32, 0.22));
+}
+
+.left-egghero-say {
+  flex: 1 1 auto;
+  padding: 0.6rem 0.85rem;
+  border-radius: 16px 16px 16px 4px;
+  background: #fffcf2;
+  color: #3c415c;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  box-shadow: 0 6px 16px rgba(120, 88, 48, 0.1);
+}
+
+.left-egghero-say strong {
+  display: block;
+  color: #2d3f98;
+  font-size: 0.82rem;
+  margin-bottom: 0.12rem;
+}
+
+/* === RIGHT PAGE: One-Scene-Per-Page 2.5D Pop-Up Stage + Page Flip === */
+.magic-right-page {
+  position: relative;
+  border-radius: 8px 26px 26px 8px;
+  overflow: hidden;
+  background: #f5e9cf;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.45, 0, 0.25, 1), opacity 280ms ease;
+}
+
+.magic-right-page.is-flipping {
+  transform: rotateY(-22deg);
+  opacity: 0.65;
+}
+
+.right-scene-ground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.94;
+  pointer-events: none;
+}
+
+.magic-right-page.scene-counter .right-scene-ground {
+  filter: hue-rotate(34deg) saturate(0.84) brightness(1.03);
+}
+
+/* Soft tonal vignette over right page edges */
+.right-scene-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 65% at 52% 46%, transparent 45%, rgba(244, 231, 204, 0.55) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.right-page-header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.05rem 1.25rem 0;
+}
+
+.right-scene-pill {
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 252, 242, 0.92);
+  color: #26357d;
+  font-size: 0.88rem;
+  font-weight: 750;
+  box-shadow: 0 6px 16px rgba(96, 68, 32, 0.14);
+}
+
+.right-page-num {
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(38, 53, 125, 0.12);
+  color: #26357d;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* 2.5D Standees Popping Up on Right Page */
+.right-popup-arena {
+  position: relative;
+  z-index: 3;
+  height: calc(100% - 6.5rem);
+  min-height: 340px;
+  transform-style: preserve-3d;
+}
+
+.book-standee {
+  position: absolute;
+  transform-origin: 50% 100%;
+  transform: rotateX(-10deg);
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  cursor: default;
+  transition: transform 260ms ease, opacity 260ms ease;
+}
+
+.book-standee img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 16px rgba(96, 68, 32, 0.26));
+}
+
+.book-standee-hero {
+  left: 50%;
+  bottom: 16%;
+  width: min(62%, 340px);
+  transform: translateX(-50%) rotateX(-10deg);
+  cursor: pointer;
+  z-index: 5;
+}
+
+.book-standee-hero:hover:enabled {
+  background: transparent !important;
+  transform: translateX(-50%) rotateX(-10deg) translateY(-7px) scale(1.03);
+}
+
+.hero-door-glow {
+  position: absolute;
+  left: 30%;
+  bottom: 12%;
+  width: 40%;
+  height: 44%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 140, 0.82) 0%, transparent 72%);
+  opacity: 0.48;
+  pointer-events: none;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.book-standee-hero:hover .hero-door-glow,
+.book-standee-hero.is-selected .hero-door-glow {
+  opacity: 0.95;
+  transform: scale(1.22);
+}
+
+.hero-enter-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -0.5rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.36rem 1.05rem;
+  border-radius: 999px;
+  background: #de8542;
+  color: #fffcf2;
+  font-size: 0.88rem;
+  font-weight: 750;
+  box-shadow: 0 8px 18px rgba(222, 133, 66, 0.36);
+}
+
+.book-standee-arch {
+  left: 50%;
+  top: 2%;
+  width: 46%;
+  transform: translateX(-50%) rotateX(-10deg);
+  z-index: 2;
+}
+
+.book-standee-prop-l {
+  left: 5%;
+  bottom: 18%;
+  width: 22%;
+  z-index: 3;
+}
+
+.book-standee-prop-r {
+  right: 5%;
+  bottom: 18%;
+  width: 20%;
+  z-index: 3;
+}
+
+/* User's Drawn Buddy Standing Inside the Right-Page Plaza as a 2.5D Standee! */
+.book-standee-user-buddy {
+  left: 16%;
+  bottom: 10%;
+  width: 24%;
+  max-width: 128px;
+  z-index: 7;
+  cursor: pointer;
+}
+
+.book-standee-user-buddy img {
+  filter:
+    drop-shadow(0 0 2px #fffcf2)
+    drop-shadow(0 0 4px #fffcf2)
+    drop-shadow(0 10px 12px rgba(45, 63, 152, 0.26));
+}
+
+.user-buddy-tag {
+  display: inline-block;
+  margin-top: 0.15rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: #fffcf2;
+  color: #2d3f98;
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(45, 63, 152, 0.18);
+}
+
+/* Right Page Flip Footer */
+.right-page-footer {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0 1.25rem 1.05rem;
+}
+
+.page-dots {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.page-dot {
+  width: 10px;
+  height: 10px;
+  min-height: 10px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(38, 53, 125, 0.22) !important;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+.page-dot.is-current {
+  width: 26px;
+  background: #26357d !important;
+}
+
+.page-flip-btn {
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 0.45rem 1.1rem !important;
+  background: rgba(255, 252, 242, 0.94) !important;
+  color: #26357d !important;
+  font-size: 0.88rem;
+  font-weight: 750;
+  box-shadow: 0 8px 18px rgba(96, 68, 32, 0.16);
+}
+
+.page-flip-btn:hover:enabled {
+  background: #ffffff !important;
+  transform: translateX(2px);
+}
+
+/* Floating Soft-Toned Preview Card (no harsh heavy border!) */
+.magic-preview-sheet {
+  position: absolute;
+  inset: auto 1.1rem 1.1rem 1.1rem;
+  z-index: 15;
+  padding: 1.1rem 1.25rem;
+  border-radius: 22px;
+  background: rgba(255, 252, 242, 0.97);
+  box-shadow: 0 18px 42px rgba(15, 22, 54, 0.28);
+  display: grid;
+  gap: 0.7rem;
+}
+
+.magic-preview-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.magic-preview-head h2 {
+  font-size: 1.25rem;
+  color: #26357d;
+}
+
+.magic-preview-head p {
+  font-size: 0.88rem;
+  color: #5f5a50;
+  margin-top: 0.15rem;
+}
+
+.magic-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.magic-enter-btn {
+  border: 0 !important;
+  border-radius: 14px !important;
+  padding: 0.6rem 1.35rem !important;
+  background: #26357d !important;
+  color: #fffcf2 !important;
+  font-weight: 750;
+  font-size: 0.96rem;
+  box-shadow: 0 8px 18px rgba(38, 53, 125, 0.28);
+}
+
+.magic-enter-btn:hover:enabled {
+  background: #1b2863 !important;
+}
+
+.magic-soft-btn {
+  border: 0 !important;
+  border-radius: 12px !important;
+  padding: 0.45rem 0.9rem !important;
+  background: #efe3c9 !important;
+  color: #4b3d28 !important;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+/* Responsive Mobile Layout */
+@media (max-width: 920px) {
+  .magic-book-spread {
+    grid-template-columns: 1fr;
+    transform: none;
+    min-height: 0;
+  }
+  .magic-book-spine {
+    display: none;
+  }
+  .magic-left-page {
+    border-radius: 26px 26px 0 0;
+  }
+  .magic-right-page {
+    border-radius: 0 0 26px 26px;
+    min-height: 400px;
+  }
+}

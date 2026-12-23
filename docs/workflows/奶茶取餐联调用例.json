@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "inputs": {"query": "场景：tea-shop"},
+      "outcome": "await_input",
+      "expected_text": "你的取餐号是多少",
+      "wait": {"id": "node_1795650874674", "node_type": "QA"}
+    },
+    {
+      "inputs": {"query": "我的取餐号是二十六号。"},
+      "outcome": "await_input",
+      "expected_text": "需要吸管吗",
+      "wait": {"id": "node_1795651232485", "node_type": "QA"}
+    },
+    {
+      "inputs": {"query": "不用吸管，谢谢。"},
+      "outcome": "completed",
+      "expected_text": "好，这次预演就到这里。"
+    },
+    {
+      "new_session": true,
+      "inputs": {"query": "场景：library"},
+      "outcome": "await_input",
+      "expected_text": "你要找哪一类书",
+      "wait": {"id": "node_1795650874674", "node_type": "QA"}
+    },
+    {
+      "inputs": {"query": "今天先到这里吧。"},
+      "outcome": "completed",
+      "expected_text": "好，这次预演就到这里。",
+      "excludes_text": "这一类书在二楼"
+    }
+  ]
+}

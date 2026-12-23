@@ -1,0 +1,31 @@
+.env
+.env.*
+!.env.example
+.venv/
+.local/
+docs/evidence/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+# 视频制作素材与大模型文件（超过 GitHub 100MB 限制）
+ICT视频/
+
+# 本地打包与比赛提交物（含超大文件和个人信息）
+output/
+*.zip
+*.docx
+.cache/
+# 展示包副本、比赛材料和内部工作记录
+/dist-showcase/
+*.pptx
+/EggHero-内核与技术交互展示.html
+/docs/roadshow/
+/docs/华为云与初赛材料汇总包.md
+/docs/workflows/reality-support.md
+/docs/workflows/rehearsal-turn-v2.md
+/docs/handoff-next-phase.md
+*.sqlite3
+*.sqlite
+*.db
+*.log

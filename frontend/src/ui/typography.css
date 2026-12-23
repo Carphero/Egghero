@@ -1,0 +1,14 @@
+@font-face { font-family: "思源黑体"; src: url("/fonts/source-han-sans.otf") format("opentype"); font-style: normal; font-weight: 250 900; font-display: swap; }
+@font-face { font-family: "霞鹜臻楷"; src: url("/fonts/lxgw-zhenkai.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "霞鹜文楷 TC"; src: url("/fonts/wenkai-tc-bold.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: "得意黑"; src: url("/fonts/smiley-sans.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+
+:root {
+  --font-ui: "思源黑体", "Microsoft YaHei", sans-serif;
+  --font-display: "霞鹜臻楷", var(--font-ui);
+  --text-small: .86rem;
+  --text-body: 1rem;
+  --text-heading: clamp(2.2rem, 4vw, 4rem);
+  --line-body: 1.65;
+  --line-display: 1.13;
+}

@@ -1,0 +1,604 @@
+/* === Pure 3D Animal Crossing × Handmade Papercraft Tea Shop Stage === */
+
+.ac-tea-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ac-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #f7f1e3;
+}
+
+/* Subtle warm watercolor paper grain glaze over the 3D scene for zero plastic feel */
+.ac-canvas-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+.ac-canvas,
+.ac-fallback-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  touch-action: none;
+}
+
+/* Subtle drag-to-look-around cue tucked cleanly into top toolbar center */
+.ac-drag-hint {
+  position: absolute;
+  top: 1.05rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 11;
+  padding: 0.24rem 0.82rem;
+  border-radius: 999px;
+  background: rgba(255, 252, 244, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(164, 130, 88, 0.34);
+  color: #5a3e28;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 3px 10px rgba(72, 48, 24, 0.12);
+}
+
+/* 3D Projected Hover Tag (only appears when hovering a 3D prop) */
+.ac-hover-tag {
+  position: absolute;
+  z-index: 8;
+  transform: translate(-50%, -100%);
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  background: #fffdf6;
+  border: 1.5px solid #df8542;
+  color: #4a311e;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 3px 0 rgba(196, 114, 48, 0.28), 0 8px 18px rgba(68, 42, 18, 0.18);
+  animation: acPopIn 160ms ease-out both;
+}
+
+@keyframes acPopIn {
+  from { opacity: 0; transform: translate(-50%, -86%) scale(0.92); }
+  to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+}
+
+/* Bottom Animal Crossing HUD Container */
+.ac-hud {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 clamp(0.75rem, 2.5vw, 2rem) clamp(0.85rem, 2.4vh, 1.5rem);
+  pointer-events: none;
+}
+
+.ac-hud button,
+.ac-hud input,
+.ac-hud form {
+  pointer-events: auto;
+}
+
+/* Subtle meta & contextual action row — anchored LEFT so right shoulder stays clear for mint choice cloud */
+.ac-meta-row {
+  width: min(880px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-bottom: 0.35rem;
+  padding-inline-end: min(320px, 44vw);
+}
+
+.ac-mode-pill,
+.ac-status-pill,
+.ac-user-echo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 3px 10px rgba(68, 42, 18, 0.1);
+}
+
+.ac-mode-pill {
+  background: rgba(255, 251, 242, 0.86);
+  color: #6b4e33;
+  border: 1px solid rgba(168, 134, 92, 0.34);
+}
+
+.ac-mode-pill.is-cloud {
+  background: rgba(235, 247, 229, 0.92);
+  color: #28674f;
+  border-color: #a9d3a3;
+}
+
+.ac-mode-pill.is-direct {
+  background: rgba(254, 244, 218, 0.92);
+  color: #8c4f18;
+  border-color: #e4bf7c;
+}
+
+.ac-status-pill {
+  background: rgba(255, 246, 224, 0.94);
+  color: #9b4b1c;
+  border: 1px solid rgba(217, 133, 66, 0.42);
+}
+
+.ac-user-echo {
+  background: rgba(255, 253, 246, 0.88);
+  color: #533822;
+  border: 1px solid rgba(176, 138, 94, 0.36);
+  max-width: min(360px, 72vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ac-mini-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-mini-btn {
+  min-height: 34px;
+  padding: 0.24rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(255, 252, 244, 0.9);
+  border: 1px solid rgba(164, 128, 84, 0.36);
+  color: #4f3520;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 2px 0 rgba(138, 98, 56, 0.16), 0 4px 10px rgba(68, 42, 18, 0.12);
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-mini-btn:hover:enabled {
+  transform: translateY(-1px);
+  background: #fffdf7;
+  border-color: #df8542;
+  color: #883f15;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-mini-btn.is-primary {
+  background: linear-gradient(180deg, #ea8b48 0%, #d46d2b 100%);
+  border-color: #b8591e;
+  color: #fffdf8;
+  box-shadow: 0 2px 0 #9b4816, 0 5px 12px rgba(154, 76, 24, 0.24);
+}
+
+/* Main Dialogue + Floating Mint Choice Cloud Cluster */
+.ac-dialogue-cluster {
+  position: relative;
+  width: min(920px, 100%);
+  display: flex;
+  justify-content: center;
+  padding-top: 0.4rem;
+}
+
+/* Scalloped Animal Crossing Ivory Cloud Box (generous Morning.jpg proportions) */
+.ac-cloud-box {
+  position: relative;
+  width: min(860px, 96%);
+  min-height: 178px;
+  padding: 2.35rem 4.2rem 2.55rem 3.4rem;
+  display: flex;
+  align-items: center;
+  filter: drop-shadow(0 12px 26px rgba(72, 48, 22, 0.18));
+}
+
+.app-shell .ac-cloud-svg,
+.app-shell .ac-choice-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  flex: none;
+  pointer-events: none;
+}
+
+/* Tilted Peach-Terracotta Nameplate (matching Morning.jpg) */
+.ac-nameplate {
+  position: absolute;
+  top: 0;
+  left: clamp(2rem, 5vw, 3.6rem);
+  z-index: 3;
+  padding: 0.3rem 1.2rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ef914c 0%, #db732f 100%);
+  border: 2px solid #f9c293;
+  color: #fffdf7;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transform: rotate(-2.8deg);
+  box-shadow: 0 3px 0 rgba(154, 74, 24, 0.34), 0 6px 14px rgba(132, 64, 18, 0.2);
+}
+
+/* Small Replay Speaker Button positioned safely beside nameplate (zero collision with choice cloud!) */
+.planet-rehearsal.papercraft-immersive .ac-replay-btn {
+  position: absolute;
+  top: 0.35rem;
+  left: clamp(10.8rem, 19vw, 13.4rem);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid #e5cfb0;
+  background: #fffdf6;
+  color: #5b3b24;
+  box-shadow: 0 2px 0 rgba(154, 118, 74, 0.22);
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-replay-btn:hover:enabled {
+  transform: scale(1.08);
+  background: rgba(235, 145, 76, 0.22);
+  color: #b5541a;
+}
+
+.ac-replay-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Clerk Dialogue Text with Pine-Green & Terracotta Keyword Highlights */
+.ac-dialogue-text {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-height: 6.4em;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.ac-dialogue-text p {
+  font-size: clamp(1.22rem, 1.95vw, 1.52rem);
+  line-height: 1.62;
+  font-weight: 700;
+  color: #462f20;
+  letter-spacing: 0.02em;
+}
+
+.ac-kw-green {
+  background: none;
+  color: #266c51;
+  font-weight: 800;
+}
+
+.ac-kw-orange {
+  background: none;
+  color: #d66f24;
+  font-weight: 800;
+}
+
+/* Bouncing Warm Orange Caret */
+.ac-caret {
+  position: absolute;
+  right: clamp(2.2rem, 5vw, 3.4rem);
+  bottom: 1.55rem;
+  z-index: 2;
+  font-size: 0.86rem;
+  color: #e47b2c;
+  animation: acCaretBounce 1.35s ease-in-out infinite;
+}
+
+@keyframes acCaretBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* Floating Mint-Cream Choice Cloud (Top-Right Shoulder, generous inset so items never clip scallops!) */
+.ac-choice-cloud {
+  position: absolute;
+  right: clamp(0.15rem, 1.6vw, 1.1rem);
+  bottom: calc(100% - 2.9rem);
+  z-index: 5;
+  width: min(350px, 46vw);
+  min-width: 260px;
+  padding: 1.4rem 2.15rem 1.45rem;
+  filter: drop-shadow(0 8px 18px rgba(58, 86, 52, 0.16));
+}
+
+.ac-choice-list {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-choice-item {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  width: 100%;
+  min-height: 38px;
+  padding: 0.24rem 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #3f2d20;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+  line-height: 1.35;
+  box-shadow: none;
+  transition: background-color 140ms ease, transform 140ms ease, color 140ms ease;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-choice-item:hover:enabled,
+.planet-rehearsal.papercraft-immersive .ac-choice-item.is-active {
+  background: rgba(255, 253, 246, 0.72);
+  color: #245c44;
+  transform: translateX(2px);
+}
+
+.ac-choice-arrow {
+  flex: none;
+  font-size: 0.78rem;
+  color: #e67c2c;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.ac-choice-item.is-active .ac-choice-arrow,
+.ac-choice-item:hover:enabled .ac-choice-arrow {
+  opacity: 1;
+}
+
+/* Bottom-Edge Minimal Voice | Keyboard Capsule */
+.ac-input-capsule {
+  position: absolute;
+  left: 50%;
+  bottom: -0.55rem;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.35rem;
+  border-radius: 999px;
+  background: #fffcf5;
+  border: 1.5px solid #dec39d;
+  box-shadow: 0 3px 0 rgba(168, 126, 78, 0.22), 0 8px 18px rgba(72, 46, 20, 0.14);
+}
+
+.planet-rehearsal.papercraft-immersive .ac-mic-trigger,
+.planet-rehearsal.papercraft-immersive .ac-kbd-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-height: 36px;
+  padding: 0.25rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #4b3320;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: none;
+  touch-action: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-mic-trigger:hover:enabled,
+.planet-rehearsal.papercraft-immersive .ac-kbd-trigger:hover:enabled {
+  background: #f9eed9;
+  color: #8f4418;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-mic-trigger.is-recording {
+  background: #d85a3a;
+  color: #fffdf7;
+  box-shadow: 0 0 0 4px rgba(216, 90, 58, 0.22);
+}
+
+.planet-rehearsal.papercraft-immersive .ac-mic-cancel {
+  min-height: 34px;
+  padding: 0.2rem 0.68rem;
+  border: 1px solid #d9b689;
+  border-radius: 999px;
+  background: #fff7ea;
+  color: #6f4a2e;
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-mic-cancel:hover:enabled {
+  background: #f6e4ca;
+  color: #4b2d18;
+}
+
+.ac-status-pill.is-listening {
+  background: #fff3eb;
+  border-color: #e69d7e;
+  color: #9f3a1e;
+}
+
+.ac-mic-trigger svg,
+.ac-kbd-trigger svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ac-capsule-divider {
+  width: 1px;
+  height: 20px;
+  background: #e1cbb0;
+  margin-inline: 0.15rem;
+}
+
+/* Inline Expandable Typing Pill (only opens when user taps keyboard icon) */
+.ac-typing-bar {
+  position: absolute;
+  left: 50%;
+  bottom: -0.7rem;
+  transform: translateX(-50%);
+  z-index: 6;
+  width: min(560px, calc(100% - 2rem));
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.38rem;
+  border-radius: 999px;
+  background: #fffdf7;
+  border: 1.5px solid #d9b689;
+  box-shadow: 0 4px 0 rgba(168, 126, 78, 0.22), 0 10px 24px rgba(68, 42, 18, 0.18);
+}
+
+.planet-rehearsal.papercraft-immersive .ac-typing-collapse {
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 0;
+  background: #f6ead4;
+  color: #5b3b24;
+  flex: none;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-typing-collapse.is-recording {
+  background: #d85a3a;
+  color: #fffdf7;
+  box-shadow: 0 0 0 4px rgba(216, 90, 58, 0.22);
+}
+
+.ac-typing-bar input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0.32rem 0.7rem;
+  border: 0 !important;
+  background: transparent !important;
+  color: #3f2b1c;
+  font-size: 0.94rem;
+  outline: none;
+}
+
+.ac-typing-bar input::placeholder {
+  color: #93785c;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-send-btn {
+  min-height: 38px;
+  padding: 0.3rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid #b85a1f;
+  background: linear-gradient(180deg, #ea8b48 0%, #d46d2b 100%);
+  color: #fffdf8;
+  font-size: 0.88rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.planet-rehearsal.papercraft-immersive .ac-send-btn:disabled {
+  background: #e2d5c1;
+  border-color: #d0bfa4;
+  color: #8c755b;
+  opacity: 0.9;
+}
+
+/* Override top toolbar colors on 3D Tea Shop to match Morning.jpg fresh sage + cream tokens */
+.planet-scene-tea-shop.planet-shop .planet-toolbar {
+  background: none;
+}
+
+.planet-scene-tea-shop.planet-shop .planet-toolbar > img {
+  display: none;
+}
+
+.planet-scene-tea-shop.planet-shop .planet-toolbar .planet-round {
+  background: linear-gradient(180deg, #fffdf6 0%, #f5ead5 100%);
+  border: 1.5px solid #dec39c;
+  color: #2f6b51;
+  box-shadow: 0 2.5px 0 rgba(154, 118, 74, 0.25), 0 6px 14px rgba(72, 48, 22, 0.14);
+}
+
+.planet-scene-tea-shop.planet-shop .planet-toolbar h1 {
+  background: linear-gradient(180deg, #fffdf6 0%, #f5ead5 100%);
+  border: 1.5px solid #dec39c;
+  color: #4b311e;
+  box-shadow: 0 2.5px 0 rgba(154, 118, 74, 0.25), 0 6px 14px rgba(72, 48, 22, 0.14);
+}
+
+/* Responsive mobile layout */
+@media (max-width: 780px) {
+  .ac-meta-row {
+    padding-inline-end: 0;
+  }
+  .ac-dialogue-cluster {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .ac-choice-cloud {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    width: min(340px, 94%);
+    align-self: flex-end;
+    padding: 0.85rem 1.15rem;
+  }
+  .ac-cloud-box {
+    min-height: 132px;
+    padding: 1.95rem 2.2rem 2.25rem 1.7rem;
+  }
+  .planet-rehearsal.papercraft-immersive .ac-replay-btn {
+    left: auto;
+    right: 1.5rem;
+    top: 1.1rem;
+  }
+  .ac-drag-hint {
+    top: 4.1rem;
+    font-size: 0.72rem;
+    padding: 0.2rem 0.65rem;
+  }
+}
+
+/* Accessibility: Reduced motion & Strong contrast */
+:is(.app-shell.reduce-motion, .planet-reduce-motion) .ac-caret {
+  animation: none;
+}
+
+.strong-contrast .ac-cloud-svg path,
+.strong-contrast .ac-choice-svg path {
+  stroke: #12172b;
+  stroke-width: 4;
+}
+
+.strong-contrast .ac-input-capsule,
+.strong-contrast .ac-typing-bar,
+.strong-contrast .ac-nameplate {
+  border-color: #12172b;
+}

@@ -1,0 +1,164 @@
+.planet-rehearsal.papercraft-immersive.planet-shop:is(.planet-scene-tea-shop,.planet-scene-service-counter,.planet-scene-bus-route) .planet-stage {
+  --tea-ink:#254b3e; --tea-muted:#576755; --tea-line:#c7bda3; --tea-sheet:#fffaf0;
+  background:var(--tea-sheet); color:var(--tea-ink); overflow:auto; animation:none;
+}
+.planet-rehearsal:is(.planet-scene-tea-shop,.planet-scene-service-counter,.planet-scene-bus-route).planet-shop .planet-stage .planet-toolbar {
+  position:absolute; inset:0 auto auto 0; width:56%; padding:clamp(10px,2vw,28px);
+  background:none; flex-wrap:nowrap;
+}
+.planet-rehearsal:is(.planet-scene-tea-shop,.planet-scene-service-counter,.planet-scene-bus-route).planet-shop .planet-stage .planet-toolbar h1,
+.planet-rehearsal:is(.planet-scene-tea-shop,.planet-scene-service-counter,.planet-scene-bus-route).planet-shop .planet-stage .planet-toolbar button {
+  background:var(--tea-sheet); color:var(--tea-ink); box-shadow:0 2px 6px #62431c12;
+  border:1px solid #c9bea380; backdrop-filter:none;
+}
+:is(.planet-scene-tea-shop,.planet-scene-service-counter,.planet-scene-bus-route).planet-shop .planet-toolbar > img {display:none}
+.tea-layout {display:grid; width:100%; min-width:0; align-self:stretch; grid-template-columns:minmax(0,56fr) minmax(380px,44fr); flex:1; min-height:max(100dvh,590px)}
+.tea-scene {display:flex; flex-direction:column; min-width:0; background:#f1e7df}
+.tea-film {position:relative; flex:1; min-height:0; overflow:hidden}
+.tea-film :is(video,img) {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:58% center; pointer-events:none}
+.tea-film video {opacity:0}
+.tea-film video.current {opacity:1}
+.tea-caption {background:var(--pc-grain),#fbf6e9; padding:12px 8% 28px; box-shadow:0 -2px 12px #4337180a; min-height:clamp(142px,21dvh,208px)}
+.tea-caption > div {display:flex; align-items:center; justify-content:space-between; color:var(--tea-muted)}
+.tea-caption span {display:flex; align-items:center; gap:12px; letter-spacing:.14em}
+.tea-caption span::before {content:""; width:26px; height:3px; background:#b6703b; border-radius:50%; transform:rotate(-4deg)}
+.tea-caption p {font:400 clamp(1.45rem,2.3vw,2.25rem)/1.5 var(--font-display); overflow-wrap:anywhere; max-height:24dvh; overflow:auto}
+.tea-desk {min-width:0; min-height:0; display:grid; place-items:center; background:var(--pc-grain),radial-gradient(ellipse at top left,#66816a,#415d4b 85%); padding:clamp(24px,5dvh,70px) clamp(24px,4vw,76px)}
+.tea-paper {
+  width:min(100%,540px); height:min(100%,840px); min-width:0; min-height:0; align-self:center;
+  position:relative; display:flex; flex-direction:column; background:var(--pc-grain),var(--tea-sheet);
+  padding:clamp(12px,2.6dvh,32px) clamp(18px,2.4vw,42px) 10px;
+  box-shadow:0 16px 34px #162d2340,2px 5px 6px #162d2326;
+}
+.tea-paper::before,.tea-paper::after {
+  content:""; position:absolute; height:9px; top:-8px; left:0; right:0;
+  background:linear-gradient(135deg,transparent 6px,var(--tea-sheet) 6.5px) 0 0/12px 12px repeat-x;
+}
+.tea-paper::after {top:auto; bottom:-8px; transform:rotate(180deg)}
+.tea-layout button {color:inherit; font:inherit; border:1px solid transparent; padding:.38em .62em; background:transparent; border-radius:8px; box-shadow:none}
+.tea-layout button:hover:enabled {background:#eee9d9; color:var(--tea-ink); border-color:#d2c5a5}
+.tea-layout :is(button,select,textarea):focus-visible {outline:3px solid #9a5017; outline-offset:-2px}
+.tea-layout button.tea-primary {flex:1; color:#fffdf6; background:var(--tea-ink); border-radius:10px; min-height:48px; letter-spacing:.08em; font-weight:600}
+.tea-layout button.tea-primary:hover:enabled {background:#163b2c; color:white}
+.tea-tabs,.tea-line,.tea-foot,.tea-kicker {display:flex; align-items:center; justify-content:space-between; gap:8px}
+.tea-tabs {border-bottom:1px dashed var(--tea-line); padding-bottom:12px}
+.tea-tabs button {font:400 clamp(1.24rem,1.9vw,1.68rem)/1.3 var(--font-display); padding:.2em .38em; color:var(--tea-muted)}
+.tea-tabs button[aria-pressed=true] {color:var(--tea-ink); border-bottom:3px solid #a75b32; border-radius:0}
+.tea-tabs span {margin-left:auto; font:400 1.06rem/1.15 var(--font-display); padding:5px 9px; border:1.5px solid currentColor; border-radius:5px; transform:rotate(4deg); color:#964827}
+.tea-menu,.tea-log {min-height:0; flex:1 1 0; overflow:auto; scrollbar-width:thin; overscroll-behavior:contain}
+.tea-menu {display:flex; flex-direction:column}
+.tea-kicker {font-size:.95rem; color:var(--tea-muted); padding:clamp(10px,2dvh,22px) 8px 5px}
+.tea-menu .tea-row {width:100%; display:flex; align-items:center; flex:1; gap:clamp(8px,1.4vw,24px); text-align:left; padding:8px; min-height:66px; font:400 clamp(1.18rem,1.7vw,1.6rem)/1.34 var(--font-display); border-bottom:1px solid #e3dccb; border-radius:0}
+.tea-menu .tea-row img {width:clamp(36px,5vw,70px); height:clamp(48px,11dvh,99px); object-fit:contain; filter:drop-shadow(1px 3px 2px #6f4b2914)}
+.tea-menu .tea-row small {display:block; font:400 .88rem/1.45 var(--font-ui); color:var(--tea-muted)}
+.tea-price {margin-left:auto; font:500 1rem var(--font-ui); white-space:nowrap}
+.tea-row i {display:grid; place-items:center; width:23px; height:23px; flex:none; border-radius:50%; border:1.5px solid #849685; font:700 1rem/1 var(--font-ui)}
+.tea-row[aria-pressed=true] i {background:var(--tea-ink); color:white}
+.tea-menu .tea-row[aria-pressed=true] {background:#e8efdd; border-radius:8px}
+.tea-menu:has(.tea-flavors) .tea-row img {height:clamp(42px,8dvh,75px)}
+.tea-flavors {display:grid; grid-template-columns:.7fr 1fr 1fr; gap:8px; padding:10px 0}
+.tea-flavors label {display:grid; gap:3px; font-size:.9rem; min-width:0}
+.tea-flavors select {width:100%; font-size:1rem; border:1px solid var(--tea-line); color:var(--tea-ink); background:#fffdf5; min-height:44px; padding:3px; border-radius:6px}
+.tea-checkout {border-top:1px dashed var(--tea-line); display:grid; gap:8px; padding:clamp(10px,2.2dvh,20px) 0 4px}
+.tea-foot {padding-top:6px; color:var(--tea-muted); font-size:.92rem; gap:1px}
+.tea-foot button {display:inline-flex; align-items:center; padding-inline:.2em; gap:4px}
+.tea-foot img {width:30px; height:30px; object-fit:contain}
+.tea-log {padding:0; list-style:none; overflow-wrap:anywhere}
+.tea-log li {display:grid; gap:3px; padding:13px 0; border-bottom:1px solid #dfd8c7; font-size:1.07rem}
+.tea-log strong {font-size:.9rem; color:var(--tea-muted)}
+.tea-log strong small {margin-inline-start:.65rem; font-size:.78rem; color:var(--tea-muted); font-weight:400}
+.tea-log .desk-context {color:var(--tea-muted); font:400 1.08rem/1.5 var(--font-display); padding:14px 1px}
+.tea-paper .tea-status {font-size:.86rem; text-align:center; line-height:1.45}
+.desk-assist,.desk-hint,.sheet-actions {display:flex; align-items:center; justify-content:space-between; gap:6px}
+.desk-assist button,.desk-hint button {font-size:.94rem; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#a0aa98; flex-shrink:0}
+.desk-hint {padding:8px 10px; border-left:3px solid #a76336; background:#f3ebd8}
+.desk-hint span {overflow-wrap:anywhere}
+.tea-paper {height:min(90dvh,840px); min-height:540px; overflow-wrap:anywhere}
+.tea-layout {height:max(100dvh,610px); flex:none; grid-template-rows:minmax(0,1fr)}
+.tea-scene {min-height:0}
+.travel-film {display:flex; align-items:center; background:var(--pc-grain),#f7ecdf; border-bottom:1px solid #ded4bd}
+.planet-scene-bus-route .travel-film {background:var(--pc-grain),#edeedc}
+.travel-film :is(video,img) {object-fit:contain; object-position:center; padding-top:clamp(48px,9dvh,86px)}
+.planet-scene-service-counter .tea-desk {background:var(--pc-grain),linear-gradient(135deg,#728d92,#405e68)}
+.planet-scene-service-counter .tea-layout {--tea-ink:#234952; --tea-muted:#3e5a60}
+.practice-sheet {flex:1; min-height:0; display:flex; flex-direction:column; overflow:auto; scrollbar-width:thin}
+.route-heading,.office-heading {display:flex; align-items:center; gap:18px; padding:1rem 0; border-bottom:1px dashed var(--tea-line); font:400 1.55rem/1.4 var(--font-display)}
+.practice-sheet small {display:block; font:400 .92rem/1.5 var(--font-ui); color:var(--tea-muted)}
+.route-heading strong {display:grid; place-items:center; width:64px; height:64px; border-radius:50%; border:3px double; font:700 1.8rem var(--font-ui); flex:none}
+.route-stops,.office-steps {list-style:none; padding:0; flex:1; display:flex; flex-direction:column; margin-block:10px}
+.route-stops li {display:flex; align-items:center; position:relative; gap:12px; padding-inline-start:1rem; min-height:42px; flex:1}
+.route-stops li:not(:last-child)::before {content:""; width:2px; position:absolute; top:50%; height:100%; left:calc(1rem + 7px); background:#90a385}
+.route-stops i {display:block; width:16px; height:16px; border-radius:50%; background:var(--tea-sheet); border:2px solid #638164; position:relative; flex:none}
+.route-stops .destination {font-weight:700; color:#853e1e}
+.destination i {background:#a75429; border-color:#a75429}
+.office-heading {justify-content:space-between}
+.office-heading span {font-size:1rem}
+.office-steps li {display:flex; align-items:center; gap:4px; justify-content:space-between; flex:1; padding:10px 0; border-bottom:1px solid #e3dccb}
+.office-steps li[aria-current] {background:#e5eeeb}
+.office-steps label {display:flex; gap:12px; align-items:center; flex:1; min-height:44px; cursor:pointer}
+.office-steps input {width:21px; height:21px; accent-color:var(--tea-ink); flex:none}
+.office-steps button {flex:none; border:1px solid var(--tea-line); font-size:.93rem}
+.sheet-actions {padding-top:10px; border-top:1px dashed var(--tea-line); flex-wrap:wrap}
+.sheet-actions button {font-size:.94rem}
+.tea-log li:has(strong[data-user]) strong {color:#974d22}
+.tea-prompts {display:flex; flex-wrap:wrap; gap:6px; padding-block:10px}
+.tea-prompts button {font-size:.92rem; border:1px solid var(--tea-line); border-radius:12px}
+.tea-form textarea {display:block; width:100%; resize:none; border:1px solid #a8ab96; border-radius:9px; padding:10px; background:#fffdf7; color:inherit; font-size:1rem; margin-bottom:10px}
+.tea-status {padding:5px 0; max-height:5em; overflow:auto; overflow-wrap:anywhere; color:var(--tea-muted)}
+.strong-contrast .tea-layout {--tea-ink:#102a1c; --tea-muted:#192918; --tea-line:#574b34; --tea-sheet:#fff}
+:is(.planet-scene-tea-shop,.planet-scene-service-counter,.planet-scene-bus-route).planet-shop:has(.planet-inline) .tea-layout {filter:brightness(.72)}
+@media (min-width:861px) and (max-height:710px) {
+  .tea-desk {padding-block:20px}
+  .tea-tabs {padding-bottom:6px}
+  .tea-flavors {padding-block:4px}
+  .tea-menu .tea-row {padding-block:3px}
+  .tea-foot {padding-top:0}
+  .tea-caption {padding-block:5px 14px; min-height:110px}
+}
+@media (max-width:860px) {
+  .tea-layout {height:auto; flex:none}
+  .tea-scene {flex:none}
+  .tea-desk .tea-paper {height:max(500px,55dvh,31rem); min-height:500px}
+  .tea-desk .tea-paper:has(.desk-hint) {min-height:max(560px,35rem)}
+  .tea-desk {align-items:stretch}
+  .tea-scene .travel-film {height:clamp(208px,30dvh,370px)}
+  .tea-scene .travel-film :is(video,img) {object-position:center; padding-top:50px}
+  .tea-layout .tea-caption p {max-height:13dvh}
+  .tea-paper .tea-status {font-size:.8rem}
+  .tea-log li {padding:8px 0}
+  .desk-assist button {font-size:.9rem; padding-inline:5px}
+  .route-heading,.office-heading {padding:8px 0; font-size:1.28rem}
+  .route-heading strong {width:48px; height:48px; font-size:1.4rem}
+  .route-stops li {padding-left:0; min-height:36px}
+  .route-stops li:not(:last-child)::before {left:7px}
+  .office-steps label {gap:5px}
+  .practice-sheet small {font-size:.82rem}
+  .tea-form textarea {margin-bottom:6px}
+  .tea-log .desk-context {font-size:1rem; padding:8px 1px}
+  .tea-log:focus-visible {outline-offset:-3px}
+  .desk-hint {font-size:.91rem; padding:4px}
+  .planet-rehearsal:is(.planet-scene-tea-shop,.planet-scene-service-counter,.planet-scene-bus-route).planet-shop .planet-stage .planet-toolbar {width:100%; padding:6px 9px; gap:5px}
+  .planet-rehearsal:is(.planet-scene-tea-shop,.planet-scene-service-counter,.planet-scene-bus-route).planet-shop .planet-stage .planet-toolbar h1 {font-size:1rem; padding:5px 7px}
+  .tea-layout {display:flex; flex-direction:column; min-height:max(100dvh,800px)}
+  .tea-film {flex:none; height:clamp(175px,27dvh,320px)}
+  .tea-film video,.tea-film img {object-position:55% 33%}
+  .tea-caption {padding:5px 4% 10px; min-height:0; display:flex; align-items:center; gap:10px}
+  .tea-caption p {font-size:1.15rem; flex:1}
+  .tea-caption span {display:none}
+  .tea-caption button {font-size:.86rem; padding:2px}
+  .tea-desk {padding:18px 4%; display:flex; flex:1; justify-content:center; min-height:520px}
+  .tea-paper {padding:8px 5%; width:min(580px,100%)}
+  .tea-tabs {padding-bottom:5px}
+  .tea-menu .tea-row {padding:3px 6px; font-size:1.15rem; min-height:57px}
+  .tea-menu .tea-row img,.tea-menu:has(.tea-flavors) .tea-row img {width:38px; height:48px}
+  .tea-kicker {padding:6px 0 3px; font-size:.88rem}
+  .tea-checkout,.tea-flavors,.tea-prompts {padding-block:6px}
+  .tea-foot {padding:0}
+  .tea-foot img {width:22px; height:22px}
+  .tea-desk:has(.tea-log) {min-height:510px}
+}
+@media (max-width:375px) {
+  .tea-paper {padding-inline:10px}
+  .tea-form .tea-line button {padding-inline:5px}
+  .planet-shop:is(.planet-scene-tea-shop,.planet-scene-service-counter,.planet-scene-bus-route) .planet-toolbar .planet-tools {gap:2px}
+}

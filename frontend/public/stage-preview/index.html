@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EggHero 蛋蛋 · Three.js 纸艺立体书与 2D 沉浸预演效果预览</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ======================== VIEW 1: THREE.JS 3D POP-UP STORYBOOK ======================== -->
+  <section id="book-view" aria-label="Three.js 3D 纸艺立体书">
+    <canvas id="book-canvas"></canvas>
+    <div id="book-labels" aria-hidden="false"></div>
+
+    <header class="book-hud-top">
+      <div class="brand-pill">
+        <img src="../art/papercraft/cutouts/egghero-standee.webp" alt="蛋蛋" />
+        <div>
+          <h1>EggHero · 星星立体书</h1>
+          <p>点击任意纸艺小屋 → 先看预告选难度 → 平稳推门进入 2D 沉浸预演</p>
+        </div>
+      </div>
+      <div class="hud-actions">
+        <span class="star-pill" id="star-pill">★☆☆ 预演星光 0/4</span>
+        <button type="button" class="chip-btn" id="btn-mood">🌻 今日心情</button>
+        <button type="button" class="chip-btn" id="btn-flat" aria-pressed="false">切换 2D 平铺</button>
+        <button type="button" class="chip-btn" id="btn-reduce" aria-pressed="false">减少动态</button>
+      </div>
+    </header>
+
+    <!-- 2D Flat Fallback Grid -->
+    <div id="flat-grid-view" aria-label="2D 平铺场景选择">
+      <div class="flat-cards" id="flat-cards-root"></div>
+    </div>
+
+    <!-- Bottom Quick Scene Switch Dock -->
+    <nav class="book-hud-bottom" aria-label="快速选景">
+      <span class="dock-hint">四大预演场景：</span>
+      <button type="button" class="dock-scene-btn" data-dock="tea-shop">🧋 纸艺奶茶店</button>
+      <button type="button" class="dock-scene-btn" data-dock="park-restroom">🌳 公园 · 问洗手间</button>
+      <button type="button" class="dock-scene-btn" data-dock="bus-route">🚌 公交站 · 问路</button>
+      <button type="button" class="dock-scene-btn" data-dock="service-counter">🪟 社区办事窗口</button>
+    </nav>
+
+    <!-- Mood Sticker Drawer (Merged Diary + Treehole Preview) -->
+    <aside id="mood-drawer" aria-label="今日心情打卡">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:var(--indigo);font-size:16px;">🌻 今日心情打卡</strong>
+        <button type="button" class="chip-btn" id="btn-close-mood" style="min-height:30px;padding:3px 10px;">收起</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">合并后的心情记录：选一枚蛋蛋贴纸，轻轻记下今天的感受。</p>
+      <div class="mood-grid" id="mood-grid"></div>
+      <div id="mood-status" style="font-size:12.5px;color:var(--sage);font-weight:700;"></div>
+    </aside>
+  </section>
+
+  <!-- Step 1: Warm Cream Paper Preview Card (Sensory Buffer Before Entering) -->
+  <div id="preview-backdrop" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="preview-card">
+      <div class="preview-head">
+        <div class="preview-head-left">
+          <img id="preview-thumb" class="preview-thumb" src="" alt="" />
+          <div>
+            <h2 id="preview-title">纸艺奶茶店</h2>
+            <div id="preview-role" class="preview-role">对方角色：奶茶店店员</div>
+          </div>
+        </div>
+        <button type="button" class="chip-btn" id="btn-cancel-preview">先看别的</button>
+      </div>
+      <p id="preview-goal" class="preview-goal"></p>
+      <span class="reassure-bar">🌿 随时可以暂停、请蛋蛋帮忙，或直接返回立体书</span>
+      <div class="diff-section">
+        <span class="diff-label">选择对方交流节奏（难度）：</span>
+        <div class="diff-grid" id="preview-diff-grid"></div>
+      </div>
+      <div class="preview-actions">
+        <button type="button" class="primary-btn" id="btn-enter-3d">走进现场 →</button>
+        <button type="button" class="chip-btn" id="btn-enter-skip">跳过推门动画直接进入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warm Cross-Dissolve Veil -->
+  <div id="transition-veil" aria-hidden="true"></div>
+
+  <!-- ======================== VIEW 2: 2D IMMERSIVE REHEARSAL STAGE ======================== -->
+  <section id="stage2d-view" aria-label="2D 沉浸预演舞台">
+    <div class="stage-bg-wrap">
+      <img id="stage-bg-img" class="stage-bg-img" src="" alt="" />
+      <div class="stage-vignette"></div>
+    </div>
+
+    <header class="stage-topbar">
+      <div class="stage-topbar-left">
+        <button type="button" class="chip-btn" id="btn-back-book">← 回到立体书</button>
+        <div class="stage-title-badge">
+          <strong id="stage-scene-title">纸艺奶茶店</strong>
+          <span id="stage-role-pill">奶茶店店员</span>
+        </div>
+        <select id="stage-diff-select" class="diff-switch-select" aria-label="切换对话难度"></select>
+      </div>
+      <div class="hud-actions">
+        <button type="button" class="chip-btn" id="btn-stage-help">🥚 请蛋蛋帮忙</button>
+        <button type="button" class="chip-btn" id="btn-stage-end">📮 结束并盖邮票</button>
+      </div>
+    </header>
+
+    <div class="stage-landmarks" id="stage-landmarks"></div>
+    <div id="bus-route-wrap" style="display:none;text-align:center;"></div>
+
+    <div class="stage-character-layer">
+      <img id="stage-char-img" class="character-standee" src="" alt="角色立牌" />
+    </div>
+
+    <div class="stage-floor">
+      <div class="dialogue-row">
+        <div id="user-echo" class="user-echo" style="display:none;"></div>
+        <div class="clerk-bubble">
+          <div class="clerk-bubble-head">
+            <span id="bubble-speaker" class="clerk-name">奶茶店店员</span>
+            <span id="bubble-mode" class="mode-tag">效果预览模式</span>
+          </div>
+          <p id="bubble-text"></p>
+        </div>
+      </div>
+
+      <div class="props-strip" id="stage-props" aria-label="场景可点击交互道具"></div>
+
+      <div class="reply-tray">
+        <div class="quick-chips" id="stage-quick-chips"></div>
+        <form class="reply-form" id="stage-reply-form">
+          <input id="stage-input" type="text" placeholder="输入你想说的话，或点上方短句/道具互动…" maxlength="300" />
+          <button type="submit" class="primary-btn" style="min-height:42px;padding:8px 18px;">发送</button>
+          <button type="button" class="egg-help-btn" id="btn-egg-fab" title="呼唤蛋蛋帮忙">
+            <img src="../art/papercraft/cutouts/egghero-standee.webp" alt="蛋蛋" />
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage Overlay Modal (Big Cue Card / Help / Stamp Recap) -->
+  <div id="stage-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="stage-modal" id="stage-modal-content"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module">
+    import { PapercraftBook3D } from './book3d.js';
+    import { SCENES, BUS_STOPS, simulateLocalTurn, cutoutUrl } from './stage2d.js';
+
+    const $ = (id) => document.getElementById(id);
+    const bookView = $('book-view');
+    const flatView = $('flat-grid-view');
+    const previewBackdrop = $('preview-backdrop');
+    const veil = $('transition-veil');
+    const stage2d = $('stage2d-view');
+    const modalBackdrop = $('stage-modal-backdrop');
+    const modalContent = $('stage-modal-content');
+    const moodDrawer = $('mood-drawer');
+
+    const completedScenes = new Set();
+    let reduceMotion = false;
+    let flatMode = false;
+    let pendingSceneId = null;
+    let pendingDifficulty = 'direct';
+    let activeStage = null;
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('is-open');
+      window.clearTimeout(showToast._timer);
+      showToast._timer = window.setTimeout(() => t.classList.remove('is-open'), 2200);
+    }
+
+    function updateStarPill() {
+      const n = completedScenes.size;
+      $('star-pill').textContent = `${'★'.repeat(n)}${'☆'.repeat(4 - n)} 预演星光 ${n}/4`;
+    }
+
+    // Build Mood Sticker Grid (5 egg mood stickers)
+    const MOODS = [
+      ['mood-01.webp', '开心'],
+      ['mood-02.webp', '平静'],
+      ['mood-03.webp', '有点紧张'],
+      ['mood-04.webp', '有点累'],
+      ['mood-05.webp', '说不清'],
+    ];
+    const moodGrid = $('mood-grid');
+    MOODS.forEach(([file, label]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mood-btn';
+      btn.innerHTML = `<img src="${cutoutUrl(file)}" alt="${label}" /><span>${label}</span>`;
+      btn.addEventListener('click', () => {
+        moodGrid.querySelectorAll('.mood-btn').forEach((b) => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        $('mood-status').textContent = `✓ 已记录今日心情「${label}」，向日葵又长大了一点！`;
+      });
+      moodGrid.appendChild(btn);
+    });
+
+    // Build 2D Flat Fallback Cards
+    const flatRoot = $('flat-cards-root');
+    Object.values(SCENES).forEach((sc) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'flat-card';
+      card.innerHTML = `<img src="${cutoutUrl(sc.thumb)}" alt="${sc.title}" /><strong>${sc.title}</strong><small>${sc.goal}</small>`;
+      card.addEventListener('click', () => openPreview(sc.id));
+      flatRoot.appendChild(card);
+    });
+
+    // Init Real Three.js 3D Papercraft Storybook
+    const book3d = new PapercraftBook3D($('book-canvas'), $('book-labels'), {
+      onSelect(id) {
+        if (id === 'mood' || id === 'mood-mailbox') {
+          moodDrawer.classList.toggle('is-open');
+          return;
+        }
+        if (id === 'egghero') {
+          showToast('蛋蛋：慢慢来，先挑一个你想练习的小屋吧！');
+          return;
+        }
+        if (SCENES[id]) openPreview(id);
+      },
+      onTab(tabId) {
+        if (tabId === 'tab-mood') moodDrawer.classList.toggle('is-open');
+        else if (tabId === 'tab-flat') toggleFlat();
+        else if (tabId === 'tab-album') showToast(`邮册里已收集 ${completedScenes.size} 枚预演邮票`);
+      },
+    });
+
+    function openPreview(sceneId) {
+      const sc = SCENES[sceneId];
+      if (!sc) return;
+      moodDrawer.classList.remove('is-open');
+      pendingSceneId = sceneId;
+      pendingDifficulty = sc.defaultDifficulty;
+      book3d.focusScene(sceneId);
+
+      $('preview-thumb').src = cutoutUrl(sc.thumb);
+      $('preview-title').textContent = `${sc.title} · 预演预告`;
+      $('preview-role').textContent = `你将遇见：${sc.role}`;
+      $('preview-goal').textContent = sc.goal;
+      $('btn-enter-3d').textContent = `${sc.cta} →`;
+
+      const diffGrid = $('preview-diff-grid');
+      diffGrid.innerHTML = '';
+      sc.difficulties.forEach((d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'diff-btn' + (d.id === pendingDifficulty ? ' is-selected' : '') + (d.friction ? ' is-friction' : '');
+        b.innerHTML = `${d.label}<small>${d.desc}</small>`;
+        b.addEventListener('click', () => {
+          pendingDifficulty = d.id;
+          diffGrid.querySelectorAll('.diff-btn').forEach((x) => x.classList.remove('is-selected'));
+          b.classList.add('is-selected');
+        });
+        diffGrid.appendChild(b);
+      });
+
+      document.querySelectorAll('[data-dock]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.dock === sceneId);
+      });
+      previewBackdrop.classList.add('is-open');
+    }
+
+    function closePreview() {
+      previewBackdrop.classList.remove('is-open');
+      document.querySelectorAll('[data-dock]').forEach((b) => b.classList.remove('is-active'));
+      book3d.resetSelection();
+    }
+
+    function launchInto2D(skipAnim = false) {
+      const sceneId = pendingSceneId;
+      const diff = pendingDifficulty;
+      previewBackdrop.classList.remove('is-open');
+      if (skipAnim || reduceMotion || flatMode) {
+        enterStage2D(sceneId, diff);
+        return;
+      }
+      // Step 2: Straight linear Three.js camera push-in -> Step 3: Warm paper cross-dissolve
+      book3d.pushIntoScene(sceneId, () => {
+        veil.classList.add('is-active');
+        window.setTimeout(() => {
+          enterStage2D(sceneId, diff);
+          window.setTimeout(() => veil.classList.remove('is-active'), 260);
+        }, 220);
+      });
+    }
+
+    async function tryBackendCreate(sceneId, difficulty) {
+      try {
+        const res = await fetch('/api/rehearsal/sessions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ scene: sceneId, difficulty, dynamic: true }),
+          signal: AbortSignal.timeout(2500),
+        });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      }
+    }
+
+    async function enterStage2D(sceneId, difficulty) {
+      const sc = SCENES[sceneId];
+      activeStage = {
+        sceneId,
+        difficulty,
+        phase: 'ordering',
+        emotion: 'smile',
+        items: [],
+        landmarks: [],
+        cardScanned: false,
+        misheardOnce: false,
+        frictionResolved: false,
+        lastUser: '',
+        lastClerk: sc.greet(difficulty),
+        backendSession: null,
+        modeText: '离线脚本预览',
+      };
+
+      bookView.classList.add('is-hidden');
+      stage2d.classList.add('is-open');
+      renderStage2D();
+
+      // Opportunistically attach to live FastAPI backend if running on same origin
+      const live = await tryBackendCreate(sceneId, difficulty);
+      if (live && activeStage && activeStage.sceneId === sceneId && activeStage.difficulty === difficulty) {
+        activeStage.backendSession = live;
+        activeStage.lastClerk = live.messages?.[0]?.text || activeStage.lastClerk;
+        activeStage.emotion = live.clerk_emotion || 'smile';
+        activeStage.modeText = live.roleplay_available ? '已连后端 · AgentArts 就绪' : '已连后端 · 本地规则';
+        renderStage2D();
+      }
+    }
+
+    function renderStage2D() {
+      if (!activeStage) return;
+      const sc = SCENES[activeStage.sceneId];
+      const roleName = sc.roleFor ? sc.roleFor(activeStage.difficulty) : sc.role;
+
+      $('stage-bg-img').src = cutoutUrl(sc.bg);
+      $('stage-char-img').src = cutoutUrl(sc.characterFor(activeStage.difficulty, activeStage));
+      $('stage-scene-title').textContent = sc.title;
+      $('stage-role-pill').textContent = roleName;
+      $('bubble-speaker').textContent = roleName;
+      $('bubble-text').textContent = activeStage.lastClerk;
+
+      const modeEl = $('bubble-mode');
+      modeEl.textContent = activeStage.modeText;
+      modeEl.classList.toggle('is-cloud', activeStage.modeText.includes('AgentArts') || activeStage.modeText.includes('云端'));
+
+      const echo = $('user-echo');
+      if (activeStage.lastUser) {
+        echo.style.display = 'block';
+        echo.textContent = `你：${activeStage.lastUser}`;
+      } else {
+        echo.style.display = 'none';
+      }
+
+      // Difficulty quick switcher in top bar
+      const sel = $('stage-diff-select');
+      sel.innerHTML = '';
+      sc.difficulties.forEach((d) => {
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = d.label;
+        opt.selected = d.id === activeStage.difficulty;
+        sel.appendChild(opt);
+      });
+
+      // Landmarks
+      const lmRoot = $('stage-landmarks');
+      lmRoot.innerHTML = activeStage.landmarks.map((l) => `<span class="landmark-chip">✓ ${l}</span>`).join('');
+
+      // Bus interactive route dots bar (count to 4th red dot!)
+      const busWrap = $('bus-route-wrap');
+      if (activeStage.sceneId === 'bus-route') {
+        busWrap.style.display = 'block';
+        busWrap.innerHTML = `<div class="bus-route-strip"><span>17 路线路图（点一点数到第 4 个红点）：</span>${BUS_STOPS.map((s) =>
+          `<button type="button" class="route-dot-btn${s.target ? ' is-target' : ''}${activeStage.checkedStop === s.idx ? ' is-checked' : ''}" data-stop="${s.idx}"><i></i>${s.idx}. ${s.name}</button>`
+        ).join('')}</div>`;
+        busWrap.querySelectorAll('[data-stop]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.stop);
+            activeStage.checkedStop = idx;
+            const stop = BUS_STOPS.find((s) => s.idx === idx);
+            if (stop?.target) {
+              if (!activeStage.landmarks.includes('数清第 4 个红点：人民广场东门')) {
+                activeStage.landmarks.push('数清第 4 个红点：人民广场东门');
+              }
+              showToast('对了！第 4 个红点就是「人民广场东门」，听到报站后门下！');
+            } else if (stop?.name === '人民公园') {
+              showToast('注意：这是第 2 站「人民公园」，不是「人民广场东门」哦！');
+            } else {
+              showToast(`第 ${idx} 站：${stop.name}`);
+            }
+            renderStage2D();
+          });
+        });
+      } else {
+        busWrap.style.display = 'none';
+      }
+
+      // Interactive Tabletop Props
+      const propsRoot = $('stage-props');
+      propsRoot.innerHTML = '';
+      sc.props(activeStage).forEach((p) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'prop-card-btn' + (p.highlight ? ' is-highlight' : '');
+        b.innerHTML = `<img src="${cutoutUrl(p.file)}" alt="" /><span>${p.label}</span>`;
+        b.addEventListener('click', () => handlePropClick(p));
+        propsRoot.appendChild(b);
+      });
+
+      // Quick Reply Chips
+      const chipsRoot = $('stage-quick-chips');
+      chipsRoot.innerHTML = '';
+      sc.quickChips(activeStage).forEach((line) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quick-chip';
+        b.textContent = line;
+        b.addEventListener('click', () => sendUserLine(line));
+        chipsRoot.appendChild(b);
+      });
+    }
+
+    function handlePropClick(prop) {
+      if (!activeStage) return;
+      if (prop.action === 'say') {
+        void sendUserLine(prop.text);
+      } else if (prop.action === 'cue') {
+        openModal(`
+          <h3>📱 现实大字提示卡（可放大给对方看）</h3>
+          <div class="big-cue-text">${prop.text}</div>
+          <p>紧张开不了口时，直接把屏幕转向对方看也完全可以。</p>
+          <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" class="primary-btn" id="m-send-cue">把这句话发给对方</button>
+            <button type="button" class="chip-btn" id="m-close">收起卡片</button>
+          </div>
+        `);
+        $('m-send-cue').addEventListener('click', () => { closeModal(); void sendUserLine(prop.text); });
+        $('m-close').addEventListener('click', closeModal);
+      } else if (prop.action === 'bus-scan') {
+        activeStage.cardScanned = true;
+        showToast('滴！模拟刷乘车码 2 元成功');
+        void sendUserLine('师傅，我刷好乘车码了，刚才滴了一声，请问这车到人民广场东门吗？');
+      } else if (prop.action === 'tea-menu') {
+        openModal(`
+          <h3>🧋 纸艺奶茶店菜单</h3>
+          <p style="margin-top:8px;">• 珍珠奶茶 · 12 元（经典奶香）<br>• 茉莉奶绿 · 10 元（清香不腻）<br>• 柠檬果茶 · 9 元（酸甜清爽）</p>
+          <p style="margin-top:8px;color:var(--muted);">糖度：无糖 / 三分糖 / 半糖 / 正常糖 ｜ 冰量：去冰 / 少冰 / 正常冰 / 热的</p>
+          <div style="margin-top:16px;text-align:right;"><button type="button" class="primary-btn" id="m-close">看好了</button></div>
+        `);
+        $('m-close').addEventListener('click', closeModal);
+      } else if (prop.action === 'tea-pay') {
+        activeStage.phase = 'pickup';
+        activeStage.emotion = 'serve';
+        activeStage.lastClerk = '模拟付款完成，饮品已经做好啦！请点击下方取餐码领取，慢用哦。';
+        showToast('饮品做好了！店员切换为双手递奶茶立牌');
+        renderStage2D();
+      } else if (prop.action === 'tea-collect') {
+        activeStage.phase = 'collected';
+        activeStage.emotion = 'serve';
+        activeStage.lastClerk = '这是你的饮品，谢谢你！今天点单非常顺利，随时可以点右上角结束盖邮票。';
+        renderStage2D();
+      }
+    }
+
+    async function sendUserLine(text) {
+      if (!activeStage || !text.trim()) return;
+      const clean = text.trim();
+      activeStage.lastUser = clean;
+
+      // Try live FastAPI turn if session exists
+      if (activeStage.backendSession) {
+        try {
+          const s = activeStage.backendSession;
+          const res = await fetch(`/api/rehearsal/sessions/${s.id}/turns`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'text', text: clean, version: s.version, turn_id: crypto.randomUUID() }),
+            signal: AbortSignal.timeout(14000),
+          });
+          if (res.ok) {
+            const next = await res.json();
+            activeStage.backendSession = next;
+            activeStage.lastClerk = next.messages?.at(-1)?.text || activeStage.lastClerk;
+            activeStage.emotion = next.clerk_emotion || activeStage.emotion;
+            activeStage.phase = next.phase || activeStage.phase;
+            if (Array.isArray(next.landmarks)) activeStage.landmarks = next.landmarks;
+            activeStage.modeText = next.mode === 'cloud' ? 'AgentArts 真实扮演' : next.mode === 'direct' ? 'MaaS 直连扮演' : '后端本地规则';
+            renderStage2D();
+            return;
+          }
+        } catch {
+          // fall through to offline simulator smoothly
+        }
+      }
+
+      activeStage.lastClerk = simulateLocalTurn(activeStage.sceneId, activeStage, clean);
+      renderStage2D();
+    }
+
+    function openHelpModal() {
+      if (!activeStage) return;
+      const sc = SCENES[activeStage.sceneId];
+      const chips = sc.helpSuggestions(activeStage);
+      openModal(`
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <img src="${cutoutUrl('egghero-standee.webp')}" style="width:52px;height:48px;object-fit:contain;" alt="蛋蛋" />
+          <div><h3>蛋蛋场外小帮手</h3><p style="font-size:12.5px;color:var(--muted);">卡壳很正常，不着急。可以直接点下面任意一句说出口：</p></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+          ${chips.map((c) => `<button type="button" class="quick-chip" data-help-say="${c}" style="text-align:left;padding:10px 14px;">“${c}”</button>`).join('')}
+        </div>
+        <div style="margin-top:16px;text-align:right;"><button type="button" class="chip-btn" id="m-close">继续自己说</button></div>
+      `);
+      modalContent.querySelectorAll('[data-help-say]').forEach((b) => {
+        b.addEventListener('click', () => { closeModal(); void sendUserLine(b.dataset.helpSay); });
+      });
+      $('m-close').addEventListener('click', closeModal);
+    }
+
+    function openStampRecap() {
+      if (!activeStage) return;
+      const sc = SCENES[activeStage.sceneId];
+      completedScenes.add(activeStage.sceneId);
+      updateStarPill();
+      openModal(`
+        <h3 style="text-align:center;">📮 本次预演已盖章成一枚邮票</h3>
+        <div class="stamp-recap">
+          <img src="${cutoutUrl(sc.bg)}" alt="${sc.title}" />
+          <strong style="color:var(--indigo);font-size:15px;">${sc.title}</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">EggHero · 星星立体书纪念邮票</div>
+        </div>
+        <p style="text-align:center;">你已经按自己的节奏完成了这次练习${activeStage.landmarks.length ? `，确认了 ${activeStage.landmarks.length} 个关键信息` : ''}。</p>
+        <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;">
+          <button type="button" class="primary-btn" id="m-back-book">回到 3D 立体书</button>
+          <button type="button" class="chip-btn" id="m-stay">留在现场再练一句</button>
+        </div>
+      `);
+      $('m-back-book').addEventListener('click', () => { closeModal(); backToBook(); });
+      $('m-stay').addEventListener('click', closeModal);
+    }
+
+    function backToBook() {
+      stage2d.classList.remove('is-open');
+      bookView.classList.remove('is-hidden');
+      book3d.resetCamera();
+      activeStage = null;
+    }
+
+    function openModal(html) {
+      modalContent.innerHTML = html;
+      modalBackdrop.classList.add('is-open');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('is-open');
+    }
+
+    function toggleFlat() {
+      flatMode = !flatMode;
+      flatView.classList.toggle('is-open', flatMode);
+      $('btn-flat').setAttribute('aria-pressed', String(flatMode));
+      $('btn-flat').textContent = flatMode ? '回到 3D 立体书' : '切换 2D 平铺';
+    }
+
+    // Wire Global Controls
+    $('btn-cancel-preview').addEventListener('click', closePreview);
+    previewBackdrop.addEventListener('click', (e) => { if (e.target === previewBackdrop) closePreview(); });
+    $('btn-enter-3d').addEventListener('click', () => launchInto2D(false));
+    $('btn-enter-skip').addEventListener('click', () => launchInto2D(true));
+    $('btn-back-book').addEventListener('click', backToBook);
+    $('btn-stage-help').addEventListener('click', openHelpModal);
+    $('btn-egg-fab').addEventListener('click', openHelpModal);
+    $('btn-stage-end').addEventListener('click', openStampRecap);
+    $('btn-mood').addEventListener('click', () => moodDrawer.classList.toggle('is-open'));
+    $('btn-close-mood').addEventListener('click', () => moodDrawer.classList.remove('is-open'));
+    $('btn-flat').addEventListener('click', toggleFlat);
+    $('btn-reduce').addEventListener('click', () => {
+      reduceMotion = !reduceMotion;
+      document.body.classList.toggle('reduce-motion', reduceMotion);
+      book3d.setReduceMotion(reduceMotion);
+      $('btn-reduce').setAttribute('aria-pressed', String(reduceMotion));
+      showToast(reduceMotion ? '已开启减少动态：关闭视差与推镜动画' : '已恢复柔和动效');
+    });
+
+    $('stage-diff-select').addEventListener('change', (e) => {
+      if (!activeStage) return;
+      void enterStage2D(activeStage.sceneId, e.target.value);
+    });
+
+    $('stage-reply-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = $('stage-input');
+      if (input.value.trim()) {
+        void sendUserLine(input.value);
+        input.value = '';
+      }
+    });
+
+    modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
+
+    document.querySelectorAll('[data-dock]').forEach((btn) => {
+      btn.addEventListener('click', () => openPreview(btn.dataset.dock));
+    });
+
+    // Support URL hash / query deep-link for instant preview screenshots (e.g. ?scene=park-restroom&diff=rushed)
+    const params = new URLSearchParams(location.search);
+    const initialScene = params.get('scene');
+    if (initialScene && SCENES[initialScene]) {
+      const d = params.get('diff') || SCENES[initialScene].defaultDifficulty;
+      void enterStage2D(initialScene, d);
+    }
+  </script>
+</body>
+</html>

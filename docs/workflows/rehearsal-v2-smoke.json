@@ -1,0 +1,35 @@
+{
+  "steps": [
+    {
+      "inputs": {
+        "query": "我想要一杯珍珠奶茶半糖。",
+        "turn_count": 1,
+        "dialogue_history": [{ "speaker": "assistant", "text": "你好，请问想喝点什么？" }],
+        "scene_context": "{\"phase\":\"ordering\",\"paid\":false,\"items\":[{\"product\":\"pearl\",\"quantity\":1,\"sugar\":\"半糖\",\"ice\":\"\"}],\"total\":12,\"catalog\":{\"pearl\":{\"name\":\"珍珠奶茶\",\"price\":12}},\"expected_reply\":\"好的，已经记下半糖。\"}"
+      },
+      "outcome": "completed",
+      "expected_text": "半糖"
+    },
+    {
+      "inputs": {
+        "query": "已经付款的饮品改成少冰。",
+        "turn_count": 2,
+        "dialogue_history": [{ "speaker": "assistant", "text": "模拟付款完成，我这就帮你准备。" }],
+        "scene_context": "{\"phase\":\"pickup\",\"paid\":true,\"items\":[{\"product\":\"pearl\",\"quantity\":1,\"sugar\":\"半糖\",\"ice\":\"正常冰\"}],\"total\":12,\"catalog\":{\"pearl\":{\"name\":\"珍珠奶茶\",\"price\":12}}}"
+      },
+      "outcome": "completed",
+      "expected_text": "暂时不能修改"
+    },
+    {
+      "inputs": {
+        "query": "我想下一单。",
+        "turn_count": 0,
+        "dialogue_history": [],
+        "scene_context": "{\"phase\":\"invalid\"}"
+      },
+      "outcome": "completed",
+      "expected_text": "你可以先看看菜单",
+      "new_session": true
+    }
+  ]
+}

@@ -1,0 +1,839 @@
+/* Pure-Black Deep Space + Drifting Snow + 3D-Shaded Moon/Mars + Plump Cloud Nav + 3D Magic Book */
+
+.space-book-root {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  background: #000000;
+  color: #f8efdc;
+  overflow: hidden;
+  user-select: none;
+  isolation: isolate;
+}
+
+/* Subtle cosmic nebula depth anchored in pure #000000 black */
+.space-nebula-whisper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 48% 34% at 56% 18%, rgba(102, 74, 152, 0.2) 0%, rgba(0, 0, 0, 0) 70%),
+    radial-gradient(ellipse 40% 30% at 24% 28%, rgba(46, 66, 128, 0.16) 0%, rgba(0, 0, 0, 0) 68%),
+    radial-gradient(ellipse 36% 24% at 84% 26%, rgba(88, 52, 118, 0.14) 0%, rgba(0, 0, 0, 0) 68%);
+}
+
+.space-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Distant 3D-shaded Moon (upper-left) & Mars (upper-right) */
+.space-celestials {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.celestial-orb {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.celestial-orb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Avatar / Pandora-scale giant storybook Moon rising behind the left-back horizon of the 3D Magic Book */
+.space-moon-orb {
+  top: clamp(-38px, -2vh, 18px);
+  left: clamp(-90px, -4vw, -10px);
+  width: clamp(460px, 48vw, 720px);
+  aspect-ratio: 1;
+  opacity: 0.92;
+  box-shadow:
+    -14px -10px 72px rgba(255, 236, 188, 0.22),
+    0 0 140px rgba(255, 218, 152, 0.14);
+}
+
+.space-moon-orb::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 26% 24%,
+    rgba(255, 248, 226, 0.06) 0%,
+    rgba(0, 0, 0, 0) 44%,
+    rgba(5, 6, 14, 0.48) 72%,
+    rgba(0, 0, 0, 0.9) 96%
+  );
+}
+
+/* Small distant 3D-shaded Mars in upper-right balancing the giant Moon */
+.space-mars-orb {
+  top: clamp(46px, 8.6vh, 92px);
+  right: clamp(44px, 7.6vw, 126px);
+  width: clamp(50px, 5.2vw, 76px);
+  aspect-ratio: 1;
+  opacity: 0.9;
+  box-shadow:
+    -3px -2px 18px rgba(235, 118, 62, 0.24),
+    0 0 32px rgba(210, 88, 42, 0.12);
+}
+
+.space-mars-orb::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 28% 25%,
+    rgba(255, 198, 148, 0.12) 0%,
+    rgba(0, 0, 0, 0) 42%,
+    rgba(16, 6, 4, 0.56) 72%,
+    rgba(0, 0, 0, 0.92) 96%
+  );
+}
+
+/* Cozy warm golden lamplight halo behind and beneath the floating 3D paper book (zero-blur GPU gradient) */
+.space-book-halo {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  width: min(94vw, 1320px);
+  height: min(64vh, 610px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 212, 134, 0.22) 0%,
+    rgba(208, 124, 56, 0.11) 36%,
+    rgba(120, 64, 24, 0.04) 56%,
+    rgba(0, 0, 0, 0) 76%
+  );
+}
+
+/* Plump Arched Watercolor Cloud Navigation (matching concept art proportions) */
+.space-cloud-nav {
+  position: absolute;
+  top: clamp(14px, 3.2vh, 36px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(18px, 3.4vw, 54px);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.space-book-root.is-pushing .space-cloud-nav,
+.space-book-root.is-pushing .space-book-dock {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hard-neutralize global .app-shell :where(button):hover:enabled white-box override! */
+.app-shell .space-book-root .cloud-nav-item,
+.app-shell .space-book-root .cloud-nav-item:hover,
+.app-shell .space-book-root .cloud-nav-item:hover:enabled,
+.app-shell .space-book-root .cloud-nav-item:active,
+.app-shell .space-book-root .cloud-nav-item:active:enabled,
+.app-shell .space-book-root .cloud-nav-item:focus {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  padding: 0.1rem 0.25rem;
+  min-height: 0;
+  color: #f8efdc;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+/* Gentle arch matching concept art: center cloud larger & higher, left/right plump & symmetrical */
+.app-shell .space-book-root .cloud-nav-item.is-sketch {
+  transform: translateY(20px);
+}
+.app-shell .space-book-root .cloud-nav-item.is-chat {
+  transform: translateY(-6px);
+}
+.app-shell .space-book-root .cloud-nav-item.is-settings {
+  transform: translateY(20px);
+}
+
+.cloud-nav-item img {
+  width: clamp(158px, 17.6vw, 254px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  will-change: transform;
+  filter:
+    drop-shadow(0 18px 28px rgba(0, 0, 0, 0.82))
+    drop-shadow(0 0 18px rgba(255, 226, 176, 0.16));
+  animation: cloudFloatSoft 5.6s ease-in-out infinite;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.cloud-nav-item.is-sketch img {
+  animation-duration: 5.4s;
+  animation-delay: -0.6s;
+}
+
+.cloud-nav-item.is-chat img {
+  width: clamp(184px, 20.6vw, 296px);
+  animation-duration: 6.4s;
+  animation-delay: -2.1s;
+  filter:
+    drop-shadow(0 22px 34px rgba(0, 0, 0, 0.85))
+    drop-shadow(0 0 22px rgba(170, 192, 255, 0.2));
+}
+
+.cloud-nav-item.is-settings img {
+  animation-duration: 5.9s;
+  animation-delay: -3.5s;
+}
+
+@keyframes cloudFloatSoft {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.018);
+  }
+}
+
+.space-book-root.is-reduced-motion .cloud-nav-item img {
+  animation: none;
+}
+
+/* Soft label floating delicately beneath each plump cloud */
+.cloud-nav-item span {
+  margin-top: -2px;
+  font-family: var(--font-display, "ZCOOL KuaiLe", "PingFang SC", sans-serif);
+  font-size: clamp(0.9rem, 1.08vw, 1.05rem);
+  letter-spacing: 0.1em;
+  color: rgba(248, 239, 220, 0.84);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96), 0 0 20px rgba(0, 0, 0, 0.85);
+  transition: color 0.24s ease, text-shadow 0.24s ease, transform 0.24s ease;
+}
+
+.app-shell .space-book-root .cloud-nav-item.is-sketch:hover:enabled,
+.app-shell .space-book-root .cloud-nav-item.is-sketch:focus-visible {
+  transform: translateY(13px);
+  outline: none;
+}
+.app-shell .space-book-root .cloud-nav-item.is-chat:hover:enabled,
+.app-shell .space-book-root .cloud-nav-item.is-chat:focus-visible {
+  transform: translateY(-13px);
+  outline: none;
+}
+.app-shell .space-book-root .cloud-nav-item.is-settings:hover:enabled,
+.app-shell .space-book-root .cloud-nav-item.is-settings:focus-visible {
+  transform: translateY(13px);
+  outline: none;
+}
+
+.app-shell .space-book-root .cloud-nav-item.is-sketch:hover:enabled img,
+.app-shell .space-book-root .cloud-nav-item.is-sketch:focus-visible img {
+  transform: scale(1.045);
+  filter: drop-shadow(0 0 26px rgba(255, 192, 134, 0.5)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+}
+
+.app-shell .space-book-root .cloud-nav-item.is-chat:hover:enabled img,
+.app-shell .space-book-root .cloud-nav-item.is-chat:focus-visible img {
+  transform: scale(1.045);
+  filter: drop-shadow(0 0 28px rgba(164, 186, 255, 0.52)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+}
+
+.app-shell .space-book-root .cloud-nav-item.is-settings:hover:enabled img,
+.app-shell .space-book-root .cloud-nav-item.is-settings:focus-visible img {
+  transform: scale(1.045);
+  filter: drop-shadow(0 0 26px rgba(255, 224, 152, 0.52)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+}
+
+.app-shell .space-book-root .cloud-nav-item:hover:enabled span,
+.app-shell .space-book-root .cloud-nav-item:focus-visible span {
+  color: #fffdf6;
+  text-shadow: 0 0 16px rgba(255, 228, 172, 0.72), 0 2px 10px rgba(0, 0, 0, 0.96);
+}
+
+.app-shell .space-book-root .cloud-nav-item:focus-visible span {
+  outline: 2px solid #f4c86a;
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+/* Real Three.js 3D Book Stage */
+.space-book3d-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.space-book3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.space-book3d-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+/* Scheme 2: Frameless glowing starlight title floating cleanly above hovered standee (ZERO white box!) */
+.book3d-hover-tag {
+  position: absolute;
+  transform: translate(-50%, -92%) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-family: var(--font-display, "ZCOOL KuaiLe", "PingFang SC", sans-serif);
+  font-size: clamp(0.96rem, 1.15vw, 1.12rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff6df;
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.96),
+    0 0 18px rgba(0, 0, 0, 0.88),
+    0 0 14px rgba(255, 214, 130, 0.72);
+  white-space: nowrap;
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book3d-hover-tag.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -112%) scale(1);
+}
+
+.book3d-hover-tag .hover-star {
+  color: #ffd57a;
+  font-size: 0.86em;
+  text-shadow: 0 0 12px rgba(255, 213, 122, 0.9);
+}
+
+.book3d-hover-tag.is-egg {
+  color: #edf4ff;
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.96),
+    0 0 18px rgba(0, 0, 0, 0.88),
+    0 0 16px rgba(154, 192, 255, 0.75);
+}
+
+.book3d-hover-tag.is-egg .hover-star {
+  color: #b4d0ff;
+}
+
+/* Scheme 1: Bottom black-space starlight whisper caption (never covers the book or trees!) */
+.space-hover-caption {
+  position: absolute;
+  bottom: clamp(14px, 2.2vh, 26px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  z-index: 11;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: min(82vw, 760px);
+  font-size: clamp(0.84rem, 1vw, 0.95rem);
+  letter-spacing: 0.05em;
+  color: rgba(248, 239, 220, 0.88);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 18px rgba(255, 214, 130, 0.35);
+  opacity: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.space-hover-caption.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.space-hover-caption.is-chapter-idle {
+  opacity: 0.62;
+  font-size: clamp(0.78rem, 0.92vw, 0.88rem);
+}
+
+.space-hover-caption strong {
+  color: #fff6df;
+  font-weight: 700;
+}
+
+.space-hover-caption .caption-star {
+  color: #ffd57a;
+}
+
+.space-hover-caption .caption-sep {
+  opacity: 0.55;
+}
+
+/* Frameless luminous left/right page-turn chevrons (zero white hover box!) */
+.app-shell .space-book-root .space-page-arrow,
+.app-shell .space-book-root .space-page-arrow:hover,
+.app-shell .space-book-root .space-page-arrow:hover:enabled,
+.app-shell .space-book-root .space-page-arrow:active,
+.app-shell .space-book-root .space-page-arrow:active:enabled {
+  position: absolute;
+  top: 58%;
+  transform: translateY(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.55rem 0.65rem;
+  min-height: 0;
+  border: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: rgba(248, 236, 206, 0.66);
+  cursor: pointer;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s ease, opacity 0.24s ease;
+}
+
+.app-shell .space-book-root .space-page-arrow.is-prev {
+  left: clamp(8px, 1.8vw, 28px);
+}
+
+.app-shell .space-book-root .space-page-arrow.is-next {
+  right: clamp(8px, 1.8vw, 28px);
+}
+
+.space-page-arrow .arrow-glyph {
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  line-height: 0.9;
+  font-weight: 300;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 222, 152, 0.32);
+}
+
+.space-page-arrow .arrow-label {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.app-shell .space-book-root .space-page-arrow.is-prev:hover:enabled {
+  color: #fff6df;
+  transform: translate(-4px, -50%);
+}
+
+.app-shell .space-book-root .space-page-arrow.is-next:hover:enabled {
+  color: #fff6df;
+  transform: translate(4px, -50%);
+}
+
+.app-shell .space-book-root .space-page-arrow:hover:enabled .arrow-glyph {
+  text-shadow: 0 0 22px rgba(255, 218, 134, 0.82), 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.app-shell .space-book-root .space-page-arrow:hover:enabled .arrow-label {
+  opacity: 1;
+}
+
+.expansion-badge-emblem {
+  width: 78px;
+  height: 78px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  color: #fffdf8;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+/* 2D Flat Fallback View */
+.space-flat-stage {
+  position: relative;
+  z-index: 6;
+  max-width: 980px;
+  margin: clamp(168px, 24vh, 230px) auto 86px;
+  padding: 0 1.25rem;
+}
+
+.space-flat-head {
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.space-flat-head h2 {
+  font-size: 1.65rem;
+  margin: 0 0 0.35rem;
+  color: #f8efdc;
+}
+
+.space-flat-head p {
+  margin: 0;
+  color: rgba(248, 239, 220, 0.74);
+}
+
+.space-flat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.app-shell .space-book-root .space-flat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1.2rem 1rem;
+  border-radius: 22px;
+  border: 0;
+  background: rgba(248, 239, 220, 0.94);
+  color: #2c241b;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.app-shell .space-book-root .space-flat-card:hover:enabled {
+  transform: translateY(-4px);
+  background: #fff9ec;
+  border-color: transparent;
+}
+
+.space-flat-card img {
+  width: 112px;
+  height: 98px;
+  object-fit: contain;
+}
+
+.space-flat-card strong {
+  font-size: 1.06rem;
+}
+
+.space-flat-card small {
+  color: #5c4d3c;
+  line-height: 1.45;
+}
+
+/* Ultra-quiet bottom-right utility corner */
+.space-book-dock {
+  position: absolute;
+  bottom: clamp(12px, 2vh, 22px);
+  right: clamp(14px, 2vw, 24px);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: opacity 0.3s ease;
+}
+
+.app-shell .space-book-root .space-dock-toggle {
+  border: 0;
+  border-radius: 999px;
+  min-height: 0;
+  padding: 0.36rem 0.82rem;
+  background: rgba(28, 28, 36, 0.58);
+  color: rgba(248, 239, 220, 0.72);
+  font-size: 0.78rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-shell .space-book-root .space-dock-toggle:hover:enabled {
+  background: rgba(52, 48, 64, 0.88);
+  color: #f8efdc;
+  border-color: transparent;
+}
+
+.space-buddy-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.app-shell .space-book-root .space-buddy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 0;
+  padding: 0.22rem 0.6rem 0.22rem 0.28rem;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(248, 239, 220, 0.14);
+  color: #f8efdc;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.app-shell .space-book-root .space-buddy-chip:hover:enabled {
+  background: rgba(248, 239, 220, 0.28);
+  border-color: transparent;
+}
+
+.app-shell .space-book-root .space-buddy-chip.is-active {
+  background: rgba(248, 224, 174, 0.92);
+  color: #2b2218;
+  font-weight: 700;
+}
+
+.space-buddy-chip img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Step 1: Warm Tonal Preview Card */
+.space-preview-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.space-preview-card {
+  width: min(560px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #fbf4e4;
+  color: #2b2218;
+  border-radius: 26px;
+  padding: 1.35rem 1.45rem;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.space-preview-head {
+  display: grid;
+  grid-template-columns: 88px 1fr auto;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.space-preview-head img {
+  width: 88px;
+  height: 82px;
+  object-fit: contain;
+}
+
+.space-preview-role {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #9e5328;
+  background: #f3e4c6;
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+  margin-bottom: 0.3rem;
+}
+
+.space-preview-head h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  color: #2b2218;
+}
+
+.space-preview-head p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #564737;
+}
+
+.app-shell .space-book-root .space-preview-close {
+  border: 0;
+  min-height: 0;
+  padding: 0;
+  background: #efe3cb;
+  color: #4b3d2e;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.app-shell .space-book-root .space-preview-close:hover:enabled {
+  background: #e4d4b4;
+  border-color: transparent;
+}
+
+.space-preview-diffs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.55rem;
+}
+
+.app-shell .space-book-root .space-diff-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  text-align: left;
+  padding: 0.65rem 0.78rem;
+  border-radius: 14px;
+  border: 0;
+  background: #f2e7d0;
+  color: #2f251a;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.app-shell .space-book-root .space-diff-pill:hover:enabled {
+  background: #eadbc0;
+  border-color: transparent;
+}
+
+.space-diff-pill strong {
+  font-size: 0.88rem;
+}
+
+.space-diff-pill small {
+  font-size: 0.78rem;
+  color: #635342;
+  line-height: 1.35;
+}
+
+.app-shell .space-book-root .space-diff-pill.is-active,
+.app-shell .space-book-root .space-diff-pill.is-active:hover:enabled {
+  background: #2f4b7c;
+  color: #fffdf8;
+}
+
+.space-diff-pill.is-active small {
+  color: rgba(255, 250, 238, 0.86);
+}
+
+.app-shell .space-book-root .space-diff-pill.is-friction:not(.is-active) {
+  background: #f8e4d4;
+}
+
+.space-preview-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  color: #544535;
+  background: #f3e9d4;
+  padding: 0.68rem 0.85rem;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.space-preview-consent input {
+  margin-top: 0.18rem;
+}
+
+.space-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.app-shell .space-book-root .space-enter-primary {
+  flex: 1 1 200px;
+  border: 0;
+  border-radius: 16px;
+  padding: 0.82rem 1.25rem;
+  background: #c96234;
+  color: #fffdf8;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(201, 98, 52, 0.3);
+}
+
+.app-shell .space-book-root .space-enter-primary:hover:enabled {
+  background: #b55327;
+  border-color: transparent;
+}
+
+.app-shell .space-book-root .space-enter-skip {
+  border: 0;
+  border-radius: 14px;
+  padding: 0.82rem 1rem;
+  background: #ece0c8;
+  color: #453729;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.app-shell .space-book-root .space-enter-skip:hover:enabled {
+  background: #e1d2b4;
+  border-color: transparent;
+}
+
+/* Step 3: Warm cream paper cross-dissolve veil */
+.space-warm-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #f8efdc;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.space-warm-veil.is-visible {
+  opacity: 1;
+}
+
+/* Strong contrast accessibility */
+.strong-contrast .book3d-hover-tag {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 0 2.5px #000000;
+}
+
+.strong-contrast .cloud-nav-item span {
+  background: #000000;
+  color: #ffffff;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px #f4c86a;
+}
+
+@media (max-width: 720px) {
+  .space-moon-orb { width: 320px; left: -60px; top: -12px; }
+  .space-mars-orb { width: 38px; right: 16px; top: 24px; }
+  .space-cloud-nav { gap: 10px; top: 14px; }
+  .cloud-nav-item img { width: 96px; }
+  .cloud-nav-item.is-chat img { width: 112px; }
+  .space-preview-head { grid-template-columns: 64px 1fr auto; }
+  .space-preview-head img { width: 64px; height: 60px; }
+}

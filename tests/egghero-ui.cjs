@@ -1,0 +1,155 @@
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE ?? "playwright");
+const assert = require("node:assert/strict");
+require("node:fs").mkdirSync(".local/ui-audit/after", { recursive: true });
+const url = process.env.EGGHERO_TEST_URL ?? "http://127.0.0.1:5184";
+(async () => {
+ const browser = await chromium.launch({ channel:"msedge" });
+ const errors = [];
+ try {
+ for (const [name,width,height] of [["desktop",1440,950],["mobile",390,844]]) {
+  const context = await browser.newContext({ viewport:{width,height} });
+  const page = await context.newPage();
+  page.on("pageerror", error => errors.push(String(error)));
+  const shot = async id => {
+   await page.evaluate(() => document.fonts.ready);
+   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, name+id);
+   await page.screenshot({path:".local/ui-audit/after/"+name+"-"+id+".png",fullPage:true});
+  };
+  const btn = (n,scope=page) => scope.getByRole("button",{name:n,exact:true});
+  async function go(card) {
+    await page.goto(url);
+    await page.locator(".home-card-"+card).click();
+  }
+  await page.goto(url+"/?preview=typography");
+  await page.locator(".type-review").waitFor();
+  const loads = await page.evaluate(async () => {
+    const fonts = ['400 24px "霞鹜臻楷"','700 24px "霞鹜文楷 TC"','400 24px "得意黑"','400 24px "思源黑体"','700 24px "思源黑体"'];
+    return Promise.all(fonts.map(async font => [font,(await document.fonts.load(font,"按自己的节奏")).some(face => face.status==="loaded")]));
+  });
+  assert(loads.every(item=>item[1]), JSON.stringify(loads));
+  await shot("typography");
+  await page.goto(url);
+  await page.locator(".home-card-support").waitFor();
+  await shot("home");
+  await go("rehearsal");
+  assert.equal(await page.getByRole("navigation", {name:"主导航"}).count(), 0);
+  assert.equal(await page.getByRole("navigation", {name:"手机底部导航"}).count(), 0);
+  const fillsViewport = (selector) => page.locator(selector).evaluate((node) => {
+    const rect = node.getBoundingClientRect();
+    return rect.left === 0 && rect.top === 0 && rect.width === innerWidth && rect.height >= innerHeight;
+  });
+  await btn("查看星球地图").click();
+  assert(await fillsViewport(".planet-map"), name + " map must fill the viewport");
+  assert(await page.locator(".planet-place").evaluateAll((nodes) => nodes.length === 5 && nodes.every((node) => {
+    const rect = node.getBoundingClientRect();
+    return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight;
+  })), name + " map labels must stay visible");
+  await shot("rehearsal-list");
+  await btn("查看插画场景").click();
+  await btn("奶茶店").click();
+  await btn("直接用文字进入").click();
+  await btn("推开店门").click();
+  await page.getByText("你好，请问想喝点什么？", {exact:true}).waitFor();
+  assert(await fillsViewport(".planet-stage"), name + " shop must fill the viewport");
+  await shot("rehearsal-planet");
+  await page.goto(url);
+  await go("rehearsal");
+  await btn("日常场景").click();
+  await btn("奶茶店取餐").click();
+  await page.getByRole("heading",{name:"确认情境与角色"}).waitFor();
+  await btn("开始预演").click();
+  await page.getByRole("log").getByText("奶茶店店员",{exact:true}).first().waitFor();
+  await btn("求助 / 看其他说法").click();
+  await page.getByRole("heading",{name:"场外蛋蛋",exact:true}).waitFor();
+  await btn("继续预演").click();
+  await btn("暂停").click();
+  await btn("继续预演").click();
+  await shot("rehearsal");
+  await btn("结束预演").click();
+  await btn("保存预演纪念卡").click();
+  await btn("打开我的邮册").waitFor();
+  await go("support");
+  await page.getByLabel("现在遇到什么场景？").fill("测试场景：询问公交车站");
+  await btn("开始陪伴").click();
+  await btn("下一步").click();
+  await btn("话术建议").click();
+  await btn("情绪安抚").click();
+  await page.getByLabel("想和蛋蛋说些什么？").fill("可以先帮我想一句开场白吗？");
+  await btn("发送消息").click();
+  await btn("停止生成").click();
+  await btn("重新发送").click();
+  await page.getByRole("log").getByText(/我在听/).waitFor();
+  await shot("support");
+  await btn("暂时休息").click();
+  await btn("继续陪伴").click();
+  await btn("结束陪伴").click();
+  await btn("保存实践记录").click();
+  await btn("去邮册查看实践记录").click();
+  await page.getByText("测试场景：询问公交车站",{exact:true}).waitFor();
+  await shot("album");
+  const realRecord=page.locator(".polaroids").getByRole("button").first();
+  await realRecord.click();
+  await btn("编辑",page.getByRole("dialog")).click();
+  await page.getByLabel("标题").fill("已编辑的实践记录");
+  await page.getByLabel("上传照片（可选）").setInputFiles({name:"photo.png",mimeType:"image/png",buffer:await page.screenshot()});
+  await page.getByRole("img",{name:"待保存的用户照片"}).waitFor();
+  await btn("保存记录",page.getByRole("dialog")).click();
+  await page.getByRole("dialog",{name:"已编辑的实践记录"}).waitFor();
+  await page.getByRole("dialog").getByText("用户照片",{exact:true}).waitFor();
+  await btn("删除",page.getByRole("dialog")).click();
+  await btn("确认删除").click();
+  await page.getByText("想收藏一次现实经历时，可以添加实践记录。").waitFor();
+  await go("diary");
+  if (name === "mobile") await btn("写一篇开心日记").click();
+  await page.getByLabel("今天过得怎么样？").fill("今天做完了喜欢的手工。");
+  await btn("保存日记").click();
+  await page.getByText("日记已保存，向日葵园里多了一朵。").waitFor();
+  await shot("diary");
+  await btn("打开第 1 朵向日葵对应的日记").click();
+  await btn("编辑",page.getByRole("dialog")).click();
+  await page.getByLabel("正文").fill("日记已编辑。");
+  await btn("保存记录",page.getByRole("dialog")).click();
+  await page.getByRole("dialog").getByText("日记已编辑。",{exact:true}).waitFor();
+  await go("diary");
+  await btn("打开第 1 朵向日葵对应的日记").click();
+  await page.getByRole("dialog").getByText("日记已编辑。",{exact:true}).waitFor();
+  await go("tree");
+  await btn("希望得到建议").click();
+  await page.getByLabel("写下你的心情吧").fill("今天有一点紧张。");
+  await btn("保存这次倾诉").click();
+  await page.getByText(/记录已保存。试着想/).waitFor();
+  await shot("tree");
+  await page.locator(".tree-history").getByRole("button").first().click();
+  await btn("编辑",page.getByRole("dialog")).click();
+  await page.getByLabel("正文").fill("今天有点疲惫。");
+  await btn("保存记录",page.getByRole("dialog")).click();
+  await page.getByRole("dialog").getByText("今天有点疲惫。",{exact:true}).waitFor();
+  const isolated = await browser.newContext();
+  assert.deepEqual(await (await isolated.request.get(url+"/api/records/tree")).json(),[]);
+  await isolated.close();
+  await btn("删除",page.getByRole("dialog")).click();
+  await btn("确认删除").click();
+  await page.getByText("保存的记录会出现在这里。").waitFor();
+  await btn("希望被倾听").click();
+  await page.getByLabel("写下你的心情吧").fill("我想慢慢讲完。");
+  await btn("保存这次倾诉").click();
+  await btn("听听蛋蛋的回应").click();
+  await page.getByText(/我在听。想从哪里聊起/).waitFor();
+  await page.goto(url);
+  await page.getByRole("textbox", { name: "和蛋蛋聊一聊" }).fill("先把这句存成草稿");
+  await page.reload();
+  assert.equal(await page.getByRole("textbox", { name: "和蛋蛋聊一聊" }).inputValue(), "先把这句存成草稿");
+  await btn("发送").click();
+  await btn("停止生成").click();
+  await page.getByText("已停止回复，可以重新发送").waitFor();
+  await btn("发送").click();
+  await page.getByRole("article", { name: "蛋蛋的回复" }).getByText(/我在听/).waitFor();
+  await context.close();
+ }
+ assert.deepEqual(errors,[]);
+ console.log("PASS: font loads, five modules, guest isolation, desktop and mobile screenshots");
+ } finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});
+
+
+

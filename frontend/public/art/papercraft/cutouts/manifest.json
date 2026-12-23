@@ -1,0 +1,295 @@
+{
+  "backgrounds": {
+    "ground-plaza": {
+      "file": "ground-plaza.webp",
+      "size": [
+        1024,
+        682
+      ]
+    },
+    "tea-counter-bg": {
+      "file": "tea-counter-bg.webp",
+      "size": [
+        1024,
+        576
+      ]
+    },
+    "counter-bg": {
+      "file": "counter-bg.webp",
+      "size": [
+        1024,
+        576
+      ]
+    },
+    "park-ginkgo-bg": {
+      "file": "park-ginkgo-bg.jpg",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    "bus-interior-bg": {
+      "file": "bus-interior-bg.jpg",
+      "size": [
+        1600,
+        900
+      ]
+    }
+  },
+  "standees": {
+    "egghero-standee": {
+      "file": "egghero-standee.webp",
+      "size": [
+        996,
+        890
+      ]
+    },
+    "tea-kiosk": {
+      "file": "tea-kiosk.webp",
+      "size": [
+        766,
+        675
+      ]
+    },
+    "library-cottage": {
+      "file": "library-cottage.webp",
+      "size": [
+        1012,
+        871
+      ]
+    },
+    "clerk-smile": {
+      "file": "clerk-smile.webp",
+      "size": [
+        584,
+        1018
+      ]
+    },
+    "clerk-serve": {
+      "file": "clerk-serve.webp",
+      "size": [
+        510,
+        1024
+      ]
+    },
+    "counter-staff": {
+      "file": "counter-staff.webp",
+      "size": [
+        553,
+        988
+      ]
+    },
+    "park-gate": {
+      "file": "park-gate.png",
+      "size": [
+        1200,
+        919
+      ]
+    },
+    "bus-stop": {
+      "file": "bus-stop.png",
+      "size": [
+        1194,
+        911
+      ]
+    },
+    "park-auntie": {
+      "file": "park-auntie.png",
+      "size": [
+        820,
+        1191
+      ]
+    },
+    "park-guard": {
+      "file": "park-guard.png",
+      "size": [
+        1138,
+        1193
+      ]
+    },
+    "bus-driver": {
+      "file": "bus-driver.png",
+      "size": [
+        960,
+        1191
+      ]
+    }
+  },
+  "sprites": {
+    "prop-arch.webp": {
+      "source": "props-sheet.jpg",
+      "size": [
+        407,
+        343
+      ]
+    },
+    "prop-tree.webp": {
+      "source": "props-sheet.jpg",
+      "size": [
+        294,
+        349
+      ]
+    },
+    "prop-bush.webp": {
+      "source": "props-sheet.jpg",
+      "size": [
+        276,
+        195
+      ]
+    },
+    "prop-sunflower.webp": {
+      "source": "props-sheet.jpg",
+      "size": [
+        193,
+        310
+      ]
+    },
+    "prop-mailbox.webp": {
+      "source": "props-sheet.jpg",
+      "size": [
+        182,
+        285
+      ]
+    },
+    "tea-pearl.webp": {
+      "source": "tea-props-sheet.jpg",
+      "size": [
+        226,
+        319
+      ]
+    },
+    "tea-jasmine.webp": {
+      "source": "tea-props-sheet.jpg",
+      "size": [
+        226,
+        320
+      ]
+    },
+    "tea-lemon.webp": {
+      "source": "tea-props-sheet.jpg",
+      "size": [
+        227,
+        321
+      ]
+    },
+    "tea-ticket.webp": {
+      "source": "tea-props-sheet.jpg",
+      "size": [
+        281,
+        221
+      ]
+    },
+    "mood-01.webp": {
+      "source": "mood-stickers-sheet.jpg",
+      "size": [
+        192,
+        181
+      ]
+    },
+    "mood-02.webp": {
+      "source": "mood-stickers-sheet.jpg",
+      "size": [
+        188,
+        181
+      ]
+    },
+    "mood-03.webp": {
+      "source": "mood-stickers-sheet.jpg",
+      "size": [
+        191,
+        181
+      ]
+    },
+    "mood-04.webp": {
+      "source": "mood-stickers-sheet.jpg",
+      "size": [
+        191,
+        181
+      ]
+    },
+    "mood-05.webp": {
+      "source": "mood-stickers-sheet.jpg",
+      "size": [
+        190,
+        180
+      ]
+    },
+    "book-extra-01.webp": {
+      "source": "book-extras-sheet.jpg",
+      "size": [
+        381,
+        665
+      ]
+    },
+    "book-extra-02.webp": {
+      "source": "book-extras-sheet.jpg",
+      "size": [
+        509,
+        314
+      ]
+    },
+    "book-extra-03.webp": {
+      "source": "book-extras-sheet.jpg",
+      "size": [
+        505,
+        101
+      ]
+    },
+    "park-prop-01.png": {
+      "source": "park-props-sheet.jpg",
+      "size": [
+        271,
+        404
+      ]
+    },
+    "park-prop-02.png": {
+      "source": "park-props-sheet.jpg",
+      "size": [
+        502,
+        379
+      ]
+    },
+    "park-prop-03.png": {
+      "source": "park-props-sheet.jpg",
+      "size": [
+        472,
+        408
+      ]
+    },
+    "park-prop-04.png": {
+      "source": "park-props-sheet.jpg",
+      "size": [
+        527,
+        419
+      ]
+    },
+    "bus-prop-01.png": {
+      "source": "bus-props-sheet.jpg",
+      "size": [
+        277,
+        422
+      ]
+    },
+    "bus-prop-02.png": {
+      "source": "bus-props-sheet.jpg",
+      "size": [
+        633,
+        370
+      ]
+    },
+    "bus-prop-03.png": {
+      "source": "bus-props-sheet.jpg",
+      "size": [
+        397,
+        399
+      ]
+    },
+    "bus-prop-04.png": {
+      "source": "bus-props-sheet.jpg",
+      "size": [
+        240,
+        427
+      ]
+    }
+  }
+}

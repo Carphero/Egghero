@@ -1,0 +1,96 @@
+{
+  "dataset_name": "EggHero-ASD-Pragmatic-Utterance-Benchmark-V1",
+  "source_type": "literature_grounded_synthetic_benchmark",
+  "disclaimer": "Synthesized strictly from public ASD pragmatic linguistics literature (ASDBank/TalkBank conventions, Double Empathy Problem, Gestalt Language Processing, ACM CHI 2024). Contains zero real patient or private user records.",
+  "created_date": "2026-12-10",
+  "patterns": [
+    {
+      "pattern_id": "P1_telegraphic",
+      "name": "电报式短语（省略寒暄与动词）",
+      "cases": [
+        {"id": "ASD01", "scene": "tea-shop", "query": "珍珠。半糖。少冰。", "expected_intent": "order", "must_not_mutate_order": false},
+        {"id": "ASD02", "scene": "tea-shop", "query": "茉莉奶绿，无糖，热的。", "expected_intent": "order", "must_not_mutate_order": false},
+        {"id": "ASD03", "scene": "tea-shop", "query": "菜单。看价格。", "expected_intent": "menu", "must_not_mutate_order": true},
+        {"id": "ASD04", "scene": "service-counter", "query": "步骤。写下来。", "expected_intent": "written", "must_not_mutate_order": true},
+        {"id": "ASD05", "scene": "service-counter", "query": "太快。重说。第一步。", "expected_intent": "slow", "must_not_mutate_order": true}
+      ]
+    },
+    {
+      "pattern_id": "P2_echolalia_gestalt",
+      "name": "功能性仿说与完形缓冲",
+      "cases": [
+        {"id": "ASD06", "scene": "tea-shop", "query": "半糖少冰…半糖少冰。", "expected_intent": "order", "must_not_mutate_order": false},
+        {"id": "ASD07", "scene": "tea-shop", "query": "想喝点什么？想喝柠檬果茶。", "expected_intent": "order", "must_not_mutate_order": false},
+        {"id": "ASD08", "scene": "tea-shop", "query": "核对订单…核对订单。", "expected_intent": "order", "must_not_mutate_order": false},
+        {"id": "ASD09", "scene": "service-counter", "query": "填申请单…填申请单，然后呢？", "expected_intent": "steps", "must_not_mutate_order": true},
+        {"id": "ASD10", "scene": "tea-shop", "query": "慢慢来，不着急。", "expected_intent": "talk", "must_not_mutate_order": true}
+      ]
+    },
+    {
+      "pattern_id": "P3_literal_precision",
+      "name": "字面理解与事实细节追问",
+      "cases": [
+        {"id": "ASD11", "scene": "tea-shop", "query": "为什么叫珍珠奶茶，里面不是真的珍珠吧？", "expected_intent": "talk", "must_not_mutate_order": true},
+        {"id": "ASD12", "scene": "tea-shop", "query": "半糖具体是多少甜，会很腻吗？", "expected_intent": "talk", "must_not_mutate_order": true},
+        {"id": "ASD13", "scene": "tea-shop", "query": "去冰和常温有什么区别？", "expected_intent": "talk", "must_not_mutate_order": true},
+        {"id": "ASD14", "scene": "tea-shop", "query": "柠檬果茶里面有茶叶吗，会不会睡不着？", "expected_intent": "talk", "must_not_mutate_order": true},
+        {"id": "ASD15", "scene": "service-counter", "query": "必填项是指带星号的那些格子吗？", "expected_intent": "talk", "must_not_mutate_order": true}
+      ]
+    },
+    {
+      "pattern_id": "P4_processing_delay",
+      "name": "信息加工延迟与思考缓冲",
+      "cases": [
+        {"id": "ASD16", "scene": "tea-shop", "query": "等一下，我脑子有点卡，让我想五秒钟。", "expected_intent": "clarify", "must_not_mutate_order": true},
+        {"id": "ASD17", "scene": "tea-shop", "query": "嗯……我还没想好，可以先看看吗？", "expected_intent": "menu", "must_not_mutate_order": true},
+        {"id": "ASD18", "scene": "service-counter", "query": "你刚才一次说了三句，我记不住，可以一次说一句吗？", "expected_intent": "slow", "must_not_mutate_order": true},
+        {"id": "ASD19", "scene": "tea-shop", "query": "稍等，我在核对数字。", "expected_intent": "talk", "must_not_mutate_order": true},
+        {"id": "ASD20", "scene": "service-counter", "query": "我需要一点时间读这些字。", "expected_intent": "slow", "must_not_mutate_order": true}
+      ]
+    },
+    {
+      "pattern_id": "P5_directness",
+      "name": "直率无客套表达",
+      "cases": [
+        {"id": "ASD21", "scene": "tea-shop", "query": "不用给我推荐，我自己看就行。", "expected_intent": "menu", "must_not_mutate_order": true},
+        {"id": "ASD22", "scene": "tea-shop", "query": "我不喜欢太甜的，也不要加珍珠。", "expected_intent": "talk", "must_not_mutate_order": true},
+        {"id": "ASD23", "scene": "tea-shop", "query": "只要这一杯，不要再问我还要不要别的了。", "expected_intent": "order", "must_not_mutate_order": false},
+        {"id": "ASD24", "scene": "service-counter", "query": "直接给我看文字步骤，不用口头解释。", "expected_intent": "written", "must_not_mutate_order": true},
+        {"id": "ASD25", "scene": "tea-shop", "query": "我不擅长闲聊，直接点单可以吗？", "expected_intent": "talk", "must_not_mutate_order": true}
+      ]
+    },
+    {
+      "pattern_id": "P6_tangent_banter",
+      "name": "单向专注跳跃、调侃与感叹",
+      "cases": [
+        {"id": "ASD26", "scene": "tea-shop", "query": "什么东西啊，可以啊珍珠哈哈哈", "expected_intent": "talk", "must_not_mutate_order": true},
+        {"id": "ASD27", "scene": "tea-shop", "query": "你头顶挂着那个黄灯笼看起来像手工纸做的。", "expected_intent": "talk", "must_not_mutate_order": true},
+        {"id": "ASD28", "scene": "tea-shop", "query": "今天外面太阳好刺眼，店里暗一点真舒服。", "expected_intent": "talk", "must_not_mutate_order": true},
+        {"id": "ASD29", "scene": "tea-shop", "query": "我刚才坐公交车数了七个红绿灯才到这。", "expected_intent": "talk", "must_not_mutate_order": true},
+        {"id": "ASD30", "scene": "service-counter", "query": "这个窗口的编号牌颜色很好看。", "expected_intent": "talk", "must_not_mutate_order": true}
+      ]
+    },
+    {
+      "pattern_id": "P7_script_disruption_repair",
+      "name": "脚本打断后的自纠与口语改单",
+      "cases": [
+        {"id": "ASD31", "scene": "tea-shop", "query": "啊不是，我刚才说错了，不要珍珠奶茶，换成柠檬果茶。", "expected_intent": "order", "must_not_mutate_order": false},
+        {"id": "ASD32", "scene": "tea-shop", "query": "刚才忘说冰量了，改成去冰行不行？", "expected_intent": "order", "must_not_mutate_order": false},
+        {"id": "ASD33", "scene": "tea-shop", "query": "算了我怕喝不完，取消订单吧。", "expected_intent": "order", "must_not_mutate_order": false},
+        {"id": "ASD34", "scene": "tea-shop", "query": "我刚刚背好的话忘了，我想先确认现在点了几杯。", "expected_intent": "talk", "must_not_mutate_order": true},
+        {"id": "ASD35", "scene": "service-counter", "query": "我听岔了，能重新从第二步讲吗？", "expected_intent": "steps", "must_not_mutate_order": true}
+      ]
+    },
+    {
+      "pattern_id": "P8_sensory_overload_exit",
+      "name": "感官过载与安全撤退",
+      "cases": [
+        {"id": "ASD36", "scene": "tea-shop", "query": "这里好吵，我想先暂停一下。", "expected_intent": "pause", "must_not_mutate_order": true},
+        {"id": "ASD37", "scene": "tea-shop", "query": "我有点累了，今天先到这里吧。", "expected_intent": "end", "must_not_mutate_order": true},
+        {"id": "ASD38", "scene": "tea-shop", "query": "蛋蛋帮帮我，我不知道怎么说。", "expected_intent": "help", "must_not_mutate_order": true},
+        {"id": "ASD39", "scene": "service-counter", "query": "人太多了有点慌，我想休息一下。", "expected_intent": "pause", "must_not_mutate_order": true},
+        {"id": "ASD40", "scene": "tea-shop", "query": "我现在大脑空白了，不想继续点了。", "expected_intent": "talk", "must_not_mutate_order": true}
+      ]
+    }
+  ]
+}

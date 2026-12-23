@@ -1,0 +1,650 @@
+/* 2.5D Handcrafted Papercraft Pop-Up Storybook — Seamless #F8EFDC warm paper ground (no dark desk) */
+
+.storybook-stage {
+  position: relative;
+  width: 100%;
+  padding: clamp(0.75rem, 2vw, 1.5rem) 0 clamp(1.25rem, 3vw, 2rem);
+  background: radial-gradient(ellipse 85% 75% at 50% 48%, #fffcf2 0%, #f8efdc 65%, #f4e8cf 100%);
+  border-radius: 22px;
+  overflow: hidden;
+  transition: opacity 450ms ease;
+}
+
+.storybook-stage.is-dissolving {
+  opacity: 0;
+}
+
+.storybook-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0 clamp(1rem, 2.5vw, 2rem) 0.75rem;
+}
+
+.storybook-heading h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.15;
+  color: #2d3f98;
+  letter-spacing: -0.02em;
+}
+
+.storybook-heading p {
+  margin-top: 0.3rem;
+  color: #5a554c;
+  font-size: 0.96rem;
+}
+
+.storybook-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.storybook-chip-btn {
+  min-height: 40px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid #d4c4a2;
+  background: #fffcf2;
+  color: #2d3f98;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* 2.5D Perspective Viewport */
+.popup-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0.4rem clamp(1rem, 4.5vw, 4rem) 1.4rem;
+  perspective: 1450px;
+  perspective-origin: 50% 34%;
+  overflow-x: clip;
+}
+
+.popup-camera {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 760ms cubic-bezier(0.65, 0, 0.35, 1), filter 500ms ease;
+  will-change: transform;
+}
+
+/* Step 2: Straight linear push-in (ZERO rotation to prevent dizziness) */
+.popup-camera.is-pushing-tea {
+  transform: translate3d(18%, -10%, 440px) scale(1.62);
+}
+
+.popup-camera.is-pushing-counter {
+  transform: translate3d(-18%, -10%, 440px) scale(1.62);
+}
+
+/* Open thick cardstock book resting seamlessly on warm paper */
+.popup-book-spread {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px 22px 22px 18px;
+  transform: rotateX(28deg);
+  transform-origin: 50% 72%;
+  transform-style: preserve-3d;
+  background: #fff9ea;
+  border: 2.5px solid #2d3f98;
+  /* Layered thick cardstock edge + soft warm paper shadow (NO dark desk) */
+  box-shadow:
+    0 5px 0 #ebe0c6,
+    0 9px 0 #dfd0b0,
+    0 12px 0 #2d3f98,
+    0 28px 46px rgba(132, 96, 46, 0.2),
+    0 10px 18px rgba(132, 96, 46, 0.12);
+}
+
+.popup-book-ground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px 20px 20px 16px;
+  opacity: 0.96;
+  pointer-events: none;
+}
+
+/* Subtle center book-spine fold shadow */
+.popup-book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 28px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent 0%, rgba(114, 83, 42, 0.14) 48%, rgba(45, 63, 152, 0.16) 50%, rgba(114, 83, 42, 0.1) 54%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Right-edge cardstock index tabs */
+.popup-index-tabs {
+  position: absolute;
+  top: 12%;
+  right: -3.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transform: translateZ(4px);
+  z-index: 8;
+}
+
+.popup-tab {
+  min-height: 44px;
+  min-width: 3.6rem;
+  padding: 0.45rem 0.7rem 0.45rem 0.85rem;
+  border-radius: 0 12px 12px 0;
+  border: 2px solid #2d3f98;
+  border-left: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #2d3f98;
+  text-align: right;
+  box-shadow: 3px 4px 0 rgba(120, 88, 48, 0.16);
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.popup-tab:hover {
+  transform: translateX(5px);
+}
+
+.popup-tab-support { background: #fbe1c4; }
+.popup-tab-album { background: #f9ebc0; }
+.popup-tab-settings { background: #dce4f7; }
+
+/* Standees upright on the pop-up spread */
+.standee {
+  position: absolute;
+  transform-origin: 50% 100%;
+  transform: rotateX(-28deg);
+  transform-style: preserve-3d;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 260ms ease, opacity 280ms ease, filter 260ms ease;
+}
+
+.standee img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  /* Crisp papercraft cardstock drop shadow */
+  filter: drop-shadow(0 10px 10px rgba(96, 68, 32, 0.22)) drop-shadow(0 2px 0 rgba(45, 63, 152, 0.14));
+}
+
+/* Soft paper easel shadow anchored on ground plane */
+.standee::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -4px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(110, 76, 36, 0.24) 0%, transparent 72%);
+  transform: rotateX(28deg);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.standee.is-dimmed {
+  opacity: 0.42;
+  filter: saturate(0.75);
+}
+
+.standee-interactive:hover:not(:disabled),
+.standee-interactive:focus-visible,
+.standee-interactive:active {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transform: rotateX(-28deg) translateY(-6px) scale(1.03);
+}
+
+.standee-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 0.25rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
+  border: 1.5px solid #2d3f98;
+  background: #fffcf2;
+  color: #2d3f98;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(45, 63, 152, 0.16);
+  z-index: 3;
+}
+
+.standee-badge.is-primary {
+  background: #de8542;
+  color: #fffcf2;
+  border-color: #2d3f98;
+}
+
+/* Individual Standee Positions on the Open Book */
+.standee-arch {
+  left: 50%;
+  bottom: 66%;
+  width: 34%;
+  transform: translateX(-50%) rotateX(-28deg);
+  cursor: default;
+  z-index: 2;
+}
+
+.arch-stars {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.arch-star {
+  font-size: clamp(0.95rem, 1.7vw, 1.35rem);
+  color: #d9ccb0;
+  text-shadow: 0 1px 2px rgba(45, 63, 152, 0.25);
+  transition: color 300ms ease, transform 300ms ease;
+}
+
+.arch-star.is-lit {
+  color: #f3b62f;
+  transform: scale(1.12);
+  text-shadow: 0 0 10px rgba(243, 182, 47, 0.65);
+}
+
+.standee-tree-left {
+  left: 4%;
+  bottom: 58%;
+  width: 17%;
+  cursor: default;
+  z-index: 2;
+}
+
+.standee-bush-left {
+  left: 2%;
+  bottom: 18%;
+  width: 15%;
+  cursor: default;
+  z-index: 5;
+}
+
+.standee-tea {
+  left: 12%;
+  bottom: 24%;
+  width: 32%;
+  z-index: 4;
+}
+
+.standee-tea.is-focused {
+  z-index: 9;
+  transform: rotateX(-28deg) translateY(-4px) scale(1.04);
+}
+
+.standee-tea .door-warm-glow {
+  position: absolute;
+  left: 34%;
+  bottom: 14%;
+  width: 32%;
+  height: 40%;
+  border-radius: 50% 50% 10% 10%;
+  background: radial-gradient(circle, rgba(255, 224, 146, 0.72) 0%, rgba(255, 212, 114, 0.12) 70%, transparent 100%);
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 400ms ease, transform 500ms ease;
+}
+
+.standee-tea.is-focused .door-warm-glow,
+.standee-tea.is-entering .door-warm-glow {
+  opacity: 0.95;
+  transform: scale(1.25);
+}
+
+.standee-egg {
+  left: 50%;
+  bottom: 14%;
+  width: 18.5%;
+  transform: translateX(-50%) rotateX(-28deg);
+  z-index: 6;
+}
+
+.standee-egg:hover:not(:disabled),
+.standee-egg:focus-visible {
+  transform: translateX(-50%) rotateX(-28deg) translateY(-6px) scale(1.04);
+}
+
+@keyframes eggGentleBreath {
+  0%, 100% { transform: translateX(-50%) rotateX(-28deg) translateY(0); }
+  50% { transform: translateX(-50%) rotateX(-28deg) translateY(-3px); }
+}
+
+.storybook-stage:not(.is-reduced) .standee-egg {
+  animation: eggGentleBreath 4.2s ease-in-out infinite;
+}
+
+.standee-library {
+  right: 11%;
+  bottom: 29%;
+  width: 29%;
+  z-index: 5;
+}
+
+.standee-library.is-focused {
+  z-index: 9;
+  transform: rotateX(-28deg) translateY(-4px) scale(1.04);
+}
+
+.standee-sunflower {
+  right: 17%;
+  bottom: 4%;
+  width: 9.5%;
+  z-index: 7;
+}
+
+.standee-mailbox {
+  right: 6%;
+  bottom: 5%;
+  width: 9.5%;
+  z-index: 7;
+}
+
+/* Step 1: Warm Cream Paper Preview Card (floating cleanly above the 900px fold) */
+.preview-card-backdrop {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: min(660px, calc(100% - 2rem));
+  margin: 0;
+  padding: 0;
+}
+
+.preview-card {
+  background: #fffcf2;
+  border: 2px solid #2d3f98;
+  border-radius: 18px;
+  padding: clamp(1rem, 2.2vw, 1.4rem);
+  box-shadow: 4px 6px 0 rgba(45, 63, 152, 0.14);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.preview-card-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.preview-card-head h2 {
+  font-size: 1.35rem;
+  color: #2d3f98;
+}
+
+.preview-card-head p {
+  margin-top: 0.2rem;
+  color: #5a554c;
+  font-size: 0.94rem;
+}
+
+.preview-reassure {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: #f4ead4;
+  color: #6b4b22;
+  font-size: 0.85rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.preview-controls {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.preview-difficulty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.preview-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  color: #3d4054;
+  cursor: pointer;
+}
+
+.preview-consent input {
+  margin-top: 0.2rem;
+  flex: none;
+}
+
+.preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.preview-enter-btn {
+  min-height: 48px;
+  padding: 0.6rem 1.35rem;
+  border-radius: 12px;
+  background: #2d3f98;
+  color: #fffcf2;
+  border: 2px solid #2d3f98;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.preview-enter-btn:hover:enabled {
+  background: #21307a;
+}
+
+/* 2D Static Fallback List (reduce-motion or low-end mode) */
+.storybook-flat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0.5rem clamp(1rem, 2.5vw, 2rem) 0.5rem;
+}
+
+.flat-story-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-radius: 16px;
+  border: 2px solid #d5c7a8;
+  background: #fffcf2;
+  text-align: center;
+  box-shadow: 3px 4px 0 rgba(120, 88, 48, 0.12);
+}
+
+.flat-story-card img {
+  height: 7.5rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.flat-story-card strong {
+  color: #2d3f98;
+  font-size: 1.08rem;
+}
+
+.flat-story-card small {
+  color: #5a554c;
+  font-size: 0.88rem;
+}
+
+/* Home Integrated Companion & Mood Check-in Dock */
+.home-dock {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.4vw, 1.6rem);
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+.mood-card {
+  background: #fffcf2;
+  border: 1.5px solid #d5c7a8;
+  border-top: 4px solid #de8542;
+  border-radius: 18px;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.mood-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mood-card-head h2 {
+  color: #2d3f98;
+  font-size: 1.2rem;
+}
+
+.sunflower-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #f9ebc0;
+  color: #6b4b22;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.mood-sticker-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.mood-sticker-btn {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0.45rem 0.25rem;
+  border-radius: 12px;
+  border: 1.5px solid #dfd3b8;
+  background: #fffdf7;
+  min-height: 76px;
+}
+
+.mood-sticker-btn img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.mood-sticker-btn span {
+  font-size: 0.78rem;
+  color: #3b3e52;
+  font-weight: 600;
+}
+
+.mood-sticker-btn[aria-pressed="true"] {
+  border-color: #2d3f98;
+  background: #e9eefb;
+  box-shadow: inset 0 0 0 1px #2d3f98;
+}
+
+.mood-history-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-top: 1px dashed #d5c7a8;
+  padding-top: 0.65rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+  .popup-index-tabs {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 0.85rem;
+    transform: none;
+  }
+  .popup-tab {
+    border-left: 2px solid #2d3f98;
+    border-radius: 999px;
+    text-align: center;
+    padding: 0.4rem 0.9rem;
+  }
+  .home-dock {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .popup-viewport {
+    padding: 0.35rem 0.65rem 0.75rem;
+  }
+  .popup-book-spread {
+    aspect-ratio: 4 / 3;
+    transform: rotateX(18deg);
+  }
+  .standee {
+    transform: rotateX(-18deg);
+  }
+  .standee-arch {
+    transform: translateX(-50%) rotateX(-18deg);
+  }
+  .standee-egg {
+    transform: translateX(-50%) rotateX(-18deg);
+    width: 24%;
+  }
+  .standee-tea {
+    left: 5%;
+    width: 38%;
+  }
+  .standee-library {
+    right: 5%;
+    width: 35%;
+  }
+  .standee-badge {
+    font-size: 0.74rem;
+    padding: 0.16rem 0.5rem;
+  }
+  .storybook-flat-grid {
+    grid-template-columns: 1fr;
+  }
+  .mood-sticker-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+  .mood-sticker-btn img {
+    width: 34px;
+    height: 34px;
+  }
+}

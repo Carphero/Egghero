@@ -1,0 +1,314 @@
+{
+  "version": 2,
+  "colorSpace": "sRGB",
+  "sprites": {
+    "cellSize": [
+      512,
+      512
+    ],
+    "uvRepeat": [
+      0.5,
+      0.5
+    ],
+    "axes": "Crop coordinates are in pixels from top left. UV offsets use the indicated origin."
+  },
+  "assets": {
+    "clerk": {
+      "png": "png/01-clerk-faces.png",
+      "alphaPng": "alpha/01-clerk-faces.png",
+      "web": "web/01-clerk-faces.webp",
+      "background": "#FCE4CC",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "hasAlphaWeb": true,
+      "frames": {
+        "smile": {
+          "label": "温柔微笑",
+          "index": 0,
+          "crop": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0,
+            0
+          ],
+          "uvBottomLeft": [
+            0,
+            0.5
+          ],
+          "sprite": "sprites/clerk/smile.png"
+        },
+        "speak": {
+          "label": "开心说话",
+          "index": 1,
+          "crop": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0.5,
+            0
+          ],
+          "uvBottomLeft": [
+            0.5,
+            0.5
+          ],
+          "sprite": "sprites/clerk/speak.png"
+        },
+        "listen": {
+          "label": "认真倾听",
+          "index": 2,
+          "crop": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0,
+            0.5
+          ],
+          "uvBottomLeft": [
+            0,
+            0
+          ],
+          "sprite": "sprites/clerk/listen.png"
+        },
+        "laugh": {
+          "label": "眯眼笑",
+          "index": 3,
+          "crop": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0.5,
+            0.5
+          ],
+          "uvBottomLeft": [
+            0.5,
+            0
+          ],
+          "sprite": "sprites/clerk/laugh.png"
+        }
+      }
+    },
+    "egg": {
+      "png": "png/05-egghero-faces.png",
+      "alphaPng": "alpha/05-egghero-faces.png",
+      "web": "web/05-egghero-faces.webp",
+      "background": "#FBF6EC",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "hasAlphaWeb": true,
+      "frames": {
+        "happy": {
+          "label": "开心陪伴",
+          "index": 0,
+          "crop": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0,
+            0
+          ],
+          "uvBottomLeft": [
+            0,
+            0.5
+          ],
+          "sprite": "sprites/egg/happy.png"
+        },
+        "calm": {
+          "label": "安静倾听",
+          "index": 1,
+          "crop": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0.5,
+            0
+          ],
+          "uvBottomLeft": [
+            0.5,
+            0.5
+          ],
+          "sprite": "sprites/egg/calm.png"
+        },
+        "praise": {
+          "label": "星星眼夸奖",
+          "index": 2,
+          "crop": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0,
+            0.5
+          ],
+          "uvBottomLeft": [
+            0,
+            0
+          ],
+          "sprite": "sprites/egg/praise.png"
+        },
+        "wink": {
+          "label": "眨眼提示",
+          "index": 3,
+          "crop": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0.5,
+            0.5
+          ],
+          "uvBottomLeft": [
+            0.5,
+            0
+          ],
+          "sprite": "sprites/egg/wink.png"
+        }
+      }
+    },
+    "decals": {
+      "png": "png/06-shop-decals.png",
+      "alphaPng": "alpha/06-shop-decals.png",
+      "web": "web/06-shop-decals.webp",
+      "background": "#FFFFFF",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "hasAlphaWeb": true,
+      "frames": {
+        "milk-tea": {
+          "label": "珍珠奶茶",
+          "index": 0,
+          "crop": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0,
+            0
+          ],
+          "uvBottomLeft": [
+            0,
+            0.5
+          ],
+          "sprite": "sprites/decals/milk-tea.png"
+        },
+        "lemon": {
+          "label": "柠檬片",
+          "index": 1,
+          "crop": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0.5,
+            0
+          ],
+          "uvBottomLeft": [
+            0.5,
+            0.5
+          ],
+          "sprite": "sprites/decals/lemon.png"
+        },
+        "sparkle": {
+          "label": "金色闪星",
+          "index": 2,
+          "crop": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0,
+            0.5
+          ],
+          "uvBottomLeft": [
+            0,
+            0
+          ],
+          "sprite": "sprites/decals/sparkle.png"
+        },
+        "note": {
+          "label": "橘色音符",
+          "index": 3,
+          "crop": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "uvTopLeft": [
+            0.5,
+            0.5
+          ],
+          "uvBottomLeft": [
+            0.5,
+            0
+          ],
+          "sprite": "sprites/decals/note.png"
+        }
+      }
+    },
+    "wood": {
+      "png": "png/02-honey-cherry-wood.png",
+      "web": "web/02-honey-cherry-wood.webp",
+      "hasAlphaWeb": false,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "wrap": "repeat"
+    },
+    "wall": {
+      "png": "png/03-ivory-plaster.png",
+      "web": "web/03-ivory-plaster.webp",
+      "hasAlphaWeb": false,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "wrap": "repeat"
+    },
+    "window": {
+      "png": "png/04-morning-window.png",
+      "web": "web/04-morning-window.webp",
+      "hasAlphaWeb": false,
+      "dimensions": [
+        512,
+        1024
+      ],
+      "wrap": "clamp"
+    }
+  }
+}

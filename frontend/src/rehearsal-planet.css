@@ -1,0 +1,1099 @@
+.planet-rehearsal {
+  --planet-cream: #fffcf2;
+  --planet-ink: #272e50;
+  --planet-indigo: #2d3f98;
+  --planet-orange: #de8542;
+  --planet-gold: #f3b62f;
+  --planet-olive: #4c5b30;
+}
+
+.app-shell.planet-shell:not(.home-shell) {
+  display: block;
+  background: #f8efdc;
+}
+.app-shell.planet-shell::before, .app-shell.planet-shell::after { content: none; }
+.app-shell.planet-shell main { max-width: none; padding: 0; }
+.app-shell.planet-shell main { width: 100%; }
+
+.planet-map, .planet-stage {
+  min-block-size: 100svh;
+  min-block-size: 100dvh;
+}
+
+.planet-map {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  container-type: inline-size;
+}
+.planet-map-frame {
+  --map-aspect: 1.851;
+  --map-width: max(100cqw, calc(var(--map-aspect) * 100dvh));
+  --map-height: calc(var(--map-width) / var(--map-aspect));
+  --crop-x: calc((var(--map-width) - 100cqw) / 2);
+  --crop-y: calc((var(--map-height) - 100dvh) / 2);
+  --label-edge: clamp(3rem, 8cqw, 4rem);
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--map-width);
+  aspect-ratio: var(--map-aspect);
+  transform: translate(-50%, -50%);
+}
+.planet-map-frame picture, .planet-map-frame img { display: block; width: 100%; height: 100%; }
+.planet-map .planet-toolbar { position: relative; z-index: 1; pointer-events: none; }
+.planet-map .planet-toolbar button { pointer-events: auto; }
+.planet-rehearsal .planet-map-tools button {
+  min-height: 44px;
+  border-color: #fff4e481;
+  color: var(--planet-ink);
+  background: #fff2dceb;
+}
+.planet-rehearsal .planet-map-tools button:hover:enabled { background: #fff9eb; }
+
+.planet-rehearsal .planet-map .planet-place {
+  position: absolute;
+  left: clamp(calc(var(--crop-x) + var(--label-edge)), var(--place-x), calc(100% - var(--crop-x) - var(--label-edge)));
+  top: clamp(calc(var(--crop-y) + 4.75rem), var(--place-y), calc(100% - var(--crop-y) - 2rem));
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  transform: translate(-50%, -50%);
+  padding: .34em .65em;
+  border: 1px solid #fff1d7bd;
+  border-radius: 999px;
+  background: #fff3deed;
+  color: #392c20;
+  white-space: nowrap;
+  font-size: clamp(.7rem, 1.6vw, 1rem);
+  font-weight: 600;
+}
+.planet-place small { font-size: .78em; color: #5d5243; }
+.planet-place-tea { --place-x: 22%; --place-y: 82%; min-height: 44px; }
+.planet-place-library { --place-x: 40%; --place-y: 33%; }
+.planet-place-hospital { --place-x: 85%; --place-y: 36%; }
+.planet-place-bus { --place-x: 55%; --place-y: 67%; }
+.planet-place-park { --place-x: 84%; --place-y: 76%; }
+.planet-rehearsal .planet-map button.planet-place {
+  border-color: #fff6d9;
+  background: #fff7e4;
+  box-shadow: 0 1px 20px #ffec9aab;
+}
+.planet-rehearsal .planet-map button.planet-place:hover:enabled { background: #fff9eb; box-shadow: 0 1px 24px #ffefae; }
+
+@media (max-aspect-ratio: 7/5) {
+  .planet-map-frame { --map-aspect: 1; }
+  .planet-place-tea { --place-y: 65%; }
+  .planet-place-library { --place-y: 39%; }
+  .planet-place-hospital { --place-y: 41%; }
+  .planet-place-bus { --place-y: 55%; }
+  .planet-place-park { --place-y: 61%; }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .planet-map-frame { --map-aspect: .51; }
+  .planet-place-tea { --place-x: 39%; --place-y: 80%; }
+  .planet-place-library { --place-x: 27%; --place-y: 26%; }
+  .planet-place-hospital { --place-x: 76%; --place-y: 32%; }
+  .planet-place-bus { --place-x: 25%; --place-y: 46%; }
+  .planet-place-park { --place-x: 79%; --place-y: 53%; }
+}
+
+.planet-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-block-end: env(safe-area-inset-bottom);
+  color: var(--planet-ink);
+  background: #f8efdc;
+}
+
+.planet-shop .planet-stage { background: #f8efdc; }
+.planet-service-counter .planet-stage { background: #d7dfd7; }
+.planet-service-counter .planet-vignette { display: none; }
+.planet-review { text-align: start; min-inline-size: 0; overflow-wrap: anywhere; }
+.planet-review blockquote { margin: .25rem 0 .8rem; }
+.planet-scene-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+.planet-scene-camera {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 125.22cqh);
+  aspect-ratio: 1440 / 1150;
+  transform: translate(-50%, -50%);
+  animation: planet-enter .76s ease-out both;
+}
+.planet-room, .planet-counter-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.planet-counter-art { clip-path: inset(97% 0 0); }
+.planet-clerk {
+  position: absolute;
+  left: 12%;
+  bottom: 4%;
+  width: 44%;
+  transform-origin: center bottom;
+  animation: planet-breathe 5.5s ease-in-out infinite;
+}
+.planet-scene-art[data-clerk="listening"] .planet-clerk { animation: none; transform: rotate(1deg); }
+.planet-scene-art[data-clerk="thinking"] .planet-clerk { animation: none; transform: translateY(.55%) rotate(-.8deg); }
+.planet-scene-art[data-clerk="speaking"] .planet-clerk { animation: planet-breathe 1.4s ease-in-out infinite; }
+.planet-scene-art[data-clerk="pickup"] .planet-clerk { animation: planet-ready .65s ease-out both; }
+.planet-scene-art[data-clerk="idle"] .planet-clerk { transition: transform .2s ease-out; }
+@keyframes planet-breathe { 50% { transform: translateY(-.55%) scaleY(1.009); } }
+@keyframes planet-ready { 50% { transform: rotate(1.2deg) translateY(-.55%); } }
+@keyframes planet-enter {
+  from { transform: translate(-50%, -50%) scale(1.035); }
+  to { transform: translate(-50%, -50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planet-scene-art[data-clerk] .planet-clerk { animation: none; transform: none; }
+}
+:is(.app-shell.reduce-motion, .planet-reduce-motion) .planet-scene-art[data-clerk] .planet-clerk { animation: none; transform: none; }
+.planet-reduce-motion .planet-scene-camera { animation: none; }
+.planet-stage:has(.planet-inline:is([data-overlay="help"], [data-overlay="pause"])) .planet-clerk { animation-play-state: paused; }
+.planet-vignette {
+  position: absolute;
+  z-index: -1;
+  inset: 40% 0 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, #231710ef, #261712d4 42%, #2b1b138a 68%, transparent);
+}
+.planet-stage:has(.planet-inline:not([data-overlay="help"])) .planet-vignette { inset-block-start: 20%; }
+
+.planet-rehearsal .planet-toolbar {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: max(.75rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) .75rem max(.75rem, env(safe-area-inset-left));
+  flex-wrap: wrap;
+}
+
+.planet-toolbar > img { width: 34px; height: 34px; border-radius: 50%; }
+.planet-rehearsal .planet-toolbar h1 {
+  padding: .35em .65em;
+  font: 600 .95em/1.35 var(--font-ui);
+  color: var(--planet-ink);
+  background: var(--planet-cream);
+  border-radius: 999px;
+  text-shadow: none;
+  letter-spacing: 0;
+}
+
+.planet-tools { display: flex; gap: .4rem; margin-inline-start: auto; }
+.planet-rehearsal .planet-round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex: none;
+  color: var(--planet-ink);
+  border: 1px solid #fff4e481;
+  background-color: #fff2dcc9;
+}
+
+.planet-round svg { width: 22px; height: 22px; }
+.planet-round img { width: 27px; height: 27px; border-radius: 50%; }
+
+.planet-narration, .planet-inline {
+  display: grid;
+  gap: .7rem;
+  width: min(38rem, calc(100% - 1.5rem));
+  margin: auto auto 0;
+  padding: 1rem 0 clamp(1.25rem, 5vw, 2.8rem);
+  color: #fffaf1;
+  text-shadow: 0 2px 5px #21120d;
+}
+.planet-narration, .planet-inline[data-overlay="help"] { justify-items: center; text-align: center; }
+.planet-narration .planet-buttons, .planet-inline[data-overlay="help"] .planet-buttons { justify-content: center; }
+.planet-rehearsal :is(.planet-narration, .planet-inline) button {
+  min-height: 44px;
+  border-color: #fff3db77;
+  background: #33211b94;
+  color: #fffaf1;
+}
+.planet-rehearsal :is(.planet-narration, .planet-inline) button:hover:enabled {
+  background-color: #593c2fb0;
+}
+.planet-rehearsal button.planet-primary, .planet-rehearsal button.planet-primary:hover:enabled {
+  color: #fff8ee;
+  background: var(--planet-olive);
+  border-color: #657445;
+  font-weight: 600;
+}
+.planet-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.planet-shop-floor:not([hidden]) { display: flex; flex-direction: column; margin-top: auto; }
+.planet-subtitle {
+  width: min(90%, 40rem);
+  max-height: 12em;
+  overflow: auto;
+  margin: auto auto .5rem;
+  text-align: center;
+  color: #fffaf1;
+  text-shadow: 0 2px 5px #21120d;
+}
+.planet-subtitle span { display: block; font-size: .82em; font-weight: 500; color: var(--planet-gold); }
+.planet-subtitle p, .planet-line {
+  font-size: calc(var(--text-body) * 1.375);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: .015em;
+  text-wrap: balance;
+}
+.planet-counter-tools, .planet-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+.planet-rehearsal .planet-counter-tools button {
+  min-height: 44px;
+  color: #fffaf1;
+  border-color: #fff3db77;
+  background-color: #33211b94;
+  font-size: .86em;
+}
+.planet-clerk-status {
+  min-height: 1.5rem;
+  margin-top: .3rem;
+  color: var(--planet-gold);
+  font-size: .82em;
+  text-align: center;
+}
+.planet-controls { padding: .2rem .75rem .75rem; gap: .75rem; }
+.planet-rehearsal .planet-controls .planet-round {
+  --bubble-tint: #fff2dc75;
+  --bubble-glint: #fffcf49c;
+  width: 46px;
+  height: 46px;
+  background: radial-gradient(ellipse at 29% 8%, var(--bubble-glint), transparent 52%), var(--bubble-tint);
+  box-shadow: 0 2px 7px #39271932, inset 0 -2px 6px #fff0d828;
+  backdrop-filter: blur(5px) saturate(1.12);
+}
+.planet-controls svg { width: 40px; height: 40px; }
+.planet-controls .planet-mic svg { width: 46px; height: 46px; }
+.planet-rehearsal .planet-controls .planet-mic {
+  --bubble-tint: #354222bb;
+  --bubble-glint: #f0f6ce52;
+  width: 56px;
+  height: 56px;
+  color: #fff8ec;
+  touch-action: none;
+  user-select: none;
+}
+.planet-rehearsal .planet-controls .is-recording { --bubble-tint: #7c362fef; }
+.planet-notice, .planet-mode {
+  z-index: 1;
+  color: #fff6ea;
+  background: #302019df;
+}
+.planet-notice {
+  position: absolute;
+  inset: 4.35rem 1rem auto;
+  width: fit-content;
+  padding: .35rem .65rem;
+  border-radius: .7rem;
+}
+.planet-mode { align-self: center; font-size: .75em; padding: 0 .5rem .25rem; background: transparent; }
+.planet-inline-heading { display: flex; align-items: center; gap: .5rem; }
+.planet-inline:focus { outline: none; }
+.planet-inline-heading img { width: 36px; height: 36px; border-radius: 50%; }
+.planet-rehearsal .planet-inline-heading .planet-round { margin-inline-start: auto; }
+.planet-inline[data-overlay="help"] h2 { color: var(--planet-gold); font-size: .93em; }
+.planet-inline form { display: grid; gap: .65rem; justify-items: end; }
+.planet-inline form label { width: 100%; }
+.planet-preferences { display: grid; gap: .55rem; }
+.planet-preferences label { display: flex; align-items: baseline; gap: .45em; }
+.planet-rehearsal .planet-inline textarea {
+  background: #23171268;
+  border: 0;
+  border-bottom: 1px solid #e8d1b3a6;
+  border-radius: .65rem .65rem 0 0;
+  color: #fffaf1;
+  font-size: max(16px, 1em);
+  min-height: 4rem;
+}
+.planet-rehearsal .planet-inline textarea:focus-visible {
+  border-bottom-color: var(--planet-gold);
+  outline: 1px solid #f6d9af9c;
+  outline-offset: 1px;
+}
+.planet-rehearsal .planet-inline textarea::placeholder { color: #ead9c9; }
+.planet-menu, .planet-log { list-style: none; padding: 0; margin: 0; }
+.planet-menu li, .planet-log li { padding: .55rem 0; border-bottom: 1px solid #ffe9d354; }
+.planet-menu li { display: flex; justify-content: space-between; gap: 1rem; }
+.planet-menu li > :last-child { white-space: nowrap; }
+.planet-log { max-height: 13rem; overflow: auto; overscroll-behavior: contain; }
+.planet-log strong { font-size: .85em; color: var(--planet-gold); }
+.planet-log p { overflow-wrap: anywhere; }
+
+@media (max-width: 650px) {
+  .planet-shop .planet-stage { background-size: auto 107%; background-position: 25% bottom; }
+  .planet-toolbar > img { width: 27px; height: 27px; }
+  .planet-rehearsal .planet-toolbar { gap: .25rem; }
+  .planet-tools { gap: .2rem; }
+  .planet-subtitle p, .planet-line { font-size: calc(var(--text-body) * 1.1875); }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .planet-scene-camera { left: calc(46% + .16 * max(100%, 125.22cqh)); }
+}
+
+@media (max-height: 500px) and (min-aspect-ratio: 3/2) {
+  .planet-shop-floor:not([hidden]), .planet-shop .planet-inline {
+    width: min(62%, 38rem);
+    margin-inline: auto 4%;
+  }
+}
+
+@media (max-width: 360px) {
+  .planet-toolbar > img { display: none; }
+}
+
+.planet-rehearsal .planet-controls .planet-round {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  width: auto; height: auto; min-height: 46px; padding: .55rem .9rem; border-radius: 12px;
+  color: #282c45; background: #fff6e6; box-shadow: none;
+}
+.planet-controls .planet-round svg,.planet-controls .planet-round img { width: 22px; height: 22px; object-fit: contain; }
+.planet-rehearsal .planet-controls .is-recording { color: #fff; background: #863d2c; }
+.paper-planet {
+  --planet-ink: var(--ink); --planet-cream: var(--sheet); --planet-gold: var(--blue); --planet-olive: var(--blue);
+  background: var(--paper);
+}
+.paper-planet .planet-toolbar { width: min(100%, 1184px); margin-inline: auto; padding: 1rem; border-bottom: 1px solid var(--line); }
+.paper-planet .planet-toolbar h1 { color: var(--blue); background: none; font: 700 1.45rem/1.2 var(--font-display); }
+.paper-planet .planet-toolbar img { object-fit: contain; }
+.paper-planet .planet-toolbar button { border-color: var(--line); background: var(--sheet); color: var(--blue); }
+.paper-planet .planet-map { background: var(--paper); }
+.planet-lobby { width: min(100% - 2rem, 960px); margin: clamp(2rem, 8vh, 6rem) auto; }
+.planet-lobby h2 { font-size: clamp(2.3rem,5vw,4rem); }
+.planet-lobby > p { color: var(--muted); margin: .65rem 0 1.5rem; }
+.lobby-scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.lobby-scenes button { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding: clamp(1rem, 2.4vw, 2rem); text-align: left; background: var(--cream); border-radius: 15px; }
+.lobby-scenes button:nth-child(2) { background: #e9eddf; }
+.lobby-scenes img { grid-column: 1/-1; width: 100%; height: clamp(7rem,18vw,14rem); object-fit: contain; mix-blend-mode: multiply; }
+.lobby-scenes button:nth-child(2) img { padding: 2.8rem 0; }
+.lobby-scenes strong { font: 700 1.8rem var(--font-display); } .lobby-scenes small { display: block; margin-top: .4rem; }
+.lobby-scenes b { align-self: end; }
+.paper-planet .planet-stage { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); grid-template-rows: auto 1fr; align-items: center; gap: 1rem; padding: 0 max(1rem,calc((100% - 1120px)/2)) 2rem; background: var(--paper); }
+.paper-planet .planet-toolbar { grid-column: 1/-1; align-self: start; } .paper-planet .planet-vignette { display: none; }
+.venue-art { grid-area: 2/1; width: 85%; max-height: 50dvh; object-fit: contain; justify-self: center; mix-blend-mode: multiply; }
+.paper-planet :is(.planet-narration,.planet-inline,.planet-shop-floor:not([hidden])) {
+  grid-area: 2/2; display: grid; gap: .85rem; width: 100%; min-width: 0; padding: clamp(1rem,3vw,2.2rem);
+  margin: 0; text-align: left; justify-items: stretch; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); background: var(--sheet);
+}
+.paper-planet .planet-buttons,.paper-planet .planet-counter-tools,.paper-planet .planet-controls { justify-content: start; }
+.paper-planet :is(.planet-narration,.planet-inline,.planet-counter-tools,.planet-controls) button { background: var(--sheet); color: var(--blue); border: 1px solid var(--line); }
+.paper-planet :is(.planet-narration,.planet-inline,.planet-counter-tools,.planet-controls) button:hover:enabled { background: var(--wash); color: var(--blue); border-color: var(--blue); }
+.paper-planet :is(.planet-narration,.planet-inline,.planet-counter-tools) button.planet-primary { background: var(--blue); color: #fff; }
+.paper-planet .planet-subtitle { margin: 0; width: 100%; color: var(--ink); text-shadow: none; text-align: left; }
+.paper-planet .planet-subtitle p { font: 700 clamp(1.55rem,2.8vw,2.35rem)/1.45 var(--font-display); }
+.paper-planet .planet-controls { padding: .9rem 0 0; border-top: 1px dashed var(--line); }
+.paper-planet .planet-clerk-status,.paper-planet .planet-mode { margin: 0; padding: 0; text-align: left; color: var(--muted); }
+.paper-planet .planet-inline textarea { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+.paper-planet .planet-inline textarea::placeholder { color: var(--muted); }
+.paper-planet .planet-log li,.paper-planet .planet-menu li { border-color: var(--line); }
+.paper-planet .planet-notice { position: static; grid-column: 1/-1; margin-inline: auto; color: var(--ink); background: var(--wash); }
+.paper-planet .planet-review textarea { margin-top: .6rem; }
+.planet-rehearsal .planet-review textarea { background: var(--sheet); color: var(--ink); }
+@media(max-width:700px) {
+  .lobby-scenes { grid-template-columns: 1fr; }
+  .lobby-scenes button { grid-template-columns: 5rem 1fr auto; align-items: center; }
+  .lobby-scenes button img,.lobby-scenes button:nth-child(2) img { grid-column: auto; height: 5rem; padding: 0; }
+  .paper-planet .planet-stage { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; padding: 0 .8rem 1.5rem; }
+  .paper-planet .planet-toolbar { padding-inline: 0; }
+  .venue-art { order: 2; width: 7rem; height: 6rem; align-self: center; }
+  .paper-planet .planet-notice { order: 1; }
+  .paper-planet .planet-map .planet-toolbar { padding: .75rem; }
+}
+
+
+/* === L6: Papercraft 2D Immersive Rehearsal Stage === */
+.planet-rehearsal.papercraft-immersive .planet-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  max-width: none;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  background: #f8efdc;
+  background-image: none;
+  color: #272e50;
+  animation: paperStageFadeIn 420ms ease both;
+}
+
+.planet-rehearsal.papercraft-immersive .planet-toolbar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.75rem clamp(0.9rem, 2.4vw, 1.8rem);
+  border-bottom: 0;
+  background: linear-gradient(180deg, rgba(248, 239, 220, 0.78) 0%, rgba(248, 239, 220, 0) 100%);
+}
+
+.planet-rehearsal.papercraft-immersive .planet-shop-floor:not([hidden]) {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  margin: auto 0 0;
+  padding: 0 0 0.65rem;
+  gap: 0.45rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.planet-rehearsal.papercraft-immersive .planet-narration {
+  position: relative;
+  z-index: 10;
+  margin: auto;
+  width: min(560px, calc(100% - 2rem));
+  padding: 1.5rem 1.75rem;
+  border-radius: 24px;
+  border: 0;
+  background: rgba(255, 251, 240, 0.96);
+  box-shadow: 0 18px 46px rgba(45, 34, 20, 0.22);
+  color: #272e50;
+  text-shadow: none;
+}
+
+.planet-rehearsal.papercraft-immersive .venue-art {
+  width: min(260px, 52vw);
+  max-height: 30dvh;
+  margin: 0.75rem auto -0.5rem;
+  object-fit: contain;
+  position: relative;
+  z-index: 4;
+}
+
+@keyframes paperStageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.papercraft-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.papercraft-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  filter: saturate(1.02);
+}
+
+.papercraft-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 239, 220, 0.25) 0%,
+    rgba(248, 239, 220, 0.04) 45%,
+    rgba(39, 46, 80, 0.16) 100%
+  );
+}
+
+/* Anchor character feet/bottom naturally behind the counter surface (no floating mid-air torso!) */
+.papercraft-clerk-layer {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(14.8rem, 29vh, 19rem);
+  transform: translateX(-50%);
+  width: min(290px, 46vw);
+  max-height: 48vh;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transition: transform 300ms ease;
+}
+
+.papercraft-clerk-layer[data-emotion="listen"] {
+  transform: translateX(-50%) rotate(-1.6deg) scale(1.02);
+}
+
+.papercraft-clerk-layer[data-emotion="serve"] {
+  transform: translateX(-50%) translateY(-4px) scale(1.03);
+}
+
+.papercraft-clerk-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 42vh;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(45, 63, 152, 0.22)) drop-shadow(0 2px 0 rgba(255, 252, 242, 0.9));
+}
+
+/* Crisp Warm Cream Speech Bubble Above the Wooden Bar */
+.planet-rehearsal.papercraft-immersive .planet-shop-floor {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.35rem;
+}
+
+.planet-rehearsal.papercraft-immersive .planet-subtitle {
+  position: relative;
+  z-index: 6;
+  width: min(760px, calc(100% - 1.5rem));
+  margin: 0 auto;
+  padding: 0.78rem 1.2rem;
+  border-radius: 20px;
+  border: 0;
+  background: rgba(255, 251, 240, 0.96);
+  color: #272e50;
+  text-shadow: none;
+  box-shadow: 0 12px 30px rgba(45, 34, 20, 0.2), 0 0 0 1px rgba(224, 208, 178, 0.85);
+  text-align: left;
+}
+
+.planet-rehearsal.papercraft-immersive .planet-subtitle::before {
+  content: none;
+}
+
+.planet-rehearsal.papercraft-immersive .planet-subtitle::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 9px solid rgba(255, 251, 240, 0.96);
+}
+
+.planet-rehearsal.papercraft-immersive .planet-subtitle span {
+  display: inline-block;
+  margin-bottom: 0.15rem;
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  background: #e9eefb;
+  color: #2d3f98;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.planet-rehearsal.papercraft-immersive .planet-subtitle p {
+  font-size: clamp(1rem, 1.45vw, 1.16rem);
+  line-height: 1.55;
+  color: #272e50;
+  font-weight: 500;
+}
+
+.planet-rehearsal.papercraft-immersive .planet-counter-tools button {
+  background: rgba(255, 252, 242, 0.94);
+  color: #2d3f98;
+  border: 1.5px solid #2d3f98;
+  font-weight: 600;
+}
+
+.planet-rehearsal.papercraft-immersive .planet-counter-tools .planet-primary {
+  background: #de8542;
+  color: #fffcf2;
+  border-color: #2d3f98;
+}
+
+/* Centered Solid Cardstock Modal Overlays (Menu, Confirm, Help, Pause, History, Exit, Cue) */
+.planet-rehearsal.papercraft-immersive .planet-inline {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 40;
+  width: min(540px, calc(100% - 2rem));
+  max-height: 86dvh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 1.35rem 1.5rem;
+  border-radius: 22px;
+  border: 0;
+  background: rgba(255, 251, 240, 0.98);
+  color: #272e50;
+  box-shadow: 0 24px 64px rgba(24, 18, 12, 0.38), 0 0 0 1px rgba(224, 208, 178, 0.9);
+}
+
+.planet-rehearsal.papercraft-immersive .planet-inline h2 {
+  color: #2d3f98;
+}
+
+.planet-rehearsal.papercraft-immersive .planet-menu li {
+  color: #272e50;
+  border-color: #dfd3b8;
+}
+
+/* Clickable 2D Counter Props on the Wooden Bar */
+.papercraft-bar-props {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: clamp(0.45rem, 1.4vw, 1rem);
+  margin: 0 auto;
+  padding: 0 0.75rem;
+}
+
+.bar-prop-btn {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(45, 63, 152, 0.28);
+  background: rgba(255, 252, 242, 0.92);
+  color: #2d3f98;
+  box-shadow: 0 4px 12px rgba(96, 68, 32, 0.16);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.bar-prop-btn:hover:enabled {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(45, 63, 152, 0.2);
+}
+
+.bar-prop-btn:disabled {
+  opacity: 0.88;
+  background: rgba(255, 252, 242, 0.96);
+}
+
+.bar-prop-btn img {
+  height: clamp(46px, 8vh, 68px);
+  width: auto;
+  object-fit: contain;
+}
+
+.bar-prop-btn span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bar-prop-btn.is-ticket-ready {
+  border: 2px solid #de8542;
+  background: #fff6dc;
+  box-shadow: 0 0 0 3px rgba(243, 182, 47, 0.45), 0 6px 16px rgba(222, 133, 66, 0.3);
+}
+
+/* Equal Bottom Response Tray */
+.papercraft-reply-tray {
+  position: relative;
+  z-index: 3;
+  width: min(860px, calc(100% - 1.5rem));
+  margin: 0 auto 0.85rem;
+  padding: 0.78rem 1rem;
+  border-radius: 20px;
+  border: 0;
+  background: rgba(255, 251, 240, 0.96);
+  box-shadow: 0 14px 32px rgba(45, 34, 20, 0.2), 0 0 0 1px rgba(224, 208, 178, 0.85);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.papercraft-tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.papercraft-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #e9eefb;
+  color: #2d3f98;
+  border: 1px solid #b9c6ec;
+}
+
+.papercraft-mode-badge.is-cloud {
+  background: #e6f4ea;
+  color: #1e6036;
+  border-color: #9dd4af;
+}
+
+.papercraft-mode-badge.is-direct {
+  background: #fef3dc;
+  color: #7c4a12;
+  border-color: #ebc984;
+}
+
+.papercraft-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.papercraft-quick-chips button {
+  min-height: 38px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  background: #f8efdc;
+  border: 1.5px solid #d4c4a2;
+  color: #272e50;
+}
+
+.papercraft-inline-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.papercraft-inline-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 12px;
+  border: 1.5px solid #9ba5c9;
+  background: #ffffff;
+  color: #272e50;
+}
+
+.papercraft-inline-form button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.papercraft-user-echo {
+  align-self: flex-end;
+  max-width: min(520px, 85%);
+  padding: 0.32rem 0.8rem;
+  border-radius: 14px 14px 4px 14px;
+  background: rgba(233, 238, 251, 0.95);
+  border: 1.5px solid #2d3f98;
+  color: #2d3f98;
+  font-size: 0.86rem;
+  margin: 0 auto 0.15rem;
+  box-shadow: 0 4px 12px rgba(45, 63, 152, 0.12);
+}
+
+.papercraft-help-chips {
+  display: grid;
+  gap: 0.45rem;
+  margin-block: 0.65rem;
+}
+
+.papercraft-help-chips button {
+  text-align: left;
+  background: #f8efdc;
+  border: 1.5px solid #2d3f98;
+  color: #2d3f98;
+  font-weight: 600;
+}
+
+/* Serrated Papercraft Postage Stamp on Recap */
+.papercraft-stamp-badge {
+  margin: 0.75rem auto;
+  max-width: 280px;
+  padding: 0.9rem 1.1rem;
+  background: #fffcf2;
+  border: 3px dashed #de8542;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(132, 96, 46, 0.18);
+  text-align: center;
+}
+
+.papercraft-stamp-badge strong {
+  display: block;
+  color: #2d3f98;
+  font-size: 1.05rem;
+}
+
+.papercraft-stamp-badge small {
+  color: #6b4b22;
+}
+
+@media (max-width: 680px) {
+  .papercraft-clerk-layer {
+    bottom: 14.5rem;
+    width: min(230px, 58vw);
+  }
+  .papercraft-bar-props {
+    gap: 0.35rem;
+  }
+  .bar-prop-btn img {
+    height: 42px;
+  }
+  .papercraft-inline-form {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* Corner SketchBuddy Companion in Rehearsal */
+.rehearsal-buddy-corner {
+  position: absolute;
+  left: clamp(0.75rem, 2.5vw, 1.8rem);
+  top: clamp(4.5rem, 11vh, 6rem);
+  z-index: 8;
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  max-width: min(220px, 44vw);
+}
+
+.rehearsal-buddy-btn {
+  border: 2px solid #2d3f98 !important;
+  border-radius: 18px !important;
+  background: rgba(255, 252, 242, 0.92) !important;
+  padding: 0.35rem !important;
+  box-shadow: 0 8px 18px rgba(45, 63, 152, 0.18);
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+}
+
+.rehearsal-buddy-btn img {
+  max-width: 78px;
+  max-height: 78px;
+  object-fit: contain;
+}
+
+.rehearsal-buddy-bubble {
+  background: rgba(255, 252, 242, 0.96);
+  border: 1.5px solid #de8542;
+  border-radius: 14px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.84rem;
+  color: #272e50;
+  box-shadow: 0 6px 14px rgba(120, 88, 48, 0.16);
+}
+
+.rehearsal-buddy-bubble strong {
+  display: block;
+  color: #2d3f98;
+  font-size: 0.8rem;
+  margin-bottom: 0.1rem;
+}
+
+/* Embedded Reality Large Cue Card */
+.cue-editor-view {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.planet-rehearsal.papercraft-immersive .planet-inline.cue-fullscreen-card {
+  max-width: min(860px, calc(100% - 1.5rem));
+  padding: clamp(1.5rem, 4vw, 2.8rem);
+  border-width: 3px;
+  background: #fffcf2;
+}
+
+.cue-large-view {
+  display: grid;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.cue-large-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.6vw, 3.3rem);
+  line-height: 1.45;
+  color: #2d3f98;
+  font-weight: 700;
+  padding: 1.2rem 0.5rem;
+  border-block: 2px dashed #d4c4a2;
+  word-break: break-word;
+}
+
+@media (max-width: 680px) {
+  .rehearsal-buddy-corner {
+    top: 4rem;
+    left: 0.55rem;
+  }
+  .rehearsal-buddy-btn {
+    width: 68px;
+    height: 68px;
+  }
+  .rehearsal-buddy-btn img {
+    max-width: 56px;
+    max-height: 56px;
+  }
+}
+
+
+/* Prominent Hold-to-Speak Voice Button (Rehearsal + Support Chat) */
+.planet-mic-btn,
+.voice-hold-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 12px;
+  border: 0 !important;
+  background: #efe3c9 !important;
+  color: #26357d !important;
+  font-weight: 700;
+  white-space: nowrap;
+  flex: none;
+  box-shadow: 0 4px 12px rgba(120, 88, 48, 0.14);
+}
+
+.planet-mic-btn.is-recording,
+.voice-hold-btn.is-recording {
+  background: #de8542 !important;
+  color: #fffcf2 !important;
+  box-shadow: 0 0 0 4px rgba(222, 133, 66, 0.32);
+}
+
+/* 17路 Bus 5-Stop Interactive Red-Dot Route Bar */
+.bus-route-strip {
+  position: relative;
+  z-index: 6;
+  width: min(840px, calc(100% - 1.5rem));
+  margin: 0.25rem auto 0;
+  padding: 0.5rem 0.85rem;
+  border-radius: 16px;
+  background: rgba(255, 251, 240, 0.94);
+  box-shadow: 0 8px 22px rgba(45, 34, 20, 0.18), 0 0 0 1px rgba(224, 208, 178, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  overflow-x: auto;
+}
+
+.bus-line-badge {
+  flex: none;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: #2f4b7c;
+  color: #fffdf8;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.bus-stops-list {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1 1 auto;
+  justify-content: space-between;
+}
+
+.bus-stops-list li {
+  flex: none;
+}
+
+.bus-stops-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 32px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 0 !important;
+  background: transparent !important;
+  color: #463a2c;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.bus-stops-list .stop-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c7b89c;
+  flex: none;
+}
+
+.bus-stops-list .is-target-stop button {
+  background: #fdeae2 !important;
+  color: #9e311d;
+  font-weight: 700;
+}
+
+.bus-stops-list .is-target-stop .stop-dot {
+  width: 11px;
+  height: 11px;
+  background: #d94328;
+  box-shadow: 0 0 0 3px rgba(217, 67, 40, 0.24);
+}
+
+/* Friction Challenge Calm Safety Banner */
+.friction-guard-pill {
+  position: relative;
+  z-index: 6;
+  width: fit-content;
+  max-width: calc(100% - 1.5rem);
+  margin: 0.3rem auto 0;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 240, 224, 0.94);
+  color: #843d18;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(60, 32, 12, 0.14);
+}
+
+/* Confirmed Landmarks & Key Points Strip */
+.rehearsal-landmarks-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: min(760px, calc(100% - 1.5rem));
+  margin: 0 auto 0.15rem;
+}
+
+.landmark-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(232, 246, 234, 0.96);
+  color: #1f5f35;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(26, 74, 42, 0.14);
+}
+
+/* Strong contrast accessibility restore for borders */
+.strong-contrast .planet-rehearsal.papercraft-immersive .planet-subtitle,
+.strong-contrast .papercraft-reply-tray,
+.strong-contrast .bus-route-strip {
+  border: 2.5px solid #12172b;
+}

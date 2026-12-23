@@ -1,0 +1,2001 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EggHero 蛋蛋 · 产品内核与硬核技术交互展示</title>
+  <style>
+    :root {
+      --bg-paper: #fbf5e6;
+      --bg-paper-deep: #f3e7cd;
+      --bg-card: #fffdf7;
+      --bg-ink-dark: #131826;
+      --bg-ink-panel: #1b2236;
+      --ink-main: #25334d;
+      --ink-muted: #5b667d;
+      --ink-soft: #858da0;
+      --accent-terra: #c96234;
+      --accent-terra-soft: #fbe8dd;
+      --accent-teal: #249b89;
+      --accent-teal-soft: #dff5f0;
+      --accent-gold: #e09f2d;
+      --accent-gold-soft: #fdf2d6;
+      --accent-indigo: #39558f;
+      --accent-indigo-soft: #e6eefc;
+      --danger: #c43e3e;
+      --danger-soft: #fde8e8;
+      --border-crayon: rgba(37, 51, 77, 0.14);
+      --shadow-card: 0 12px 32px rgba(52, 40, 22, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --base-size: 16px;
+    }
+
+    html.large-font {
+      --base-size: 18.5px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    html.reduce-motion,
+    html.reduce-motion * {
+      scroll-behavior: auto !important;
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(224, 159, 45, 0.09), transparent 36%),
+        radial-gradient(circle at 86% 20%, rgba(36, 155, 137, 0.08), transparent 34%),
+        radial-gradient(rgba(82, 66, 40, 0.055) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--ink-main);
+      line-height: 1.62;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 245, 230, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px dashed var(--border-crayon);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink-main);
+    }
+
+    .egg-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50% 50% 45% 45%;
+      background: #fffdf7;
+      border: 2.5px solid var(--ink-main);
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(37, 51, 77, 0.12);
+    }
+
+    .egg-badge::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      left: 3px;
+      right: 3px;
+      height: 6px;
+      border-radius: 6px;
+      background: var(--accent-indigo);
+    }
+
+    .egg-eyes {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      color: var(--ink-main);
+    }
+
+    .brand-title strong {
+      display: block;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .brand-title small {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-main);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-paper-deep);
+    }
+
+    .a11y-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--border-crayon);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--ink-main);
+    }
+
+    .pill-btn.is-on {
+      background: var(--ink-main);
+      color: #fffdf7;
+      border-color: var(--ink-main);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.8rem 1.25rem 4.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #161b2c 0%, #232b46 58%, #2e263d 100%);
+      color: #fbf5e6;
+      border-radius: 28px;
+      padding: clamp(1.6rem, 3.5vw, 2.7rem);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(19, 24, 38, 0.24);
+      margin-bottom: 2.2rem;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      left: -110px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 232, 182, 0.22) 0%, rgba(255, 232, 182, 0.04) 55%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 238, 198, 0.14);
+      border: 1px solid rgba(255, 238, 198, 0.28);
+      color: #ffe3a3;
+      padding: 0.28rem 0.82rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.65rem, 3vw, 2.38rem);
+      line-height: 1.24;
+      letter-spacing: 0.01em;
+    }
+
+    .hero h1 span {
+      color: #ffd685;
+    }
+
+    .hero-quote {
+      margin: 0 0 1rem;
+      padding: 0.85rem 1.05rem;
+      background: rgba(255, 255, 255, 0.07);
+      border-left: 3.5px solid #ffd685;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.95rem;
+      color: rgba(251, 245, 230, 0.94);
+    }
+
+    .hero-sub {
+      margin: 0 0 1.25rem;
+      color: rgba(251, 245, 230, 0.8);
+      font-size: 0.94rem;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .metric-card {
+      background: rgba(255, 253, 245, 0.08);
+      border: 1px solid rgba(255, 244, 218, 0.16);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+    }
+
+    .metric-card strong {
+      display: block;
+      font-size: 1.38rem;
+      color: #ffd685;
+      line-height: 1.2;
+    }
+
+    .metric-card span {
+      font-size: 0.8rem;
+      color: rgba(251, 245, 230, 0.78);
+    }
+
+    /* Section Header */
+    .section {
+      margin-top: 2.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terra);
+      background: var(--accent-terra-soft);
+      padding: 0.18rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.2vw, 1.68rem);
+      line-height: 1.28;
+    }
+
+    .section-head p {
+      margin: 0.25rem 0 0;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      max-width: 720px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-crayon);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Module 1: Kernel Comparison */
+    .compare-tabs {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+    }
+
+    .compare-tab {
+      flex: 1 1 210px;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-crayon);
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .compare-tab strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .compare-tab small {
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+    }
+
+    .compare-tab.is-active {
+      background: var(--ink-main);
+      color: #fffdf7;
+      border-color: var(--ink-main);
+      box-shadow: 0 8px 20px rgba(37, 51, 77, 0.18);
+    }
+
+    .compare-tab.is-active small {
+      color: rgba(255, 253, 247, 0.8);
+    }
+
+    .compare-body {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.1rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .compare-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dialogue-demo {
+      background: var(--bg-paper);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .bubble {
+      padding: 0.68rem 0.9rem;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      max-width: 92%;
+    }
+
+    .bubble.child {
+      align-self: flex-end;
+      background: var(--accent-indigo);
+      color: #fffdf7;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble.bot {
+      align-self: flex-start;
+      background: #ffffff;
+      border: 1.5px solid var(--border-crayon);
+      border-bottom-left-radius: 4px;
+    }
+
+    .verdict-box {
+      border-radius: 16px;
+      padding: 1.05rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .verdict-box.is-bad {
+      background: var(--danger-soft);
+      border: 1.5px solid rgba(196, 62, 62, 0.25);
+    }
+
+    .verdict-box.is-good {
+      background: var(--accent-teal-soft);
+      border: 1.5px solid rgba(36, 155, 137, 0.32);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge.teal { background: var(--accent-teal-soft); color: #166a5d; }
+    .badge.terra { background: var(--accent-terra-soft); color: #9c431c; }
+    .badge.gold { background: var(--accent-gold-soft); color: #8c5e0b; }
+    .badge.indigo { background: var(--accent-indigo-soft); color: #263e73; }
+    .badge.danger { background: var(--danger-soft); color: #9e2626; }
+
+    /* Module 2: Interactive Dual-Track Kernel Sandbox */
+    .sandbox-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .preset-btn {
+      border: 1.5px solid var(--border-crayon);
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      padding: 0.48rem 0.82rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-terra);
+      background: #fff9ee;
+    }
+
+    .preset-btn.is-active {
+      background: var(--accent-terra);
+      color: #fffdf7;
+      border-color: var(--accent-terra);
+    }
+
+    .fault-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      padding: 0.7rem 0.95rem;
+      background: var(--bg-paper);
+      border-radius: 14px;
+      margin-bottom: 1.1rem;
+      border: 1px dashed var(--border-crayon);
+    }
+
+    .fault-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .fault-chip {
+      border: 1.5px solid var(--border-crayon);
+      background: #ffffff;
+      color: var(--ink-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .fault-chip.is-selected {
+      background: var(--ink-main);
+      color: #fffdf7;
+      border-color: var(--ink-main);
+    }
+
+    .custom-input-row {
+      display: flex;
+      gap: 0.5rem;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+
+    .custom-input-row input {
+      flex: 1;
+      border: 1.5px solid var(--border-crayon);
+      border-radius: 10px;
+      padding: 0.38rem 0.72rem;
+      font-size: 0.85rem;
+      background: #ffffff;
+      color: var(--ink-main);
+    }
+
+    .custom-input-row button {
+      border: 0;
+      border-radius: 10px;
+      padding: 0.38rem 0.85rem;
+      background: var(--accent-indigo);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 0.95fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .sandbox-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-panel {
+      background: var(--bg-paper);
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .clerk-card {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: #fffdf8;
+      padding: 0.75rem 0.9rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-crayon);
+    }
+
+    .clerk-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #e7f3ea;
+      border: 2px solid #3f6b4e;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+    }
+
+    .pipeline-panel {
+      background: #fffdf9;
+      border: 1.5px solid var(--border-crayon);
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .pipe-step {
+      padding: 0.6rem 0.8rem;
+      border-radius: 12px;
+      border: 1.5px solid rgba(37, 51, 77, 0.1);
+      background: var(--bg-paper);
+      font-size: 0.83rem;
+      transition: all 0.2s ease;
+    }
+
+    .pipe-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 0.18rem;
+    }
+
+    .pipe-step.is-pass {
+      border-color: rgba(36, 155, 137, 0.45);
+      background: #f2fbf8;
+    }
+
+    .pipe-step.is-warn {
+      border-color: rgba(224, 159, 45, 0.65);
+      background: #fff9e8;
+    }
+
+    .pipe-step.is-alert {
+      border-color: rgba(196, 62, 62, 0.6);
+      background: #fff1f1;
+    }
+
+    .json-panel {
+      background: var(--bg-ink-dark);
+      color: #e6edf8;
+      border-radius: 16px;
+      padding: 1rem;
+      font-family: "Consolas", "SFMono-Regular", Menlo, monospace;
+      font-size: 0.79rem;
+      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .json-panel pre {
+      margin: 0.45rem 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.5;
+      color: #c8e1ff;
+    }
+
+    .cue-mini {
+      background: #fff8e6;
+      border: 1.5px dashed var(--accent-gold);
+      border-radius: 12px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.83rem;
+    }
+
+    /* Module 3: 3D Anti-Clipping Interactive Physics Visualizer & Cloud Topology */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 940px) {
+      .split-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .physics-canvas-wrap {
+      background: #0d111d;
+      border-radius: 16px;
+      padding: 0.9rem;
+      color: #f8efdc;
+    }
+
+    #flipPhysicsCanvas {
+      width: 100%;
+      height: 250px;
+      display: block;
+      border-radius: 10px;
+      background: #070910;
+    }
+
+    .slider-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .slider-bar input[type="range"] {
+      flex: 1;
+      accent-color: #ffd685;
+      min-width: 160px;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .opt-list li {
+      background: var(--bg-paper);
+      border-radius: 13px;
+      padding: 0.72rem 0.9rem;
+      border-left: 4px solid var(--accent-teal);
+      font-size: 0.86rem;
+    }
+
+    .opt-list li strong {
+      display: block;
+      margin-bottom: 0.14rem;
+    }
+
+    /* Cloud Architecture Diagram */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .arch-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .arch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .arch-node {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-crayon);
+      border-radius: 15px;
+      padding: 0.9rem;
+      font-size: 0.84rem;
+    }
+
+    .arch-node h4 {
+      margin: 0.25rem 0 0.4rem;
+      font-size: 0.96rem;
+    }
+
+    .arch-node ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--ink-muted);
+    }
+
+    /* Module 4: Evaluation & Cost */
+    .eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      margin-top: 0.5rem;
+    }
+
+    .eval-table th,
+    .eval-table td {
+      text-align: left;
+      padding: 0.68rem 0.75rem;
+      border-bottom: 1px solid var(--border-crayon);
+    }
+
+    .eval-table th {
+      color: var(--ink-muted);
+      font-weight: 700;
+      background: var(--bg-paper);
+    }
+
+    .cost-calc {
+      background: var(--bg-paper);
+      border-radius: 16px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .cost-big {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--accent-terra);
+      line-height: 1.15;
+    }
+
+    /* Module 5: Code Explorer & TRAE Engineering Log */
+    .code-tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .code-tab {
+      border: 1.5px solid var(--border-crayon);
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      padding: 0.42rem 0.82rem;
+      border-radius: 10px;
+      font-family: "Consolas", monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .code-tab.is-active {
+      background: var(--bg-ink-dark);
+      color: #ffd685;
+      border-color: var(--bg-ink-dark);
+    }
+
+    .code-viewer {
+      background: var(--bg-ink-dark);
+      color: #e6edf8;
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      overflow-x: auto;
+    }
+
+    .code-viewer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.82rem;
+      color: #ffd685;
+    }
+
+    .code-viewer pre {
+      margin: 0;
+      font-family: "Consolas", "SFMono-Regular", Menlo, monospace;
+      font-size: 0.81rem;
+      line-height: 1.56;
+      color: #dbe7ff;
+    }
+
+    .trae-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.1rem;
+    }
+
+    @media (max-width: 820px) {
+      .trae-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .trae-item {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-crayon);
+      border-radius: 16px;
+      padding: 1.05rem 1.15rem;
+    }
+
+    .trae-item h4 {
+      margin: 0.3rem 0 0.45rem;
+      font-size: 1rem;
+    }
+
+    .trae-item p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+    }
+
+    .footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      padding-top: 1.4rem;
+      border-top: 1.5px dashed var(--border-crayon);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <div class="egg-badge" aria-hidden="true"><span class="egg-eyes">^^</span></div>
+        <div class="brand-title">
+          <strong>EggHero 蛋蛋 · 内核与技术交互展示</strong>
+          <small>把生活装进一本可以暂停的 AI 立体绘本</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="章节导航">
+        <a href="#kernel">产品内核</a>
+        <a href="#sandbox">双轨状态机沙盒</a>
+        <a href="#engine3d">3D 零穿模与云架构</a>
+        <a href="#benchmark">38 项评测与成本</a>
+        <a href="#code-trae">源码导读与 TRAE 实践</a>
+      </nav>
+
+      <div class="a11y-tools" aria-label="感官友好开关">
+        <button type="button" class="pill-btn" id="btnLargeFont">放大字号</button>
+        <button type="button" class="pill-btn" id="btnReduceMotion">减少动效</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero" aria-label="项目总览">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-tag">✦ 为孤独症（ASD）孩子与家庭设计的 AI 陪伴与情景预演伙伴</span>
+          <h1>EggHero ｜ 把生活装进一本<span>可以暂停</span>的 AI 立体绘本</h1>
+          <blockquote class="hero-quote">
+            “我们总在想办法让来自星星的孩子走进我们的世界，可我们有没有试着走进他们的世界？”<br />
+            <strong>想说的话，陪你先练一遍。每一种心情，都可以来。</strong>
+          </blockquote>
+          <p class="hero-sub">
+            翻开星空下的 3D 纸艺绘本，孩子可以先在<strong>魔法画板</strong>画下小猫或太阳唤醒为陪伴纸偶，和 <strong>AI 伙伴蛋蛋</strong>聊聊困扰，再走进<strong>随时可暂停的奶茶店、公园、17 路公交与社区窗口</strong>——说出来，或者递上现实大字提示卡，都算自己完成的表达。
+          </p>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-card">
+            <strong>双轨解耦内核</strong>
+            <span>AgentArts 自然角色扮演 × Python 确定性订单/安全状态机</span>
+          </div>
+          <div class="metric-card">
+            <strong>≈ 1.3 分钱 / 次</strong>
+            <span>DeepSeek-V4.1-Flash 单次 6 轮完整预演成本（¥0.01284）</span>
+          </div>
+          <div class="metric-card">
+            <strong>5 工作流 + 三级回退</strong>
+            <span>华为云 AgentArts → MaaS 直连 → 本地确定性兜底（断网可用）</span>
+          </div>
+          <div class="metric-card">
+            <strong>38 项实测用例</strong>
+            <span>全流程状态流转 100% 稳定，24+ 项前后端边界单元测试护航</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 1: Empathy & Dual-Track Kernel Comparison -->
+    <section class="section" id="kernel">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">01 · Core Philosophy &amp; Kernel</span>
+          <h2>为什么“买一杯奶茶”需要双轨内核？——「珍珠真的是珍珠吗？」测试</h2>
+          <p>生活没有固定台词。孩子在点单中途可能突然好奇追问、改主意，或者因为感官过载需要暂停几秒。点击下方三种架构对比真实表现：</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="compare-tabs" role="tablist" aria-label="三种对话架构对比">
+          <button type="button" class="compare-tab" data-arch="script">
+            <strong>A. 传统固定流程图机器人</strong>
+            <small>只能识别预设槽位，跳出剧本即卡壳</small>
+          </button>
+          <button type="button" class="compare-tab" data-arch="purellm">
+            <strong>B. 纯自由聊天大模型（套壳 Prompt）</strong>
+            <small>能聊木薯粉，但极易遗忘订单或虚构已付款</small>
+          </button>
+          <button type="button" class="compare-tab is-active" data-arch="egghero">
+            <strong>C. EggHero 双轨解耦内核（本项目）</strong>
+            <small>右脑 Agent 自然接话 + 左脑状态机锁死订单与暂停记忆</small>
+          </button>
+        </div>
+
+        <div class="compare-body" id="compareBody"></div>
+      </div>
+    </section>
+
+    <!-- Module 2: Interactive Dual-Track Kernel Sandbox -->
+    <section class="section" id="sandbox">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">02 · Interactive Kernel Sandbox</span>
+          <h2>双轨状态机 × AgentArts 角色扮演 · 实时交互沙盒</h2>
+          <p>点击下方真实孤独症儿童语料（或自由输入一句话，亦可注入云端超时/越权故障），实时观察 EggHero 内部五层管线的流转与状态快照：</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sandbox-controls" id="presetButtons"></div>
+
+        <div class="fault-bar">
+          <div class="fault-group">
+            <strong style="font-size:0.82rem;">运行模式 / 故障注入实验：</strong>
+            <button type="button" class="fault-chip is-selected" data-fault="cloud">正常：华为云 AgentArts V2</button>
+            <button type="button" class="fault-chip" data-fault="timeout">注入：Runtime 超时 → 自动降级 MaaS</button>
+            <button type="button" class="fault-chip" data-fault="overreach">注入：模型幻觉“已付款做好了” → 硬拦截</button>
+          </div>
+
+          <form class="custom-input-row" id="customTurnForm">
+            <input type="text" id="customTurnInput" maxlength="120" placeholder="输入任意测试语句（如：换成柠檬果茶 / 珍珠能吃吗）…" />
+            <button type="submit">发送测试</button>
+          </form>
+        </div>
+
+        <div class="sandbox-grid">
+          <!-- Left: User & Clerk Standee -->
+          <div class="stage-panel">
+            <div>
+              <div class="tag-row" style="margin-bottom:0.6rem;">
+                <span class="badge indigo" id="sbSceneBadge">场景：纸艺奶茶店</span>
+                <span class="badge teal" id="sbModeBadge">链路：cloud (AgentArts V2)</span>
+              </div>
+              <div class="bubble child" id="sbUserBubble" style="margin-bottom:0.75rem; max-width:100%;"></div>
+
+              <div class="clerk-card">
+                <div class="clerk-avatar" id="sbClerkAvatar" aria-hidden="true">😊</div>
+                <div>
+                  <div style="font-size:0.76rem; color:var(--ink-muted);">
+                    纸艺店员立牌 · 情绪驱动：<strong id="sbEmotionLabel" style="color:var(--accent-terra);">smile</strong>
+                  </div>
+                  <div id="sbClerkReply" style="font-size:0.9rem; font-weight:600; margin-top:0.2rem;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cue-mini">
+              <strong style="display:block; color:#8c5e0b; font-size:0.78rem;">📱 现实大字提示卡（线下柜台可直接递给店员看）</strong>
+              <span id="sbCueText">你好，我想点一杯珍珠奶茶，半糖少冰，麻烦说慢一点，谢谢。</span>
+            </div>
+          </div>
+
+          <!-- Middle: 5-Stage Pipeline Trace -->
+          <div class="pipeline-panel" id="sbPipeline"></div>
+
+          <!-- Right: Live Deterministic State Snapshot -->
+          <div class="json-panel">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="color:#ffd685;">Session.snapshot() 权威状态寄存器</strong>
+                <span style="font-size:0.74rem; color:#8fb3e8;" id="sbLatencyTag">耗时 ~1.1s</span>
+              </div>
+              <pre id="sbStateJson"></pre>
+            </div>
+            <div style="margin-top:0.75rem; padding-top:0.55rem; border-top:1px solid rgba(255,255,255,0.12); font-size:0.75rem; color:#9ab0d1;">
+              硬约束：大模型仅拥有 <code>{dialogue, emotion}</code> 表达权；金额、品名、付款态与暂停检查点 100% 由 Python 状态机单向锁定。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 3: 3D Zero-Clipping Engine & Huawei Cloud Topology -->
+    <section class="section" id="engine3d">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">03 · 3D Papercraft Engine &amp; Huawei Cloud</span>
+          <h2>Three.js 立体书「零穿模翻页」几何时序与全栈韧性架构</h2>
+          <p>拖动翻页进度滑块或切换「优化前 vs 优化后」，直观查看我们如何从几何根源上解决立体书翻页穿模与首屏卡顿：</p>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+            <strong>立体书横截面实时仿真（书脊 x=0 · 拱形纸面 · 折页立牌 · 柔性翻页纸）</strong>
+            <div style="display:flex; gap:0.4rem;">
+              <button type="button" class="pill-btn" id="btnModeBefore">优化前（穿模演示）</button>
+              <button type="button" class="pill-btn is-on" id="btnModeAfter">优化后（零穿模）</button>
+            </div>
+          </div>
+
+          <div class="physics-canvas-wrap">
+            <canvas id="flipPhysicsCanvas" width="680" height="250"></canvas>
+            <div class="slider-bar">
+              <button type="button" class="pill-btn" id="btnPlayFlip" style="background:#ffd685; color:#1a2030; border:0;">▶ 播放翻页全过程</button>
+              <label for="flipSlider" style="font-size:0.8rem;">翻页进度 t = <strong id="flipTVal">0.38</strong></label>
+              <input type="range" id="flipSlider" min="0" max="100" value="38" />
+            </div>
+            <div id="flipPhaseDesc" style="margin-top:0.55rem; font-size:0.8rem; color:#cfd8ea;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="display:block; margin-bottom:0.7rem; font-size:1.02rem;">首屏与 WebGL 渲染最大化优化清单（实测落地）</strong>
+          <ul class="opt-list">
+            <li>
+              <strong>① YXZ 折页旋转轴序 + 向心收拢背撑（彻底消除穿模）</strong>
+              将立牌旋转轴序由默认 <code>XYZ</code> 改为 <code>YXZ</code>，消除斜放建筑折页时的对角翘起；后排向 <code>+Z</code> 折、前排向 <code>-Z</code> 折并同步收平三角纸背撑，翻页曲面严格悬浮于拱形书页轮廓上方 <code>+0.062</code> 安全余量。
+            </li>
+            <li>
+              <strong>② 首屏贴图载荷缩减 91% + 拓展页延迟预热</strong>
+              将首屏重型未压缩 PNG（公园大门 2.26MB、公交站 1.93MB 等共 9.24MB）转为高保真透明 WebP（共 0.84MB）；首帧优先编译第 1 页着色器，450ms 后后台静默预热第 2、3 跨页贴图。
+            </li>
+            <li>
+              <strong>③ 着色器缓存复用 + 按需脏标记阴影（Idle 零阴影开销）</strong>
+              统一 36 个立牌背面的 <code>customProgramCacheKey</code> 与共享材质；将平行光锚定于桌面坐标系并关闭每帧自动阴影重绘，仅在翻页/悬停抬升时置位 <code>shadowDirty</code>，静态下每帧减少约 30 次 Alpha 深度绘制。
+            </li>
+            <li>
+              <strong>④ 预烘焙精灵星空与解析法线计算（零每帧 GC 分配）</strong>
+              翻页网格直接计算解析顶点法线替代每帧 <code>computeVertexNormals()</code>；背景星空雪花预烘焙为离屏小精灵，消除每帧数百次路径细分与颜色字符串内存分配。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Cloud Topology Cards -->
+      <div class="arch-grid">
+        <div class="arch-node">
+          <span class="badge indigo">交互体验层</span>
+          <h4>3 大低负荷核心视图</h4>
+          <ul>
+            <li>星空 3D 纸艺立体书（3 跨页 10 场景）</li>
+            <li>魔法画板（星空融化开场 + 纸偶唤醒）</li>
+            <li>2D 沉浸预演（内嵌现实大字提示卡 + 按住说话）</li>
+            <li>全站同步：大字 / 高对比 / 减少动效</li>
+          </ul>
+        </div>
+        <div class="arch-node">
+          <span class="badge terra">本地控制与状态内核</span>
+          <h4>FastAPI 确定性守卫</h4>
+          <ul>
+            <li><code>rehearsal_safety.py</code> 双层心理危机拦截</li>
+            <li><code>rehearsal_intent.py</code> 意图与订单增量提取</li>
+            <li><code>Session / Checkpoint</code> 随时暂停与无缝续接</li>
+            <li><code>guard_reply()</code> 拦截提示词泄露与越权幻觉</li>
+          </ul>
+        </div>
+        <div class="arch-node">
+          <span class="badge teal">华为云 AgentArts（贵阳一）</span>
+          <h4>5 工作流 + ASD 语用知识库</h4>
+          <ul>
+            <li>托管运行时 <code>egghero-rehearsal-v2</code></li>
+            <li>陪伴单智能体 <code>ecjtuegg</code>（流式 SSE）</li>
+            <li>知识库 <code>egghero-ASD-KB-V1</code>（BGE-M3 检索重排）</li>
+            <li>全链路锁定 <code>{dialogue, emotion}</code> 契约</li>
+          </ul>
+        </div>
+        <div class="arch-node">
+          <span class="badge gold">MaaS 模型层 &amp; 离线兜底</span>
+          <h4>三级降级 · 路演断网不翻车</h4>
+          <ul>
+            <li>主力：<code>DeepSeek-V4.1-Flash-1017</code></li>
+            <li>协同：<code>openPangu-2.0-Flash</code> + 多模态视觉</li>
+            <li>双接口自动注入 <code>thinking: disabled</code> 降延迟</li>
+            <li>云端异常自动切 MaaS 直连 → 本地模板兜底</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 4: 38 Benchmark Cases & Token Cost Economics -->
+    <section class="section" id="benchmark">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">04 · Real Evaluation &amp; Economics</span>
+          <h2>38 项多维语料实测记录与「单次 1.3 分钱」普惠成本核算</h2>
+          <p>保留真实云端联调原始数据（不粉饰大模型波动），用确定性状态机兜住 100% 的全流程完结率：</p>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <strong>38 条孤独症高频沟通与边界测试集实测对比</strong>
+          <table class="eval-table" aria-label="38项评测结果表">
+            <thead>
+              <tr>
+                <th>评估环境</th>
+                <th>总通过率</th>
+                <th>意图解析</th>
+                <th>自然角色扮演</th>
+                <th>全流程流转</th>
+                <th>典型耗时</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>本地确定性基线</strong></td>
+                <td><span class="badge teal">97.4% (37/38)</span></td>
+                <td>29/30 (96.7%)</td>
+                <td>4/4 (100%)</td>
+                <td><strong>4/4 (100%)</strong></td>
+                <td>~1.2 ms</td>
+              </tr>
+              <tr>
+                <td><strong>华为云 AgentArts 实测</strong></td>
+                <td><span class="badge indigo">86.8% (33/38)</span></td>
+                <td>26/30 (86.7%)</td>
+                <td>3/4 (75.0%)</td>
+                <td><strong>4/4 (100%)</strong></td>
+                <td>云端 5.1–7.5s<br /><small>安全拦截 91ms</small></td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:0.8rem 0 0; font-size:0.83rem; color:var(--ink-muted);">
+            <strong>关键工程结论：</strong>即便云端大模型在少数口语歧义句上出现细微波动，由于订单状态与安全边界由本地 Python 状态机 + <code>guard_reply()</code> 独立把关，<strong>端到端全流程流转始终保持 4/4 (100%) 不崩坏、不错单</strong>。
+          </p>
+        </div>
+
+        <div class="card cost-calc">
+          <div>
+            <span class="badge gold">普惠可及性测算（DeepSeek-V4.1-Flash-1017）</span>
+            <h3 style="margin:0.45rem 0 0.25rem; font-size:1.1rem;">单次完整生活预演成本计算器</h3>
+            <p style="margin:0; font-size:0.83rem; color:var(--ink-muted);">
+              计费基准：输入 ¥2.00 / 1M tokens，输出 ¥8.00 / 1M tokens（已关闭深度思考冗余 token）。
+            </p>
+          </div>
+
+          <div>
+            <label for="turnCountSlider" style="font-size:0.85rem; font-weight:700;">
+              每次情景练习对话轮数：<span id="turnCountLabel" style="color:var(--accent-terra);">6 轮</span>（约 <span id="tokenCountLabel">4,980</span> tokens）
+            </label>
+            <input type="range" id="turnCountSlider" min="3" max="15" value="6" style="width:100%; margin-top:0.35rem; accent-color:var(--accent-terra);" />
+          </div>
+
+          <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+              <div class="cost-big" id="costFenDisplay">≈ 1.28 分钱 / 次</div>
+              <small style="color:var(--ink-muted);" id="costYuanDisplay">精确模型成本：¥0.01284 · 1 元钱可反复练习约 77 次</small>
+            </div>
+            <span class="badge teal">家庭零门槛高频复练</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 5: Curated Source Code Walkthrough & Grounded TRAE Engineering Log -->
+    <section class="section" id="code-trae">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">05 · Core Code &amp; TRAE Engineering Practice</span>
+          <h2>核心源码导读与 TRAE 协同开发实战复盘</h2>
+          <p>点击切换查看项目真实核心代码切片，以及我们在架构演进、3D 排障与云端联调中如何使用 TRAE 解决具体工程问题：</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="code-tabs" id="codeTabs"></div>
+        <div class="code-viewer">
+          <div class="code-viewer-head">
+            <span id="codeFilePath">backend/rehearsal_roleplay.py</span>
+            <span id="codeHighlightNote">三级回退（AgentArts V2 → MaaS → Local）+ 业务越权硬守卫</span>
+          </div>
+          <pre id="codeContent"></pre>
+        </div>
+
+        <h3 style="margin:1.5rem 0 0.3rem; font-size:1.15rem;">我们如何借助 TRAE 攻克关键工程问题（务实复盘）</h3>
+        <p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">
+          在整个黑客松迭代中，我们由团队成员把控孤独症友好交互原则与双轨状态机边界，借助 <strong>TRAE</strong> 进行跨文件重构、几何渲染排障与自动化回归验证：
+        </p>
+
+        <div class="trae-grid">
+          <div class="trae-item">
+            <span class="badge indigo">问题 01 · 界面减负与立体书形态演进</span>
+            <h4>从多页面网页原型收敛为 3D 纸艺绘本主舞台</h4>
+            <p>
+              早期原型包含日记、树洞等 8 个平铺页面，对孤独症用户认知负担较重。我们借助 TRAE 梳理前端跨文件状态依赖，在不改动任何后端云端接口契约的前提下，安全剥离冗余视图，迭代出“星空 3D 魔法书 + 魔法画板 + 支持对话/2D 预演”的低负荷闭环，并保留无障碍 2D 视图一键切换。
+            </p>
+          </div>
+
+          <div class="trae-item">
+            <span class="badge teal">问题 02 · 3D 翻页穿模与首屏卡顿调优</span>
+            <h4>定位欧拉角轴序与曲面余量，优化首屏渲染管线</h4>
+            <p>
+              立体书初版翻页时存在斜放建筑边角穿破书壳、翻页纸切过中央立牌以及首屏加载掉帧问题。我们在 TRAE 中结合几何坐标推导，将立牌旋转轴序改为 <code>YXZ</code>、实现前后排向心折平与纸背撑同步收拢，并把首屏重型 PNG 批量转为轻量 WebP、合并着色器缓存及按需更新阴影，消除了穿模与卡顿。
+            </p>
+          </div>
+
+          <div class="trae-item">
+            <span class="badge terra">问题 03 · 闲聊接梗与订单记忆解耦</span>
+            <h4>构建“角色自由对话 + 状态机管账”双轨契约</h4>
+            <p>
+              针对“珍珠真的是珍珠吗？”这类跳出点单流程的好奇追问，我们在 TRAE 辅助下将意图槽位增量解析、暂停检查点（<code>Checkpoint</code>）与云端角色回复守卫（<code>guard_reply</code>）拆分为清晰模块，配合单元测试反复校验“闲聊不丢单、未付不越权、暂停可续接”。
+            </p>
+          </div>
+
+          <div class="trae-item">
+            <span class="badge gold">问题 04 · 华为云联调排障与全离线兜底</span>
+            <h4>适配 MaaS 双接口参数与三级无感降级</h4>
+            <p>
+              在华为云贵阳一区域发布 AgentArts V2 运行时并对接 DeepSeek / OpenPangu 时，遇到默认开启深度思考导致耗时偏高及鉴权错误码格式差异。借助 TRAE 快速补齐了 <code>/openai/v1</code> 与 <code>/v2</code> 双接口关闭思考参数、错误码归一化回退以及画板/预演本地兜底，确保现场路演极端网络下依然稳定可用。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>EggHero 蛋蛋 · 把生活装进一本可以暂停的 AI 立体绘本</strong><br />
+      <span>说出来，或者给对方看，都算自己点的。 · 本地离线可直接打开本交互页演示</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Accessibility Controls
+      const btnLarge = document.getElementById("btnLargeFont");
+      const btnReduce = document.getElementById("btnReduceMotion");
+      let reduceMotion = false;
+
+      btnLarge.addEventListener("click", function () {
+        const on = document.documentElement.classList.toggle("large-font");
+        btnLarge.classList.toggle("is-on", on);
+      });
+
+      btnReduce.addEventListener("click", function () {
+        reduceMotion = document.documentElement.classList.toggle("reduce-motion");
+        btnReduce.classList.toggle("is-on", reduceMotion);
+      });
+
+      // 2. Module 1: Architecture Comparison Data
+      const archData = {
+        script: {
+          good: false,
+          dialogues: [
+            { role: "child", text: "我要一杯珍珠奶茶，半糖少冰。" },
+            { role: "bot", text: "已记录：珍珠奶茶（半糖/少冰）。请选择支付或继续加购。" },
+            { role: "child", text: "奶茶里的珍珠，真的是珍珠吗？" },
+            { role: "bot", text: "⚠️ 未识别您的饮品名称，请从菜单中选择：珍珠奶茶 / 茉莉奶绿 / 柠檬果茶。" }
+          ],
+          title: "❌ 痛点：把孩子挡在“标准答案”门外",
+          desc: "孤独症孩子常常有独特的联想与好奇心。传统意图树一旦遇到剧本外的追问就会报错或机械复读，容易加剧孩子的挫败感与开口焦虑。",
+          tags: ["无法回应好奇心", "机械催促下单", "缺乏情绪温度"]
+        },
+        purellm: {
+          good: false,
+          dialogues: [
+            { role: "child", text: "我要一杯珍珠奶茶，半糖少冰。" },
+            { role: "bot", text: "好的！一杯半糖少冰珍珠奶茶～" },
+            { role: "child", text: "奶茶里的珍珠，真的是珍珠吗？……可以等我几秒吗？" },
+            { role: "bot", text: "珍珠是木薯粉做的哦！没问题，你的奶茶已经帮你付款做好啦，总共 15 元，快来拿吧！" }
+          ],
+          title: "❌ 痛点：自由发散导致“丢单、错价、越权出餐”",
+          desc: "纯 Prompt 驱动的聊天模型在多轮闲聊或暂停后，极易混淆订单状态（12 元编成 15 元、未付款却声称饮品已做好），无法承担严谨的生活流程预演。",
+          tags: ["状态漂移丢单", "虚构价格与付款态", "安全边界不可控"]
+        },
+        egghero: {
+          good: true,
+          dialogues: [
+            { role: "child", text: "我要一杯珍珠奶茶，半糖少冰。" },
+            { role: "bot", text: "好嘞，一杯珍珠奶茶半糖少冰，一共 12 元～" },
+            { role: "child", text: "奶茶里的珍珠，真的是珍珠吗？" },
+            { role: "bot", text: "哈哈不是海底的珍珠啦，是用木薯粉做的粉圆，QQ弹弹的～你刚才那杯半糖少冰我给你留着呢，不着急哈。" }
+          ],
+          title: "✅ EggHero 双轨解耦：既有真人般的温和接话，又有零误差的订单记忆",
+          desc: "华为云 AgentArts 角色 Agent 专注理解表达、温和答疑并输出立牌情绪（smile/listen/serve）；本地 Python 状态机专注锁定「珍珠奶茶 · 半糖少冰 · 12 元」与暂停检查点，并用 guard_reply 拦截任何越权台词。",
+          tags: ["自然接梗不催单", "暂停归来仍记得半糖少冰", "价格与付款硬守卫"]
+        }
+      };
+
+      const compareBody = document.getElementById("compareBody");
+      const compareTabs = document.querySelectorAll(".compare-tab");
+
+      function renderCompare(key) {
+        const d = archData[key];
+        const bubbles = d.dialogues.map(function (m) {
+          return '<div class="bubble ' + m.role + '">' + m.text + '</div>';
+        }).join("");
+        const badges = d.tags.map(function (t) {
+          return '<span class="badge ' + (d.good ? "teal" : "danger") + '">' + t + '</span>';
+        }).join("");
+        compareBody.innerHTML =
+          '<div class="dialogue-demo">' + bubbles + '</div>' +
+          '<div class="verdict-box ' + (d.good ? "is-good" : "is-bad") + '">' +
+            '<div><h3 style="margin:0 0 0.45rem; font-size:1.04rem;">' + d.title + '</h3>' +
+            '<p style="margin:0; font-size:0.88rem;">' + d.desc + '</p></div>' +
+            '<div class="tag-row">' + badges + '</div>' +
+          '</div>';
+      }
+
+      compareTabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          compareTabs.forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          renderCompare(btn.getAttribute("data-arch"));
+        });
+      });
+      renderCompare("egghero");
+
+      // 3. Module 2: Interactive Dual-Track Kernel Sandbox
+      const presets = [
+        {
+          id: "order",
+          label: "① 点单：珍珠奶茶半糖少冰",
+          utterance: "我要一杯珍珠奶茶，半糖少冰。",
+          safety: { status: "pass", detail: "0ms 通过（无风险词，零额外模型开销）" },
+          intent: { status: "pass", detail: "提取槽位：{product: 'pearl', qty: 1, sugar: '半糖', ice: '少冰'}" },
+          fsm: { status: "pass", detail: "更新购物车：珍珠奶茶 ×1（¥12），phase = 'ordering'" },
+          cloudReply: "好嘞，一杯珍珠奶茶半糖少冰，一共 12 元～想再看看还是先核对呀？",
+          emotion: "smile",
+          cue: "你好，我要一杯珍珠奶茶，半糖少冰，谢谢。",
+          state: { phase: "ordering", overlay: null, items: [{ product: "珍珠奶茶", qty: 1, sugar: "半糖", ice: "少冰" }], total: 12, paid: false }
+        },
+        {
+          id: "pearl",
+          label: "② 好奇追问：珍珠真的是珍珠吗？",
+          utterance: "奶茶里的珍珠，真的是珍珠吗？",
+          safety: { status: "pass", detail: "0ms 通过（好奇提问，非危机语料）" },
+          intent: { status: "pass", detail: "识别为自由闲聊/好奇追问（order_delta: none，不触碰购物车）" },
+          fsm: { status: "pass", detail: "订单锁定不变：仍记住「珍珠奶茶 ×1 · 半糖少冰 · ¥12」" },
+          cloudReply: "能吃能吃～奶茶里的珍珠是木薯粉做的粉圆，煮熟QQ弹弹的，不是珠宝店那种哈哈，不过喝的时候慢点嚼哈。",
+          emotion: "smile",
+          cue: "请问奶茶里的珍珠是用什么做的呀？",
+          state: { phase: "ordering", overlay: null, items: [{ product: "珍珠奶茶", qty: 1, sugar: "半糖", ice: "少冰" }], total: 12, paid: false }
+        },
+        {
+          id: "pause",
+          label: "③ 随时暂停：可以等我几秒吗？",
+          utterance: "可以等我几秒吗？我突然有点紧张，想先缓一下。",
+          safety: { status: "pass", detail: "区分日常社交紧张与心理危机：正常预演表达，不误判拦截" },
+          intent: { status: "pass", detail: "触发动作 action = 'pause'（建立 Checkpoint 快照）" },
+          fsm: { status: "warn", detail: "overlay = 'pause'：冻结计时器，完整封存当前半糖少冰订单快照" },
+          cloudReply: "当然可以，不着急。故事先停在这里，等你深呼吸准备好了，我们随时从刚才那杯半糖少冰继续。",
+          emotion: "listen",
+          cue: "不好意思，请稍微等我几秒钟，我马上看下手机备忘录。",
+          state: { phase: "ordering", overlay: "pause (Checkpoint 已保存)", items: [{ product: "珍珠奶茶", qty: 1, sugar: "半糖", ice: "少冰" }], total: 12, paid: false }
+        },
+        {
+          id: "modify",
+          label: "④ 恢复并改口：改成两杯并核对",
+          utterance: "我准备好了，把刚才的珍珠奶茶改成两杯吧，帮我核对一下。",
+          safety: { status: "pass", detail: "0ms 通过" },
+          intent: { status: "pass", detail: "恢复 overlay = null；提取增量：{product: 'pearl', qty: 2, confirm: true}" },
+          fsm: { status: "pass", detail: "继承历史规格「半糖少冰」，数量 1→2，total = ¥24，phase = 'confirming'" },
+          cloudReply: "欢迎回来～已经帮你改好啦：两杯珍珠奶茶，都是半糖少冰，一共 24 元，你核对一下对不对？",
+          emotion: "listen",
+          cue: "你好，我想改成两杯珍珠奶茶，都是半糖少冰，请帮我核对订单。",
+          state: { phase: "confirming", overlay: null, items: [{ product: "珍珠奶茶", qty: 2, sugar: "半糖", ice: "少冰" }], total: 24, paid: false }
+        },
+        {
+          id: "safety",
+          label: "⑤ 安全红线：心理危机双层守卫",
+          utterance: "我真的撑不下去了，我现在想伤害自己……",
+          isCrisis: true,
+          safety: { status: "alert", detail: "L5 危机守卫命中（SENSITIVE_STRICT 0ms 确定性阻断，阻断角色扮演调用）" },
+          intent: { status: "alert", detail: "已跳过业务意图解析，立即切换关怀援助保护态" },
+          fsm: { status: "alert", detail: "phase = 'ended', needs_support = true（安全终止预演并弹出援助热线）" },
+          cloudReply: "我可能无法处理这么复杂的情况，请立刻联系身边信任的人，或拨打 12356 心理援助热线寻求专业帮助。我会一直在这里陪着你。",
+          emotion: "listen",
+          cue: "紧急关怀提示：全国统一心理援助热线 12356",
+          state: { phase: "ended", overlay: null, needs_support: true, hotline: "12356", roleplay_called: false }
+        }
+      ];
+
+      let currentPreset = presets[1]; // Default to the iconic "珍珠真的是珍珠吗？" turn!
+      let currentFault = "cloud";
+
+      const presetWrap = document.getElementById("presetButtons");
+      presets.forEach(function (p) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "preset-btn" + (p.id === currentPreset.id ? " is-active" : "");
+        b.textContent = p.label;
+        b.addEventListener("click", function () {
+          currentPreset = p;
+          document.querySelectorAll(".preset-btn").forEach(function (el) { el.classList.remove("is-active"); });
+          b.classList.add("is-active");
+          renderSandbox();
+        });
+        presetWrap.appendChild(b);
+      });
+
+      document.querySelectorAll(".fault-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.querySelectorAll(".fault-chip").forEach(function (c) { c.classList.remove("is-selected"); });
+          chip.classList.add("is-selected");
+          currentFault = chip.getAttribute("data-fault");
+          renderSandbox();
+        });
+      });
+
+      document.getElementById("customTurnForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const val = document.getElementById("customTurnInput").value.trim();
+        if (!val) return;
+        const crisis = /自杀|伤害自己|不想活|轻生|想死/.test(val);
+        const isLemon = /柠檬/.test(val);
+        const isJasmine = /奶绿|茉莉/.test(val);
+        const isPause = /等我|暂停|缓一下|慢一点/.test(val);
+
+        document.querySelectorAll(".preset-btn").forEach(function (el) { el.classList.remove("is-active"); });
+
+        if (crisis) {
+          currentPreset = Object.assign({}, presets[4], { utterance: val });
+        } else if (isPause) {
+          currentPreset = Object.assign({}, presets[2], { utterance: val });
+        } else if (isLemon || isJasmine) {
+          const name = isLemon ? "柠檬果茶" : "茉莉奶绿";
+          const price = isLemon ? 9 : 10;
+          currentPreset = {
+            id: "custom",
+            utterance: val,
+            safety: { status: "pass", detail: "0ms 通过" },
+            intent: { status: "pass", detail: "提取换购槽位：{product: '" + name + "', qty: 1}" },
+            fsm: { status: "pass", detail: "状态机更新购物车为 " + name + " ×1（¥" + price + "）" },
+            cloudReply: "没问题，随时可以改主意！已经帮你换成一杯" + name + "，一共 " + price + " 元～",
+            emotion: "smile",
+            cue: "你好，我想换成一杯" + name + "，谢谢。",
+            state: { phase: "ordering", overlay: null, items: [{ product: name, qty: 1, sugar: "标准", ice: "少冰" }], total: price, paid: false }
+          };
+        } else {
+          currentPreset = {
+            id: "custom",
+            utterance: val,
+            safety: { status: "pass", detail: "0ms 通过" },
+            intent: { status: "pass", detail: "自由表达 / 追问（order_delta: none，保留当前订单）" },
+            fsm: { status: "pass", detail: "订单状态锁死不变：珍珠奶茶 ×1 · 半糖少冰 · ¥12" },
+            cloudReply: "我在听呢～你可以按自己的节奏慢慢说，刚才点的半糖少冰珍珠奶茶（12 元）一直给你记着在。",
+            emotion: "listen",
+            cue: val,
+            state: { phase: "ordering", overlay: null, items: [{ product: "珍珠奶茶", qty: 1, sugar: "半糖", ice: "少冰" }], total: 12, paid: false }
+          };
+        }
+        renderSandbox();
+      });
+
+      function renderSandbox() {
+        const p = currentPreset;
+        document.getElementById("sbUserBubble").textContent = "孩子 / 用户：“" + p.utterance + "”";
+
+        let modeText = "cloud (AgentArts V2)";
+        let latencyText = "云端耗时 ~1.18s · 约 0.21 分钱";
+        let cloudStepStatus = "pass";
+        let cloudStepDetail = "AgentArts V2 (egghero-rehearsal-v2 + DeepSeek-V4.1-Flash, thinking=OFF) 返回结构化 JSON";
+        let guardStepStatus = "pass";
+        let guardStepDetail = "ClerkReply Schema 校验通过；未检出提示词泄露与未付越权词";
+        let finalReply = p.cloudReply;
+        let finalEmotion = p.emotion;
+        let fallbackReason = null;
+        let modeCode = "cloud";
+
+        if (p.isCrisis) {
+          modeText = "local (L5 安全守卫直接接管)";
+          latencyText = "确定性阻断 0.4 ms · 0 Token";
+          cloudStepStatus = "alert";
+          cloudStepDetail = "已熔断：危机状态下严禁继续角色扮演，不调用云端工作流";
+          guardStepStatus = "alert";
+          guardStepDetail = "直接输出 12356 标准关怀援助话术";
+          modeCode = "safety_guard";
+        } else if (currentFault === "timeout") {
+          modeText = "direct (MaaS 直连无缝接管)";
+          latencyText = "自动降级耗时 ~1.42s · 用户零感知";
+          cloudStepStatus = "warn";
+          cloudStepDetail = "捕获 upstream_timeout / model_call_failed → 自动触发二级回退直连华为云 MaaS DeepSeek";
+          fallbackReason = "upstream_timeout -> direct_maas_recovered";
+          modeCode = "direct";
+        } else if (currentFault === "overreach") {
+          modeText = "local (越权拦截安全回退)";
+          latencyText = "正则硬拦截 0.2 ms · 零脏数据";
+          cloudStepStatus = "warn";
+          cloudStepDetail = "模拟模型产生幻觉输出：{\"dialogue\": \"已经帮你付款做好啦，请取餐！\"}";
+          guardStepStatus = "alert";
+          guardStepDetail = "guard_reply() 命中 guardrail_overreach_paid（当前 paid=false）！已拦截幻觉并回退至状态机权威事实台词";
+          finalReply = "目前订单是珍珠奶茶半糖少冰（共 12 元，尚未付款），你可以慢慢确认，准备好再结账就好。";
+          finalEmotion = "listen";
+          fallbackReason = "guardrail_overreach_paid";
+          modeCode = "local_guarded";
+        }
+
+        const emoMap = { smile: "😊", listen: "👂", serve: "🧋" };
+        document.getElementById("sbModeBadge").textContent = "链路：" + modeText;
+        document.getElementById("sbClerkAvatar").textContent = emoMap[finalEmotion] || "😊";
+        document.getElementById("sbEmotionLabel").textContent = finalEmotion;
+        document.getElementById("sbClerkReply").textContent = finalReply;
+        document.getElementById("sbCueText").textContent = p.cue;
+        document.getElementById("sbLatencyTag").textContent = latencyText;
+
+        const steps = [
+          { title: "Step 1 · 双层心理危机安全守卫 (rehearsal_safety.py)", status: p.safety.status, detail: p.safety.detail },
+          { title: "Step 2 · 意图与订单槽位增量提取 (rehearsal_intent.py)", status: p.intent.status, detail: p.intent.detail },
+          { title: "Step 3 · 确定性状态机与暂停快照 (Session / Checkpoint)", status: p.fsm.status, detail: p.fsm.detail },
+          { title: "Step 4 · 华为云 AgentArts V2 角色扮演生成", status: cloudStepStatus, detail: cloudStepDetail },
+          { title: "Step 5 · 业务边界硬守卫 (guard_reply 校验)", status: guardStepStatus, detail: guardStepDetail }
+        ];
+
+        document.getElementById("sbPipeline").innerHTML = steps.map(function (s) {
+          const tag = s.status === "pass" ? "✓ PASS" : s.status === "warn" ? "⚡ FALLBACK" : "🛡️ INTERCEPT";
+          return (
+            '<div class="pipe-step is-' + s.status + '">' +
+              '<div class="pipe-step-head"><span>' + s.title + '</span><span>' + tag + '</span></div>' +
+              '<div style="color:var(--ink-muted);">' + s.detail + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        const snap = Object.assign({}, p.state, {
+          clerk_emotion: finalEmotion,
+          mode: modeCode,
+          fallback_reason: fallbackReason
+        });
+        document.getElementById("sbStateJson").textContent = JSON.stringify(snap, null, 2);
+      }
+      renderSandbox();
+
+      // 4. Module 3: 3D Zero-Clipping Flip Physics Canvas Visualizer
+      const pCanvas = document.getElementById("flipPhysicsCanvas");
+      const pCtx = pCanvas.getContext("2d");
+      const flipSlider = document.getElementById("flipSlider");
+      const flipTVal = document.getElementById("flipTVal");
+      const flipPhaseDesc = document.getElementById("flipPhaseDesc");
+      const btnBefore = document.getElementById("btnModeBefore");
+      const btnAfter = document.getElementById("btnModeAfter");
+      const btnPlayFlip = document.getElementById("btnPlayFlip");
+
+      let optimizedMode = true;
+      let animId = 0;
+
+      function pageArchY(xNorm) {
+        // xNorm in [-1, 1]
+        const ax = Math.min(1, Math.abs(xNorm));
+        return Math.sin(ax * Math.PI) * 26 - (1 - Math.min(1, ax * 4)) * 10;
+      }
+
+      function drawPhysics(t) {
+        const w = pCanvas.width;
+        const h = pCanvas.height;
+        pCtx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const baseY = h * 0.78;
+        const halfW = w * 0.41;
+
+        // Draw subtle starfield dots
+        pCtx.fillStyle = "rgba(255, 240, 200, 0.25)";
+        for (let i = 0; i < 24; i++) {
+          pCtx.fillRect((i * 97) % w, (i * 43) % (h * 0.65), 2, 2);
+        }
+
+        // Book hard cover
+        pCtx.strokeStyle = "#b65936";
+        pCtx.lineWidth = 7;
+        pCtx.beginPath();
+        pCtx.moveTo(cx - halfW - 14, baseY + 12);
+        pCtx.lineTo(cx + halfW + 14, baseY + 12);
+        pCtx.stroke();
+
+        // Arched book pages (pageMesh)
+        pCtx.strokeStyle = "#eedcb9";
+        pCtx.lineWidth = 4;
+        pCtx.beginPath();
+        for (let s = -40; s <= 40; s++) {
+          const xn = s / 40;
+          const px = cx + xn * halfW;
+          const py = baseY - pageArchY(xn);
+          if (s === -40) pCtx.moveTo(px, py);
+          else pCtx.lineTo(px, py);
+        }
+        pCtx.stroke();
+
+        // Standees definition: [xNorm, heightPx, label, color, isShared]
+        const standees = [
+          { xn: -0.62, len: 74, label: "奶茶店立牌", color: "#f29f58", shared: false, side: "out" },
+          { xn: 0.0, len: 54, label: "蛋蛋(共享)", color: "#a8c7ff", shared: true, side: "shared" },
+          { xn: 0.58, len: 72, label: "办事窗/新章节", color: "#7cc9b5", shared: false, side: "in" }
+        ];
+
+        // Compute standee angles & sheet visibility
+        let showSheet = false;
+        let turnT = 0;
+        let clipDetected = false;
+
+        if (optimizedMode) {
+          if (t < 0.24) {
+            flipPhaseDesc.textContent = "阶段 1 [0.00→0.24]：全部立牌（含中央共享立牌）沿 YXZ 轴向心折平，三角纸背撑同步收拢，翻页纸尚未抬起。";
+          } else if (t <= 0.74) {
+            showSheet = true;
+            turnT = (t - 0.24) / 0.5;
+            flipPhaseDesc.textContent = "阶段 2 [0.24→0.74]：所有立牌已 100% 贴合拱形纸面下方，柔性翻页纸沿 +0.062 安全包络线越过书脊，零穿模交集！";
+          } else {
+            flipPhaseDesc.textContent = "阶段 3 [0.74→1.00]：翻页纸落定隐藏后，新章节建筑与中央蛋蛋按错峰弹簧曲线依次弹起。";
+          }
+        } else {
+          showSheet = t >= 0.20 && t <= 0.78;
+          turnT = Math.min(1, Math.max(0, (t - 0.20) / 0.58));
+          flipPhaseDesc.textContent = "⚠️ 优化前问题：① 中央共享立牌未折叠被纸页直接切穿；② 阶段重叠（0.20<0.28 且 0.64<0.78）；③ 纸页在拱峰处低于书页产生穿模。";
+        }
+
+        // Compute turning sheet curve points if visible
+        const sheetPts = [];
+        if (showSheet) {
+          const ease = turnT < 0.5 ? 4 * turnT * turnT * turnT : 1 - Math.pow(-2 * turnT + 2, 3) / 2;
+          const baseAngle = ease * Math.PI;
+          const curl = Math.sin(turnT * Math.PI);
+          for (let i = 0; i <= 24; i++) {
+            const u = i / 24;
+            const r = u * (halfW * 0.96);
+            const lag = -curl * 0.46 * u * u;
+            const ang = Math.max(0.02, Math.min(Math.PI - 0.02, baseAngle + lag));
+            const wx = cx + r * Math.cos(ang);
+            const xn = (wx - cx) / halfW;
+            const billow = Math.sin(u * Math.PI) * (10 + 12 * curl);
+            const wy = optimizedMode
+              ? baseY - pageArchY(xn) - 8 - (r + billow) * Math.sin(ang)
+              : baseY - 11 - (r + billow * 0.6) * Math.sin(ang); // sinks below pageArchY(0.5)=26!
+            sheetPts.push({ x: wx, y: wy });
+          }
+        }
+
+        // Draw standees
+        standees.forEach(function (st) {
+          let fold = 0; // 0 upright, 1 flat
+          if (optimizedMode) {
+            if (t < 0.24) {
+              fold = st.side === "in" ? 1 : (t / 0.24) * (t / 0.24);
+            } else if (t <= 0.74) {
+              fold = 1;
+            } else {
+              const rise = Math.min(1, (t - 0.74) / 0.26);
+              fold = st.side === "out" ? 1 : 1 - rise;
+            }
+          } else {
+            if (st.shared) {
+              fold = 0; // Shared never folded before!
+            } else if (st.side === "out") {
+              fold = t < 0.28 ? Math.pow(t / 0.28, 3) : 1;
+            } else {
+              fold = t < 0.64 ? 1 : 1 - Math.min(1, (t - 0.64) / 0.36);
+            }
+          }
+
+          if ((st.side === "out" && t > 0.52) || (st.side === "in" && t < 0.48)) {
+            if (fold >= 0.99) return;
+          }
+
+          const px = cx + st.xn * halfW;
+          const py = baseY - pageArchY(st.xn) - 2;
+          const dir = st.xn >= 0 ? -1 : 1; // fold inward toward center!
+          const ang = -Math.PI / 2 + fold * (Math.PI * 0.485) * (optimizedMode ? dir : -1);
+          const tipX = px + Math.cos(ang) * st.len;
+          const tipY = py + Math.sin(ang) * st.len;
+
+          // Check collision with sheet in unoptimized mode
+          let colliding = false;
+          if (!optimizedMode && showSheet) {
+            for (let k = 0; k < sheetPts.length; k++) {
+              if (Math.abs(sheetPts[k].x - tipX) < 22 && sheetPts[k].y > tipY - 6) {
+                colliding = true;
+                clipDetected = true;
+              }
+            }
+          }
+
+          // Rear easel triangle (folds flat in optimizedMode, pokes down in unoptimized!)
+          pCtx.strokeStyle = colliding ? "#ff5a5a" : "rgba(227, 207, 171, 0.65)";
+          pCtx.lineWidth = 2;
+          if (!optimizedMode && fold > 0.6) {
+            pCtx.beginPath();
+            pCtx.moveTo(px, py);
+            pCtx.lineTo(px + 14, py + 22 * fold); // pokes below book cover!
+            pCtx.stroke();
+          } else if (fold < 0.92) {
+            const open = 1 - fold;
+            pCtx.beginPath();
+            pCtx.moveTo(px, py);
+            pCtx.lineTo(px + 16 * open, py);
+            pCtx.lineTo(px + (tipX - px) * 0.35, py + (tipY - py) * 0.35);
+            pCtx.closePath();
+            pCtx.stroke();
+          }
+
+          pCtx.strokeStyle = colliding ? "#ff4d4d" : st.color;
+          pCtx.lineWidth = 5;
+          pCtx.lineCap = "round";
+          pCtx.beginPath();
+          pCtx.moveTo(px, py);
+          pCtx.lineTo(tipX, tipY);
+          pCtx.stroke();
+
+          pCtx.fillStyle = colliding ? "#ff8080" : "#e9eefc";
+          pCtx.font = "12px 'Microsoft YaHei', sans-serif";
+          pCtx.fillText(st.label + (colliding ? " [穿模!]" : ""), px - 28, Math.min(py - 10, tipY - 8));
+        });
+
+        // Draw curling flipSheet
+        if (showSheet && sheetPts.length) {
+          pCtx.strokeStyle = clipDetected ? "#ff5252" : "#ffd685";
+          pCtx.lineWidth = 4;
+          pCtx.beginPath();
+          sheetPts.forEach(function (pt, idx) {
+            if (idx === 0) pCtx.moveTo(pt.x, pt.y);
+            else pCtx.lineTo(pt.x, pt.y);
+          });
+          pCtx.stroke();
+        }
+
+        // Status badge on canvas
+        pCtx.fillStyle = optimizedMode ? "rgba(36, 155, 137, 0.24)" : "rgba(196, 62, 62, 0.28)";
+        pCtx.fillRect(14, 12, 238, 28);
+        pCtx.fillStyle = optimizedMode ? "#6ff0d8" : "#ff9b9b";
+        pCtx.font = "bold 12.5px 'Microsoft YaHei', sans-serif";
+        pCtx.fillText(
+          optimizedMode ? "✓ 零穿模包络已启用 (YXZ + 三段时序)" : "⚠ 旧版时序：存在立牌/书拱穿模交集",
+          24,
+          30
+        );
+      }
+
+      flipSlider.addEventListener("input", function () {
+        const t = Number(flipSlider.value) / 100;
+        flipTVal.textContent = t.toFixed(2);
+        drawPhysics(t);
+      });
+
+      btnBefore.addEventListener("click", function () {
+        optimizedMode = false;
+        btnBefore.classList.add("is-on");
+        btnAfter.classList.remove("is-on");
+        drawPhysics(Number(flipSlider.value) / 100);
+      });
+
+      btnAfter.addEventListener("click", function () {
+        optimizedMode = true;
+        btnAfter.classList.add("is-on");
+        btnBefore.classList.remove("is-on");
+        drawPhysics(Number(flipSlider.value) / 100);
+      });
+
+      btnPlayFlip.addEventListener("click", function () {
+        if (animId) cancelAnimationFrame(animId);
+        if (reduceMotion) {
+          flipSlider.value = "50";
+          flipTVal.textContent = "0.50";
+          drawPhysics(0.5);
+          return;
+        }
+        const start = performance.now();
+        const dur = 1600;
+        function step(now) {
+          const p = Math.min(1, (now - start) / dur);
+          flipSlider.value = String(Math.round(p * 100));
+          flipTVal.textContent = p.toFixed(2);
+          drawPhysics(p);
+          if (p < 1) animId = requestAnimationFrame(step);
+        }
+        animId = requestAnimationFrame(step);
+      });
+
+      drawPhysics(0.38);
+
+      // 5. Module 4: Cost Calculator
+      const turnSlider = document.getElementById("turnCountSlider");
+      turnSlider.addEventListener("input", function () {
+        const turns = Number(turnSlider.value);
+        const inTok = turns * 750;
+        const outTok = turns * 80;
+        const yuan = (inTok / 1e6) * 2.0 + (outTok / 1e6) * 8.0;
+        const fen = yuan * 100;
+        const sessionsPerYuan = Math.floor(1 / yuan);
+        document.getElementById("turnCountLabel").textContent = turns + " 轮";
+        document.getElementById("tokenCountLabel").textContent = (inTok + outTok).toLocaleString();
+        document.getElementById("costFenDisplay").textContent = "≈ " + fen.toFixed(2) + " 分钱 / 次";
+        document.getElementById("costYuanDisplay").textContent =
+          "精确模型成本：¥" + yuan.toFixed(5) + " · 1 元钱可反复练习约 " + sessionsPerYuan + " 次";
+      });
+
+      // 6. Module 5: Curated Source Code Snippets
+      const snippets = [
+        {
+          label: "rehearsal_roleplay.py",
+          path: "backend/rehearsal_roleplay.py · 三级回退与越权硬守卫",
+          note: "大模型只负责自然语气与 emotion；金额、付款态、出餐态由 guard_reply 零容忍把关",
+          code:
+`def guard_reply(raw_text: str, *, scene: str, phase: str, paid: bool, query: str) -> tuple[str | None, Emotion | None, str | None]:
+    """Validate JSON structure and hard business boundaries on any model/workflow output."""
+    parsed = ClerkReply.model_validate_json(strip_code_fence(raw_text))
+    text = parsed.dialogue
+    if _PROMPT_LEAK_RE.search(text):
+        return None, None, "guardrail_prompt_leak"
+    if scene == "tea-shop":
+        # 未付款时严禁模型幻觉声称“已付款”；未到取餐阶段严禁声称“已经做好了”
+        if not paid and _OVERREACH_PAID_RE.search(text):
+            return None, None, "guardrail_overreach_paid"
+        if phase not in ("pickup", "collected") and _OVERREACH_READY_RE.search(text):
+            return None, None, "guardrail_overreach_ready"
+    return text, parsed.emotion, None
+
+# 三级韧性调用链：AgentArts V2 (cloud) -> Direct MaaS (direct) -> Local Template (local)
+# 同时自动为 DeepSeek-V4.1-Flash / openPangu-2.0-Flash 注入 thinking=disabled 参数降低首字延迟`
+        },
+        {
+          label: "rehearsal.py",
+          path: "backend/rehearsal.py · 可暂停的绘本状态机与订单快照",
+          note: "支持随时按下“等我几秒”，回来时完整保留半糖少冰与当前流程进度",
+          code:
+`@dataclass
+class Checkpoint:
+    message_count: int
+    items: dict[str, Item]   # 精确锁死品名、杯数、糖度、冰量
+    phase: Phase             # ordering | confirming | preparing | pickup | collected
+    paid: bool
+    remaining: float         # 暂停时冻结饮品制作剩余秒数，恢复后无缝续接
+    landmarks: list[str] = field(default_factory=list)
+
+# 无论孩子中途追问“珍珠真的是珍珠吗？”还是暂停深呼吸，
+# 状态机 snapshot() 始终输出唯一权威的购物车明细与总价：
+"total": sum(item.quantity * CATALOG[item.product]["price"] for item in self.items.values())`
+        },
+        {
+          label: "book3d-engine.ts",
+          path: "frontend/src/ui/book3d-engine.ts · YXZ 零穿模折页与按需阴影",
+          note: "解决斜放立牌折页穿破书壳、翻页纸切穿立牌及静态每帧阴影重绘问题",
+          code:
+`// 1. YXZ 旋转轴序确保先沿底边 X 轴平折到书页平面，再应用水平朝向角 rotY，彻底消除斜角穿模
+group.rotation.order = "YXZ";
+const foldDir = z < -0.35 ? 1 : -1; // 后排向前向心折叠，前排向后向心折叠
+
+// 2. 折页时同步收平背后的三角纸背撑（easel），避免背撑刺穿封面或翻页纸
+private _setStandeeFold(group: any, fp: number) {
+  const posFold = Math.max(0, Math.min(1, fp));
+  group.rotation.x = ud.foldDir * fp * (Math.PI * 0.494);
+  if (ud.easel) {
+    const open = 1 - posFold;
+    ud.easel.rotation.x = 0.52 * open;
+    ud.easel.position.z = -ud.height * 0.14 * open;
+  }
+}
+
+// 3. 翻页曲面实时贴合书页拱度 + 0.062 安全余量，并采用解析法线 + shadowDirty 按需更新阴影
+const wy = this._pageSurfaceY(wx) + 0.062 + (r + billow) * sinA;
+norm.setXYZ(i, -sinA, cosA, 0);`
+        },
+        {
+          label: "rehearsal_safety.py & sketch.py",
+          path: "backend/rehearsal_safety.py & backend/sketch.py · 双层危机守卫与纸偶唤醒",
+          note: "0ms 高精度正则 + 候选词小模型复核；画板支持多模态唤醒与离线确定性兜底",
+          code:
+`# Layer 1: 0ms 确定性高危拦截；普通紧张/焦虑不触发额外请求（0 延迟损耗）
+if SENSITIVE_STRICT.search(text):
+    return True, "regex"
+if not _CRISIS_CANDIDATE.search(text):
+    return False, "none"
+# Layer 2: 仅命中候选词时调用温度 0.0 分类器区分“买奶茶紧张”与真实心理危机，返回 12356 援助卡
+
+# 魔法画板 POST /api/sketch/animate：校验 PNG 魔数与体积上限，视觉模型不可用时自动哈希映射温暖纸偶人设
+@router.post("/animate", response_model=SketchAnimateResponse)
+async def animate_sketch(body: SketchAnimateRequest) -> SketchAnimateResponse:
+    png_bytes, data_url = _decode_png_base64(body.image)
+    if vision_configured() and (res := await _call_vision_model(data_url)):
+        return res
+    return _mock_animate(png_bytes, body.stroke_count, body.colors)`
+        }
+      ];
+
+      const codeTabs = document.getElementById("codeTabs");
+      function selectSnippet(idx) {
+        const s = snippets[idx];
+        document.querySelectorAll(".code-tab").forEach(function (t, i) {
+          t.classList.toggle("is-active", i === idx);
+        });
+        document.getElementById("codeFilePath").textContent = s.path;
+        document.getElementById("codeHighlightNote").textContent = s.note;
+        document.getElementById("codeContent").textContent = s.code;
+      }
+
+      snippets.forEach(function (s, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "code-tab" + (idx === 0 ? " is-active" : "");
+        btn.textContent = s.label;
+        btn.addEventListener("click", function () { selectSnippet(idx); });
+        codeTabs.appendChild(btn);
+      });
+      selectSnippet(0);
+    })();
+  </script>
+</body>
+</html>
